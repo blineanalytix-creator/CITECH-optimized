@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITECH AI - Intro Animation</title>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        #intro-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 10000;
+            transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        #intro-container.hiding {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Video Background Layer */
+        #water-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%) scale(1.1);
+            z-index: 1;
+            filter: brightness(0.3) contrast(1.2) saturate(0.7);
+            opacity: 0;
+            transition: opacity 3s ease, filter 3s ease;
+            object-fit: cover;
+        }
+        
+        #water-video.visible {
+            opacity: 1;
+        }
+        
+        #water-video.awakening {
+            filter: brightness(0.6) contrast(1.3) saturate(0.9);
+        }
+        
+        /* Animated Water Fallback */
+        .water-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #000511 0%, 
+                #001122 50%, 
+                #001a33 100%
+            );
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .water-fallback::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, 
+                transparent 0%, 
+                rgba(0, 50, 100, 0.1) 40%, 
+                rgba(0, 30, 60, 0.2) 100%
+            );
+            animation: waterFlow 20s linear infinite;
+        }
+        
+        .water-fallback::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(0, 100, 200, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(0, 80, 160, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0, 60, 120, 0.05) 0%, transparent 50%);
+            animation: waterWave 15s ease-in-out infinite;
+        }
+        
+        @keyframes waterFlow {
+            0% { transform: rotate(0deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1.5); }
+        }
+        
+        @keyframes waterWave {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        
+        /* Der i-Punkt Container mit weißem Glow */
+        .i-dot {
+            position: absolute;
+            left: 50%;
+            top: 35%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            z-index: 100;
+            animation: floatIdleBounce 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Weißer Glow hinter dem Orb */
+        .i-dot::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle at center, 
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(255, 255, 255, 0.15) 20%, 
+                rgba(255, 255, 255, 0.08) 40%,
+                rgba(255, 255, 255, 0.03) 60%,
+                transparent 80%
+            );
+            border-radius: 50%;
+            filter: blur(30px);
+            animation: outerGlow 4s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes outerGlow {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes floatIdleBounce {
+            0%, 100% { 
+                transform: translate(-50%, -50%) translateY(0px); 
+            }
+            50% { 
+                transform: translate(-50%, -50%) translateY(-15px); 
+            }
+        }
+        
+        /* Pause der Orb-Animationen während des Falls */
+        .i-dot.falling .orb-image {
+            animation: orbFallScale 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+        }
+        
+        /* Der 3D Orb - mit angepasstem Glow */
+        .orb-image {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+            filter: 
+                brightness(1.4)
+                contrast(1.3)
+                drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
+                drop-shadow(0 0 40px rgba(0, 212, 255, 0.5))
+                drop-shadow(0 0 60px rgba(0, 150, 255, 0.3));
+            animation: 
+                orbRotate 8s linear infinite,
+                orbPulse 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+            transform-style: preserve-3d;
+        }
+        
+        @keyframes orbRotate {
+            0% { 
+                transform: rotateY(0deg) scale(1);
+            }
+            100% { 
+                transform: rotateY(360deg) scale(1);
+            }
+        }
+        
+        @keyframes orbPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: brightness(1.4) contrast(1.3)
+                    drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
+                    drop-shadow(0 0 40px rgba(0, 212, 255, 0.5));
+            }
+            50% {
+                transform: scale(1.08);
+                filter: brightness(1.7) contrast(1.5)
+                    drop-shadow(0 0 30px rgba(255, 255, 255, 1))
+                    drop-shadow(0 0 50px rgba(0, 212, 255, 0.7));
+            }
+        }
+        
+        /* Flüssige Fall-Animation - schneller (2s statt 2.8s) */
+        .i-dot.falling {
+            animation: energyDropSmooth 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            pointer-events: none;
+        }
+        
+        .i-dot.falling .orb-image {
+            animation: orbFallScale 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        @keyframes energyDropSmooth {
+            0% {
+                top: 35%;
+                opacity: 1;
+            }
+            100% {
+                top: 50.5%;
+                opacity: 0;
+            }
+        }
+        
+        @keyframes orbFallScale {
+            0% {
+                transform: scale(1);
+                filter: brightness(1.4) contrast(1.3)
+                    drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
+                    drop-shadow(0 0 40px rgba(0, 212, 255, 0.5))
+                    drop-shadow(0 0 60px rgba(0, 150, 255, 0.3));
+            }
+            60% {
+                transform: scale(1.2);
+                filter: brightness(2) contrast(1.5)
+                    drop-shadow(0 0 30px rgba(255, 255, 255, 1))
+                    drop-shadow(0 0 50px rgba(0, 212, 255, 0.8))
+                    drop-shadow(0 0 80px rgba(0, 150, 255, 0.5));
+            }
+            90% {
+                transform: scale(1.1);
+                filter: brightness(4) contrast(2)
+                    drop-shadow(0 0 40px rgba(255, 255, 255, 1))
+                    drop-shadow(0 0 60px rgba(0, 212, 255, 1))
+                    drop-shadow(0 0 100px rgba(0, 150, 255, 0.8));
+            }
+            100% {
+                transform: scale(0);
+                filter: brightness(10) contrast(3)
+                    drop-shadow(0 0 50px rgba(255, 255, 255, 1))
+                    drop-shadow(0 0 80px rgba(0, 212, 255, 1))
+                    drop-shadow(0 0 120px rgba(0, 150, 255, 1));
+            }
+        }
+        
+        /* Water Impact Effects */
+        .water-impact {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .water-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(0, 212, 255, 0.7);
+            border-radius: 50%;
+            animation: waveExpand 4s ease-out forwards;
+            filter: blur(0.3px);
+        }
+        
+        @keyframes waveExpand {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+                border-width: 3px;
+                filter: blur(0);
+            }
+            20% {
+                opacity: 0.8;
+                border-width: 2.5px;
+            }
+            40% {
+                opacity: 0.6;
+                border-width: 2px;
+            }
+            60% {
+                opacity: 0.4;
+                border-width: 1.5px;
+            }
+            80% {
+                opacity: 0.2;
+                border-width: 1px;
+                filter: blur(0.5px);
+            }
+            100% {
+                transform: scale(15);
+                opacity: 0;
+                border-width: 0.5px;
+                filter: blur(1px);
+            }
+        }
+        
+        /* Text */
+        .intro-text {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: rgba(150, 200, 255, 0.6);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInSubtle 3s ease-out 1s forwards;
+            z-index: 50;
+            text-shadow: 0 0 20px rgba(0, 100, 200, 0.5);
+        }
+        
+        @keyframes fadeInSubtle {
+            to { 
+                opacity: 0.8;
+            }
+        }
+        
+        .intro-text strong {
+            color: rgba(200, 230, 255, 0.9);
+            font-weight: 400;
+            text-shadow: 0 0 30px rgba(150, 220, 255, 0.8);
+        }
+        
+        /* Logo Container mit SVG */
+        .logo-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+            width: 600px;
+            height: 120px;
+        }
+        
+        .logo-container.show {
+            animation: logoReveal 3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        
+        @keyframes logoReveal {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -40%) scale(0.9);
+                filter: blur(10px);
+            }
+            50% {
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        /* SVG Logo */
+        .logo-svg-img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 40px rgba(150, 220, 255, 0.5))
+                    drop-shadow(0 0 80px rgba(0, 150, 255, 0.3));
+        }
+        
+        /* Skip Button */
+        .skip-button {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid rgba(150, 200, 255, 0.2);
+            color: rgba(150, 200, 255, 0.5);
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 300;
+        }
+        
+        .skip-button:hover {
+            border-color: rgba(150, 200, 255, 0.5);
+            color: rgba(200, 230, 255, 0.8);
+            background: rgba(0, 50, 100, 0.2);
+        }
+        
+        /* Main Content */
+        #main-content {
+            opacity: 0;
+            transition: opacity 3s ease-in;
+        }
+        
+        #main-content.show {
+            opacity: 1;
+        }
+        
+        .main-page {
+            padding: 100px 40px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="intro-container">
+        <!-- Video Background -->
+        <video id="water-video" autoplay muted loop playsinline>
+            <source src="assets/videos/ocean-surface.mp4" type="video/mp4">
+            <source src="assets/videos/ocean-surface.webm" type="video/webm">
+        </video>
+        
+        <!-- Animated Fallback -->
+        <div class="water-fallback" id="waterFallback"></div>
+        
+        <!-- i-Punkt mit 3D Orb OHNE extra Glow Layer -->
+        <div class="i-dot" id="iDot">
+            <img src="assets/images/orb.png" class="orb-image" alt="">
+        </div>
+        
+        <!-- Text -->
+        <p class="intro-text" id="introText">
+            Klicke um zu <strong>beginnen</strong>
+        </p>
+        
+        <!-- Logo Container mit SVG -->
+        <div class="logo-container" id="logo">
+            <img src="assets/images/logo/citech-logo-white.svg" alt="CITECH AI" class="logo-svg-img">
+        </div>
+        
+        <button class="skip-button" onclick="skipIntro()">Skip</button>
+    </div>
+    
+    <div id="main-content">
+        <div class="main-page">
+            <h1>Willkommen bei <span style="color: #00D4FF;">CITECH AI</span></h1>
+            <p style="font-size: 20px; color: #666;">Die Zukunft der KI-Bildung beginnt hier.</p>
+        </div>
+    </div>
+    
+    <script>
+        const waterVideo = document.getElementById('water-video');
+        const waterFallback = document.getElementById('waterFallback');
+        const iDot = document.getElementById('iDot');
+        const logo = document.getElementById('logo');
+        const introText = document.getElementById('introText');
+        const introContainer = document.getElementById('intro-container');
+        const mainContent = document.getElementById('main-content');
+        
+        let animationPhase = 'idle';
+        let videoLoaded = false;
+        
+        // Check if video can be loaded
+        waterVideo.addEventListener('loadeddata', function() {
+            console.log('Video loaded successfully');
+            videoLoaded = true;
+            waterFallback.style.display = 'none';
+            waterVideo.classList.add('visible');
+        });
+        
+        waterVideo.addEventListener('error', function(e) {
+            console.log('Video failed to load, showing fallback');
+            waterFallback.style.display = 'block';
+        });
+        
+        // Try to load video
+        waterVideo.load();
+        
+        // Create water impact and waves - PERFEKT GETIMED
+        function createWaterImpact(x, y) {
+            const impact = document.createElement('div');
+            impact.className = 'water-impact';
+            impact.style.left = x + 'px';
+            impact.style.top = y + 'px';
+            introContainer.appendChild(impact);
+            
+            // Mehrere konzentrische Wellen mit besserem Timing
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const wave = document.createElement('div');
+                    wave.className = 'water-wave';
+                    wave.style.animationDelay = `${i * 0.15}s`;
+                    wave.style.animationDuration = `${3.5 + i * 0.3}s`;
+                    impact.appendChild(wave);
+                }, i * 150);
+            }
+            
+            setTimeout(() => {
+                impact.remove();
+            }, 6000);
+        }
+        
+        // Create underwater glow effect
+        function createUnderwaterGlow() {
+            const glow = document.createElement('div');
+            glow.style.cssText = `
+                position: absolute;
+                left: 50%;
+                top: 55%;
+                width: 300px;
+                height: 300px;
+                background: radial-gradient(circle, 
+                    rgba(100, 200, 255, 0.5) 0%, 
+                    rgba(0, 150, 255, 0.3) 20%,
+                    rgba(0, 100, 200, 0.1) 40%,
+                    transparent 70%
+                );
+                border-radius: 50%;
+                transform: translate(-50%, -50%) scale(0);
+                z-index: 2;
+                animation: underwaterGlow 4.5s ease-out forwards;
+                filter: blur(25px);
+            `;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes underwaterGlow {
+                    0% { 
+                        transform: translate(-50%, -50%) scale(0);
+                        opacity: 0;
+                    }
+                    15% {
+                        transform: translate(-50%, -50%) scale(1.5);
+                        opacity: 1;
+                    }
+                    30% {
+                        transform: translate(-50%, -50%) scale(2.5);
+                        opacity: 0.8;
+                    }
+                    60% {
+                        transform: translate(-50%, -50%) scale(4);
+                        opacity: 0.4;
+                    }
+                    100% { 
+                        transform: translate(-50%, -50%) scale(6);
+                        opacity: 0;
+                    }
+                }
+            `;
+            if (!document.querySelector('style[data-underwater]')) {
+                style.setAttribute('data-underwater', 'true');
+                document.head.appendChild(style);
+            }
+            
+            introContainer.appendChild(glow);
+            
+            setTimeout(() => glow.remove(), 5000);
+        }
+        
+        // Click handler mit optimiertem Timing
+        iDot.addEventListener('click', () => {
+            if (animationPhase !== 'idle') return;
+            animationPhase = 'dropping';
+            
+            // i-Punkt fällt mit neuer Animation
+            iDot.classList.add('falling');
+            introText.style.opacity = '0';
+            
+            // Text Update während Fall
+            setTimeout(() => {
+                introText.innerHTML = 'Eintauchen ins <strong>Digitale</strong>';
+                introText.style.opacity = '0.8';
+            }, 900);
+            
+            // Impact mit Wasser - EXAKT beim Aufprall (2s = 2000ms)
+            setTimeout(() => {
+                createWaterImpact(window.innerWidth / 2, window.innerHeight / 2);
+                createUnderwaterGlow();
+                
+                // Video/Fallback reagiert
+                if (videoLoaded) {
+                    waterVideo.classList.add('awakening');
+                    waterVideo.style.filter = 'brightness(1.2) contrast(1.5)';
+                    setTimeout(() => {
+                        waterVideo.style.filter = 'brightness(0.7) contrast(1.3) saturate(1.1)';
+                    }, 300);
+                } else {
+                    waterFallback.style.filter = 'brightness(1.5)';
+                    setTimeout(() => {
+                        waterFallback.style.filter = 'brightness(1.2)';
+                    }, 300);
+                }
+                
+                introText.innerHTML = 'Transformation <strong>beginnt</strong>';
+            }, 2000);  // Angepasst auf 2s (war 2800ms)
+            
+            // Logo erscheint
+            setTimeout(() => {
+                logo.classList.add('show');
+                introText.innerHTML = 'Willkommen bei <strong>CITECH AI</strong>';
+            }, 4500);
+            
+            // Übergang zur Hauptseite
+            setTimeout(() => {
+                showMainContent();
+            }, 8000);
+        });
+        
+        function showMainContent() {
+            introContainer.classList.add('hiding');
+            mainContent.classList.add('show');
+            
+            sessionStorage.setItem('intro-seen', 'true');
+            
+            setTimeout(() => {
+                introContainer.style.display = 'none';
+            }, 3000);
+        }
+        
+        function skipIntro() {
+            showMainContent();
+        }
+        
+        // Initialize - Skip wenn bereits gesehen
+        if (sessionStorage.getItem('intro-seen')) {
+            introContainer.style.display = 'none';
+            mainContent.classList.add('show');
+        }
+    </script>
+</body>
+</html>
