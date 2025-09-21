@@ -17,6 +17,19 @@
             background: #000;
             color: #fff;
             overflow-x: hidden;
+            opacity: 0;
+            animation: fadeInPage 2s ease-out forwards;
+        }
+        
+        @keyframes fadeInPage {
+            0% {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
         
         /* Loading & Transition */
@@ -589,13 +602,7 @@
     </style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loader">
-        <div style="text-align: center;">
-            <div style="font-size: 48px; font-weight: 200; margin-bottom: 20px;">CITECH</div>
-            <div style="font-size: 14px; letter-spacing: 2px; color: rgba(255,255,255,0.5);">INITIALISIERE NEURAL NETWORK</div>
-        </div>
-    </div>
+
     
     <!-- Fixed Navigation -->
     <nav class="nav-fixed" id="navbar">
@@ -797,13 +804,6 @@
     </div>
     
     <script>
-        // Loading animation
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 1500);
-        });
-        
         // Neural Network Background
         const bgCanvas = document.getElementById('neural-bg');
         const bgCtx = bgCanvas.getContext('2d');

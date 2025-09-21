@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITECH - KI-Weiterbildung neu definiert</title>
+    <script>
+        // Check if intro was already seen
+        window.addEventListener('DOMContentLoaded', function() {
+            const introSeen = sessionStorage.getItem('intro-seen');
+            const skipIntro = new URLSearchParams(window.location.search).get('skip') === 'true';
+            
+            if (!introSeen && !skipIntro) {
+                // First visit - redirect to intro animation
+                window.location.href = 'punkt_v7_realistisch.html';
+            } else {
+                // Intro already seen or skipped - load main site
+                loadMainSite();
+            }
+        });
+        
+        function loadMainSite() {
+            // Directly redirect to hybrid site
+            window.location.href = 'index-hybrid.html';
+        }
+    </script>
+</head>
+<body>
+    <!-- Minimal body, just redirects -->
+    <noscript>
+        <!-- Fallback for users without JavaScript -->
+        <meta http-equiv="refresh" content="0; url=index-hybrid.html">
+    </noscript>
+</body>
+</html>
