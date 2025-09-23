@@ -204,7 +204,7 @@ strong {
     left: 40px;
     z-index: var(--z-navigation);
     opacity: 0;
-    animation: logoFade 2s ease-out 3s forwards;
+    animation: logoFade 2s ease-out 3.2s forwards;
     width: 280px;
 }
 

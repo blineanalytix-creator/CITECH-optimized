@@ -110,7 +110,7 @@ class AISystem {
                     }, 2000);
                 }
             }, 1500);
-        }, 2000);
+        }, 3000);
     }
 
     createInteractionPoints() {

@@ -547,11 +547,18 @@
         }
         
         function showMainContent() {
+            // Start fading current content
+            introContainer.style.transition = 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)';
             introContainer.style.opacity = '0';
+            
+            // Set session storage early
             sessionStorage.setItem('intro-seen', 'true');
             
+            // After intro fades out, show black overlay
             setTimeout(() => {
                 transitionOverlay.classList.add('active');
+                
+                // Small delay for smooth transition
                 setTimeout(() => {
                     window.location.href = 'index-hybrid.html';
                 }, 300);
