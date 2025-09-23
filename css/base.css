@@ -1,0 +1,358 @@
+/* ============================================
+   CITECH - Base Styles
+   Version: 1.0
+   Description: Grundlegende Styles, Reset, Variablen
+   ============================================ */
+
+/* ============================================
+   CSS Variables & Root Settings
+   ============================================ */
+:root {
+    /* Farben */
+    --color-primary: #00d4ff;
+    --color-primary-dark: #0099cc;
+    --color-accent: #ffd700;
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-gray-light: rgba(255, 255, 255, 0.1);
+    --color-gray-medium: rgba(255, 255, 255, 0.3);
+    --color-gray-dark: rgba(255, 255, 255, 0.5);
+    
+    /* Cyan/Blue Palette */
+    --cyan-100: rgba(0, 212, 255, 0.1);
+    --cyan-200: rgba(0, 212, 255, 0.2);
+    --cyan-300: rgba(0, 212, 255, 0.3);
+    --cyan-500: rgba(0, 212, 255, 0.5);
+    --cyan-800: rgba(0, 212, 255, 0.8);
+    --cyan-full: rgb(0, 212, 255);
+    
+    /* Blue Variations */
+    --blue-dark: #000511;
+    --blue-medium: #001122;
+    --blue-light: #001a33;
+    
+    /* Abstände */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 60px;
+    
+    /* Schriftgrößen */
+    --font-xs: 11px;
+    --font-sm: 12px;
+    --font-base: 14px;
+    --font-lg: 18px;
+    --font-xl: 24px;
+    --font-2xl: 32px;
+    
+    /* Animationen */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.5s ease;
+    --transition-slow: 1s ease;
+    --transition-quantum: cubic-bezier(0.23, 1, 0.32, 1);
+    
+    /* Z-Index Layers */
+    --z-ambient: 1;
+    --z-neural: 10;
+    --z-quantum: 15;
+    --z-content: 100;
+    --z-navigation: 200;
+    --z-panel: 500;
+    --z-modal: 1000;
+    --z-cursor: 10000;
+}
+
+/* ============================================
+   CSS Reset & Base
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+html {
+    background: var(--color-black) !important;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--color-black);
+    color: var(--color-white);
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+body.visible {
+    opacity: 1;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: var(--font-2xl);
+    font-weight: 200;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: var(--font-xl);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: var(--font-base);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+strong {
+    font-weight: 600;
+}
+
+/* ============================================
+   Custom Cursor
+   ============================================ */
+.ai-cursor {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    mix-blend-mode: difference;
+    will-change: transform;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translate(-50%, -50%);
+    background: var(--color-white);
+    border-radius: 50%;
+    transition: transform 0.15s ease-out;
+}
+
+.cursor-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--color-white);
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.ai-cursor.hovering .cursor-ring {
+    width: 50px;
+    height: 50px;
+}
+
+.ai-cursor.clicking .cursor-dot {
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* ============================================
+   Layout Containers
+   ============================================ */
+.ai-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, 
+        var(--blue-dark) 0%, 
+        var(--color-black) 50%);
+}
+
+.ai-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 150%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 70%);
+    animation: breathe 6s ease-in-out infinite;
+}
+
+/* ============================================
+   Navigation & Header
+   ============================================ */
+.logo-container {
+    position: fixed;
+    top: 40px;
+    left: 40px;
+    z-index: var(--z-navigation);
+    opacity: 0;
+    animation: logoFade 2s ease-out 3s forwards;
+    width: 280px;
+}
+
+.logo-svg {
+    height: 50px;
+    width: 100%;
+    max-width: none;
+    filter: brightness(0.95);
+    transition: filter var(--transition-fast);
+}
+
+.logo-container:hover .logo-svg {
+    filter: brightness(1.1);
+}
+
+.nav-hint {
+    position: fixed;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--font-sm);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-gray-medium);
+    opacity: 0;
+    animation: hintFade 4s ease-out 5s forwards;
+    z-index: var(--z-navigation);
+}
+
+.evolution-marker {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    font-size: var(--font-xs);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-gray-medium);
+    z-index: var(--z-navigation);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+
+.hidden { display: none !important; }
+.visible { opacity: 1 !important; }
+.invisible { opacity: 0 !important; }
+
+.flex { display: flex; }
+.flex-center { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+.loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--color-gray-medium);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--font-sm);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: none;
+}
+
+body.loading .loading {
+    display: block;
+}
+
+/* ============================================
+   Basic Animations
+   ============================================ */
+@keyframes breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes logoFade {
+    to { opacity: 1; }
+}
+
+@keyframes hintFade {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fadeInSubtle {
+    to { opacity: 0.8; }
+}
+
+/* ============================================
+   Responsive & Mobile
+   ============================================ */
+.mobile-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: var(--spacing-lg);
+    max-width: 300px;
+    z-index: var(--z-modal);
+}
+
+@media (max-width: 768px) {
+    .ai-container { display: none; }
+    .mobile-message { display: block; }
+    
+    .logo-container {
+        top: 20px;
+        left: 20px;
+        width: 200px;
+    }
+    
+    .evolution-marker {
+        display: none;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --color-primary: #00ffff;
+        --color-accent: #ffff00;
+    }
+}

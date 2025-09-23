@@ -1,35 +1,82 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="background: #000;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
     <title>CITECH - KI-Weiterbildung neu definiert</title>
+    <style>
+        /* CRITICAL: Verhindert weißen Flash */
+        html, body {
+            background: #000 !important;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        body {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        body.visible {
+            opacity: 1;
+        }
+        
+        /* Loading indicator */
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.3);
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: none;
+        }
+        body.loading .loading {
+            display: block;
+        }
+    </style>
     <script>
-        // Check if intro was already seen
-        window.addEventListener('DOMContentLoaded', function() {
+        // Verhindere mehrfache Redirects
+        let redirecting = false;
+        
+        // Check ob Intro bereits gesehen wurde
+        function checkIntroStatus() {
             const introSeen = sessionStorage.getItem('intro-seen');
             const skipIntro = new URLSearchParams(window.location.search).get('skip') === 'true';
             
-            if (!introSeen && !skipIntro) {
-                // First visit - redirect to intro animation
-                window.location.href = 'punkt_v7_realistisch.html';
-            } else {
-                // Intro already seen or skipped - load main site
-                loadMainSite();
+            if (!redirecting) {
+                redirecting = true;
+                
+                if (!introSeen && !skipIntro) {
+                    // Erste Besuch - zur Intro Animation
+                    window.location.replace('punkt_v7_realistisch.html');
+                } else {
+                    // Intro gesehen - direkt zur Hauptseite
+                    window.location.replace('index-hybrid.html');
+                }
             }
-        });
-        
-        function loadMainSite() {
-            // Directly redirect to hybrid site
-            window.location.href = 'index-hybrid.html';
         }
+        
+        // Sofort ausführen, nicht auf DOMContentLoaded warten
+        checkIntroStatus();
     </script>
 </head>
-<body>
-    <!-- Minimal body, just redirects -->
+<body class="loading">
+    <div class="loading">Lade...</div>
+    
+    <!-- Fallback für Nutzer ohne JavaScript -->
     <noscript>
-        <!-- Fallback for users without JavaScript -->
         <meta http-equiv="refresh" content="0; url=index-hybrid.html">
+        <style>
+            body { opacity: 1 !important; }
+            .loading { display: none !important; }
+        </style>
+        <p style="color: #fff; text-align: center; margin-top: 50vh;">
+            Weiterleitung zur Hauptseite...
+        </p>
     </noscript>
 </body>
 </html>

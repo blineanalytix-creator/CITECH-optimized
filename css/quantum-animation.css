@@ -1,0 +1,533 @@
+/* ============================================
+   CITECH - Quantum Animation Styles
+   Version: 1.0
+   Description: Neural Network, Quantum Nodes, Interactions
+   ============================================ */
+
+/* ============================================
+   Ambient Background Effects
+   ============================================ */
+.ambient-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: var(--z-ambient);
+}
+
+.light-beam {
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 180deg at 30% 30%,
+        transparent 0deg,
+        rgba(50, 150, 255, 0.01) 10deg,
+        rgba(100, 180, 255, 0.03) 20deg,
+        rgba(150, 200, 255, 0.05) 30deg,
+        rgba(100, 180, 255, 0.03) 40deg,
+        rgba(50, 150, 255, 0.01) 50deg,
+        transparent 60deg,
+        transparent 360deg
+    );
+    animation: lightBeamRotate 30s linear infinite;
+    mix-blend-mode: screen;
+    filter: blur(30px);
+    opacity: 0.6;
+}
+
+.aurora {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        125deg,
+        transparent 0%,
+        rgba(0, 50, 150, 0.02) 20%,
+        rgba(0, 100, 200, 0.04) 40%,
+        rgba(50, 150, 255, 0.03) 60%,
+        rgba(0, 50, 150, 0.02) 80%,
+        transparent 100%
+    );
+    animation: auroraDrift 20s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+.light-trail {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.light-trail::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(ellipse at center,
+        rgba(0, 212, 255, 0.3) 0%,
+        rgba(0, 150, 255, 0.15) 20%,
+        rgba(0, 100, 200, 0.08) 40%,
+        transparent 70%
+    );
+    border-radius: 50%;
+    top: 10%;
+    right: -250px;
+    filter: blur(25px);
+    animation: trailFloat 15s ease-in-out infinite;
+}
+
+.light-trail::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center,
+        rgba(0, 212, 255, 0.25) 0%,
+        rgba(0, 180, 255, 0.12) 30%,
+        transparent 60%
+    );
+    bottom: 10%;
+    left: -300px;
+    filter: blur(30px);
+    transform: rotate(-30deg);
+    animation: trailDrift 20s ease-in-out infinite;
+}
+
+/* ============================================
+   AI Core & Neural Network
+   ============================================ */
+.ai-core {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-neural);
+}
+
+.ai-brain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.neural-path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-width: 0.5;
+    stroke-linecap: round;
+    opacity: 0;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    transition: all var(--transition-medium);
+}
+
+.neural-path.collapsing {
+    stroke: var(--cyan-200);
+    stroke-width: 0.2;
+    opacity: 0.3;
+    animation: pathFade 1.5s ease-out forwards;
+}
+
+.neural-node {
+    fill: rgba(255, 255, 255, 0.7);
+    r: 2;
+    opacity: 0;
+}
+
+.neural-node.pulse {
+    animation: nodePulse 2s ease-in-out infinite;
+}
+
+.neural-node.cyan-node {
+    fill: var(--cyan-800);
+    r: 3;
+}
+
+/* ============================================
+   Quantum Nodes System
+   ============================================ */
+.quantum-nodes-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: var(--z-quantum);
+}
+
+.quantum-node {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, 
+        rgba(255, 255, 255, 0.8) 0%, 
+        rgba(255, 255, 255, 0.2) 70%);
+    border-radius: 50%;
+    transition: all 2s var(--transition-quantum);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.quantum-node.visible {
+    opacity: 1;
+}
+
+.quantum-node.attracted {
+    background: radial-gradient(circle, 
+        rgba(0, 212, 255, 1) 0%, 
+        rgba(0, 212, 255, 0.3) 70%);
+    filter: drop-shadow(0 0 10px var(--cyan-800));
+}
+
+.quantum-node.forming-panel {
+    animation: formIntoPanel 1.5s var(--transition-quantum) forwards;
+}
+
+/* ============================================
+   Gravitational Field
+   ============================================ */
+.gravity-field {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+        var(--cyan-100) 0%, 
+        rgba(0, 212, 255, 0.05) 30%,
+        transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 14;
+}
+
+.gravity-field.active {
+    animation: gravityPulse 2s ease-out;
+}
+
+/* ============================================
+   Quantum Lines
+   ============================================ */
+.quantum-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--cyan-800) 10%,
+        var(--cyan-800) 90%,
+        transparent 100%);
+    transform-origin: left center;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 16;
+}
+
+.quantum-line.forming {
+    animation: lineForm 0.5s ease-out forwards;
+}
+
+/* ============================================
+   Main AI Text
+   ============================================ */
+.ai-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: var(--z-content);
+    pointer-events: none;
+    transition: all 1.5s var(--transition-quantum);
+}
+
+.ai-text.slide-up {
+    position: fixed;
+    top: 110px;
+    left: 55px;
+    transform: scale(0.9);
+    text-align: left;
+    width: 300px;
+}
+
+.ai-greeting {
+    font-size: 32px;
+    font-weight: 200;
+    letter-spacing: 2px;
+    opacity: 1;
+}
+
+.ai-learning-state {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    opacity: 1;
+    color: var(--color-gray-dark);
+}
+
+/* ============================================
+   Interaction Points
+   ============================================ */
+.interaction-points {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.interaction-points.visible {
+    opacity: 1;
+    animation: networkRotate 60s linear infinite;
+}
+
+.interaction-point {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--cyan-300);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: all;
+    cursor: none;
+    transition: all var(--transition-fast);
+    transform: translate(-50%, -50%);
+    backdrop-filter: blur(5px);
+    background: radial-gradient(circle at center, 
+        var(--cyan-100) 0%, 
+        rgba(0, 212, 255, 0.05) 50%, 
+        transparent 100%);
+    box-shadow: 0 0 20px var(--cyan-200);
+}
+
+.interaction-point::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.9);
+    animation: counterRotate 60s linear infinite;
+}
+
+.interaction-point:hover {
+    border-color: var(--cyan-800);
+    background: radial-gradient(circle at center, 
+        var(--cyan-200) 0%, 
+        var(--cyan-100) 50%, 
+        transparent 100%);
+    width: 70px;
+    height: 70px;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+}
+
+.interaction-point:hover::before {
+    opacity: 1;
+}
+
+.interaction-point.discovered {
+    animation: pointDiscover 0.8s ease-out forwards;
+}
+
+.interaction-point.learned {
+    border-color: var(--cyan-500);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.interaction-point.gravitating {
+    animation: orbGravity 1s ease-out;
+}
+
+/* ============================================
+   Complex Animations
+   ============================================ */
+@keyframes lightBeamRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes auroraDrift {
+    0%, 100% { 
+        transform: translateX(-10%) translateY(0%) scale(1.2);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translateX(10%) translateY(-5%) scale(1.3);
+        opacity: 0.5;
+    }
+    50% { 
+        transform: translateX(-5%) translateY(10%) scale(1.1);
+        opacity: 0.7;
+    }
+    75% {
+        transform: translateX(5%) translateY(-10%) scale(1.2);
+        opacity: 0.4;
+    }
+}
+
+@keyframes trailFloat {
+    0%, 100% {
+        transform: translateX(0) translateY(0) scale(1);
+        opacity: 0.5;
+    }
+    25% {
+        transform: translateX(-300px) translateY(100px) scale(1.2);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateX(-600px) translateY(-50px) scale(0.9);
+        opacity: 0.9;
+    }
+    75% {
+        transform: translateX(-300px) translateY(-100px) scale(1.1);
+        opacity: 0.6;
+    }
+}
+
+@keyframes trailDrift {
+    0%, 100% {
+        transform: translateX(0) translateY(0) rotate(-30deg);
+        opacity: 0.6;
+    }
+    33% {
+        transform: translateX(400px) translateY(-100px) rotate(-45deg);
+        opacity: 0.8;
+    }
+    66% {
+        transform: translateX(700px) translateY(50px) rotate(-20deg);
+        opacity: 0.5;
+    }
+}
+
+@keyframes pathReveal {
+    to { 
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes pathFade {
+    to {
+        opacity: 0;
+        stroke-width: 0;
+    }
+}
+
+@keyframes nodeAppear {
+    0% {
+        opacity: 0;
+        r: 0;
+    }
+    50% {
+        r: 3;
+    }
+    100% {
+        opacity: 1;
+        r: 2;
+    }
+}
+
+@keyframes nodePulse {
+    0%, 100% { 
+        r: 2; 
+        fill: rgba(255, 255, 255, 0.8); 
+        filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0));
+    }
+    50% { 
+        r: 4; 
+        fill: rgba(0, 212, 255, 1); 
+        filter: drop-shadow(0 0 10px var(--cyan-800));
+    }
+}
+
+@keyframes networkRotate {
+    0% { transform: rotateZ(0deg); }
+    100% { transform: rotateZ(360deg); }
+}
+
+@keyframes counterRotate {
+    from { transform: translate(-50%, -50%) rotate(26deg); }
+    to { transform: translate(-50%, -50%) rotate(-334deg); }
+}
+
+@keyframes orbGravity {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    30% {
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(1.3);
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes pointDiscover {
+    0% { 
+        transform: translate(-50%, -50%) scale(0); 
+        opacity: 0; 
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.2); 
+    }
+    100% { 
+        transform: translate(-50%, -50%) scale(1); 
+        opacity: 1; 
+    }
+}
+
+@keyframes formIntoPanel {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+@keyframes gravityPulse {
+    0% {
+        width: 100px;
+        height: 100px;
+        opacity: 0;
+    }
+    50% {
+        width: 600px;
+        height: 600px;
+        opacity: 0.5;
+    }
+    100% {
+        width: 800px;
+        height: 800px;
+        opacity: 0;
+    }
+}
+
+@keyframes lineForm {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
