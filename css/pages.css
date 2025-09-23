@@ -1,0 +1,475 @@
+/* ============================================
+   CITECH - Pages Styles
+   Version: 1.0
+   Description: Spezifische Styles für Unterseiten
+   ============================================ */
+
+/* ============================================
+   Page Navigation Header
+   ============================================ */
+.page-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0.95) 0%, 
+        rgba(0, 0, 0, 0.8) 50%,
+        transparent 100%
+    );
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.page-header.scrolled {
+    height: 70px;
+    background: rgba(0, 0, 0, 0.98);
+    border-bottom-color: rgba(0, 212, 255, 0.2);
+}
+
+.page-nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo in Navigation */
+.page-logo {
+    height: 40px;
+    transition: all 0.3s ease;
+    filter: brightness(0.95);
+}
+
+.page-logo:hover {
+    filter: brightness(1.1);
+}
+
+/* Navigation Menu */
+.page-nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page-nav-item {
+    position: relative;
+}
+
+.page-nav-link {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    padding: 10px 0;
+    position: relative;
+    font-weight: 300;
+}
+
+.page-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--cyan-full);
+    transition: width 0.3s ease;
+}
+
+.page-nav-link:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.page-nav-link:hover::after {
+    width: 100%;
+}
+
+.page-nav-link.active {
+    color: var(--cyan-800);
+}
+
+.page-nav-link.active::after {
+    width: 100%;
+    background: var(--cyan-full);
+    box-shadow: 0 0 10px var(--cyan-500);
+}
+
+/* ============================================
+   Page Container & Layout
+   ============================================ */
+.page-container {
+    min-height: 100vh;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    background: radial-gradient(ellipse at top center, 
+        rgba(0, 20, 40, 0.3) 0%, 
+        var(--color-black) 40%
+    );
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Quantum Particles Background */
+.page-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.page-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--cyan-300);
+    border-radius: 50%;
+    opacity: 0;
+    animation: pageParticleFloat 15s linear infinite;
+}
+
+@keyframes pageParticleFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Page Hero Section
+   ============================================ */
+.page-hero {
+    position: relative;
+    padding: 80px 40px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 48px;
+    font-weight: 200;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, 
+        var(--color-white) 0%, 
+        var(--cyan-800) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: titleReveal 1s ease-out forwards;
+}
+
+.page-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: titleReveal 1s ease-out 0.2s forwards;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Content Sections
+   ============================================ */
+.page-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    opacity: 0;
+    animation: sectionFadeIn 0.8s ease-out forwards;
+}
+
+.page-section:nth-child(odd) {
+    animation-delay: 0.2s;
+}
+
+.page-section:nth-child(even) {
+    animation-delay: 0.4s;
+}
+
+@keyframes sectionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--cyan-full), 
+        transparent
+    );
+}
+
+.section-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+/* ============================================
+   Grid Layouts
+   ============================================ */
+.grid-container {
+    display: grid;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+.card {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: 8px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--cyan-500), 
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 212, 255, 0.3);
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+}
+
+.card:hover::before {
+    transform: translateX(0);
+}
+
+/* ============================================
+   Team Cards (Specific)
+   ============================================ */
+.team-card {
+    text-align: center;
+    cursor: none;
+}
+
+.team-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    position: relative;
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.1), 
+        rgba(0, 0, 0, 0.5)
+    );
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    filter: grayscale(0.3);
+}
+
+.team-card:hover .team-avatar img {
+    transform: scale(1.1);
+    filter: grayscale(0);
+}
+
+.team-avatar::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid var(--cyan-300);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .team-avatar::after {
+    width: 110%;
+    height: 110%;
+    opacity: 1;
+}
+
+.team-name {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.team-role {
+    font-size: 14px;
+    color: var(--cyan-500);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.team-bio {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================
+   Back to Top Button
+   ============================================ */
+.back-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--cyan-300);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.back-to-top::before {
+    content: '↑';
+    font-size: 20px;
+    color: var(--cyan-800);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+    .page-nav-container {
+        padding: 0 20px;
+    }
+    
+    .page-nav-menu {
+        display: none; /* Mobile menu würde separates JS brauchen */
+    }
+    
+    .page-title {
+        font-size: 32px;
+    }
+    
+    .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-section {
+        padding: 40px 20px;
+    }
+}

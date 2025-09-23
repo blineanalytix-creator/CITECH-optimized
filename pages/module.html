@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CITECH KI-Weiterbildung Module - Von KI-Anwender bis KI-Projektleiter. 100% förderbar, praxisorientiert, offline.">
+    <title>Unsere Module - CITECH | KI-Weiterbildung</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    
+    <!-- Page-Specific Styles -->
+    <style>
+        body {
+            opacity: 1 !important;
+            overflow-y: auto !important;
+        }
+        .ai-cursor { display: none !important; }
+        * { cursor: auto !important; }
+        
+        /* Module Cards Special Styling */
+        .module-card {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 20, 40, 0.7));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: slideGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes slideGlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+        
+        .module-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #00d4ff;
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        .module-duration {
+            text-align: right;
+        }
+        
+        .duration-value {
+            font-size: 32px;
+            font-weight: 200;
+            color: #00d4ff;
+        }
+        
+        .duration-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .module-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .content-block h4 {
+            color: #00d4ff;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .content-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .content-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            opacity: 0.5;
+        }
+        
+        .module-cta {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .module-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Timeline */
+        .timeline-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+            position: relative;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, 
+                transparent, 
+                rgba(0, 212, 255, 0.3), 
+                rgba(0, 212, 255, 0.3),
+                transparent
+            );
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 40px 0;
+            opacity: 0;
+            animation: fadeInTimeline 0.6s ease-out forwards;
+        }
+        
+        .timeline-item:nth-child(odd) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(even) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInTimeline {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .timeline-content {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 30px;
+            width: 45%;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 50px;
+            width: 16px;
+            height: 16px;
+            background: #00d4ff;
+            border: 3px solid #000;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+        }
+        
+        /* Progress Bars */
+        .skill-progress {
+            margin-top: 20px;
+        }
+        
+        .progress-item {
+            margin-bottom: 15px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+            border-radius: 2px;
+            animation: fillProgress 2s ease-out forwards;
+        }
+        
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+    </style>
+</head>
+<body class="visible">
+    
+    <!-- Navigation Header -->
+    <header class="page-header" id="pageHeader">
+        <div class="page-nav-container">
+            <a href="../index-hybrid.html" style="text-decoration: none;">
+                <!-- Logo wird von page-core.js eingefügt -->
+            </a>
+            
+            <nav>
+                <ul class="page-nav-menu">
+                    <li class="page-nav-item">
+                        <a href="../index-hybrid.html" class="page-nav-link">Start</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="module.html" class="page-nav-link active" data-page="module">Module</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="foerderung.html" class="page-nav-link" data-page="foerderung">Förderung</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="team.html" class="page-nav-link" data-page="team">Team</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="termine.html" class="page-nav-link" data-page="termine">Termine</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="kontakt.html" class="page-nav-link" data-page="kontakt">Kontakt</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Background Effects -->
+    <div class="page-particles" id="pageParticles"></div>
+    
+    <!-- Main Content -->
+    <main class="page-container">
+        
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <h1 class="page-title">Ihre KI-Reise in drei Stufen</h1>
+            <p class="page-subtitle">Vom Anwender zum Experten - Modular und flexibel</p>
+        </section>
+        
+        <!-- Key Benefits -->
+        <section class="page-section">
+            <div class="grid-container grid-4">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">429</div>
+                    <p style="color: rgba(255,255,255,0.7);">Unterrichtseinheiten</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">100%</div>
+                    <p style="color: rgba(255,255,255,0.7);">Praxisanteil</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">3</div>
+                    <p style="color: rgba(255,255,255,0.7);">Zertifikate</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">0€</div>
+                    <p style="color: rgba(255,255,255,0.7);">Eigenanteil</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Module Details -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Unsere Module im Detail</h2>
+                <p class="section-description">
+                    Jedes Modul baut auf dem vorherigen auf, kann aber auch einzeln belegt werden.
+                    Alle Module sind AZAV-zertifiziert und zu 100% förderbar.
+                </p>
+            </div>
+            
+            <!-- Modul 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <div class="module-number">01</div>
+                        <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Anwender</h3>
+                        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
+                            Verstehen und anwenden - Der perfekte Einstieg in die KI-Welt
+                        </p>
+                    </div>
+                    <div class="module-duration">
+                        <div class="duration-value">11,5</div>
+                        <div class="duration-label">Tage / 121 UE</div>
+                    </div>
+                </div>
+                
+                <div class="module-content">
+                    <div class="content-block">
+                        <h4>Kernkompetenzen</h4>
+                        <ul class="content-list">
+                            <li>KI-Grundlagen verstehen (ML, DL, NLP)</li>
+                            <li>Datenqualität bewerten und verbessern</li>
+                            <li>KI-Tools produktiv einsetzen</li>
+                            <li>Ethische und rechtliche Aspekte beachten</li>
+                            <li>KI-Outputs kritisch bewerten</li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4>Praxisthemen</h4>
+                        <ul class="content-list">
+                            <li>KI im Kundenservice & Verwaltung</li>
+                            <li>Marketing & Vertrieb mit KI</li>
+                            <li>Produktion & Logistik optimieren</li>
+                            <li>HR-Prozesse automatisieren</li>
+                            <li>Cloud vs. On-Premise Lösungen</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="skill-progress">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Theoretisches Fundament</span>
+                            <span>40%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Praktische Anwendung</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-cta">
+                    <div>
+                        <span class="module-badge">Einsteiger</span>
+                        <span class="module-badge" style="margin-left: 10px;">AZAV-zertifiziert</span>
+                    </div>
+                    <a href="kontakt.html" class="btn btn-primary">Jetzt beraten lassen →</a>
+                </div>
+            </div>
+            
+            <!-- Modul 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <div class="module-number">02</div>
+                        <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Spezialist</h3>
+                        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
+                            Entwickeln und implementieren - Werden Sie zum technischen Experten
+                        </p>
+                    </div>
+                    <div class="module-duration">
+                        <div class="duration-value">15</div>
+                        <div class="duration-label">Tage / 187 UE</div>
+                    </div>
+                </div>
+                
+                <div class="module-content">
+                    <div class="content-block">
+                        <h4>Technische Skills</h4>
+                        <ul class="content-list">
+                            <li>Systemarchitekturen & Microservices</li>
+                            <li>API-Design & Integration</li>
+                            <li>RAG-Architekturen implementieren</li>
+                            <li>Prompt Engineering meistern</li>
+                            <li>Vektordatenbanken & Embeddings</li>
+                            <li>Multi-Agent-Systeme entwickeln</li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4>Praktische Projekte</h4>
+                        <ul class="content-list">
+                            <li>Chatbots & Conversational AI</li>
+                            <li>Computer Vision Anwendungen</li>
+                            <li>Voice AI & Sprachverarbeitung</li>
+                            <li>Recommendation Systems</li>
+                            <li>Predictive Analytics</li>
+                            <li>MVP-Entwicklung</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="skill-progress">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Architektur & Design</span>
+                            <span>35%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Hands-on Entwicklung</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-cta">
+                    <div>
+                        <span class="module-badge">Fortgeschritten</span>
+                        <span class="module-badge" style="margin-left: 10px;">Technisch</span>
+                    </div>
+                    <a href="kontakt.html" class="btn btn-primary">Details anfragen →</a>
+                </div>
+            </div>
+            
+            <!-- Modul 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div>
+                        <div class="module-number">03</div>
+                        <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Projektleiter</h3>
+                        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
+                            Strategien entwickeln und Teams führen - Gestalten Sie die KI-Zukunft
+                        </p>
+                    </div>
+                    <div class="module-duration">
+                        <div class="duration-value">11,5</div>
+                        <div class="duration-label">Tage / 121 UE</div>
+                    </div>
+                </div>
+                
+                <div class="module-content">
+                    <div class="content-block">
+                        <h4>Compliance & Governance</h4>
+                        <ul class="content-list">
+                            <li>EU AI Act vollständig verstehen</li>
+                            <li>Risikoklassen & Anforderungen</li>
+                            <li>ISO/IEC Standards (23053, 23894, 42001)</li>
+                            <li>DSGVO & KI-Spannungsfelder</li>
+                            <li>CE-Kennzeichnung für KI</li>
+                            <li>Dokumentationspflichten</li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4>Strategische Führung</h4>
+                        <ul class="content-list">
+                            <li>KI-Strategien entwickeln</li>
+                            <li>Governance-Strukturen aufbauen</li>
+                            <li>KI-Komitees leiten</li>
+                            <li>Ethik-Frameworks implementieren</li>
+                            <li>Organisationsentwicklung mit KI</li>
+                            <li>Entscheidungsprozesse gestalten</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="skill-progress">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Rechtliche Expertise</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Strategische Führung</span>
+                            <span>55%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 55%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-cta">
+                    <div>
+                        <span class="module-badge">Management</span>
+                        <span class="module-badge" style="margin-left: 10px;">EU AI Act Ready</span>
+                    </div>
+                    <a href="kontakt.html" class="btn btn-primary">Beratungstermin →</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Learning Path Timeline -->
+        <section class="timeline-container">
+            <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                <h2 class="section-title">Ihr Lernpfad zum KI-Experten</h2>
+            </div>
+            
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Woche 1-2: Fundament</h3>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        KI-Grundlagen verstehen, erste praktische Erfahrungen sammeln, 
+                        ethische Grundprinzipien verinnerlichen.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Woche 3-5: Vertiefung</h3>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        Technische Konzepte meistern, erste eigene KI-Lösungen entwickeln,
+                        Architekturen verstehen.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Woche 6-8: Spezialisierung</h3>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        Komplexe Systeme implementieren, Best Practices anwenden,
+                        produktionsreife Lösungen entwickeln.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Woche 9: Abschluss</h3>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        Prüfungen absolvieren, Projektpräsentationen, Zertifikate erhalten,
+                        Netzwerk aufbauen.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="page-section" style="text-align: center; padding: 80px 40px;">
+            <h2 class="section-title">Starten Sie Ihre KI-Karriere</h2>
+            <p style="color: rgba(255,255,255,0.7); margin: 20px 0 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Alle Module sind einzeln oder als Komplettpaket buchbar. 
+                100% förderbar durch Arbeitsagentur und Jobcenter.
+                Nächster Start: März 2025.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="foerderung.html" class="btn btn-primary">Förderung prüfen</a>
+                <a href="kontakt.html" class="btn" style="border-color: #00d4ff; color: #00d4ff;">Kostenlose Beratung</a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Footer Buttons -->
+    <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
+    <div class="neural-network-return" id="neuralReturn"></div>
+    
+    <!-- Core JavaScript -->
+    <script src="../js/page-core.js"></script>
+</body>
+</html>
