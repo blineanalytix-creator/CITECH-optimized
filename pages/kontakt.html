@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontakt CITECH - KI-Weiterbildung München. Kostenlose Beratung. Wir sind für Sie da.">
+    <title>Kontakt - CITECH | Ihre KI-Experten in München</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    
+    <!-- Page-Specific Styles -->
+    <style>
+        body {
+            opacity: 1 !important;
+            overflow-y: auto !important;
+        }
+        .ai-cursor { display: none !important; }
+        * { cursor: auto !important; }
+        
+        /* Contact Form */
+        .contact-form {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(0, 20, 40, 0.7));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+            animation: formGlow 10s linear infinite;
+        }
+        
+        @keyframes formGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: rgba(0, 212, 255, 0.5);
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Contact Cards */
+        .contact-card {
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.4);
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .contact-card:hover::after {
+            left: 100%;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+        }
+        
+        .contact-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: scale(1.3); 
+                opacity: 0; 
+            }
+        }
+        
+        /* Office Hours */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+        }
+        
+        .hours-day {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        .hours-time {
+            color: #00d4ff;
+            font-weight: 500;
+            text-align: right;
+        }
+        
+        /* Map Container */
+        .map-container {
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 20, 40, 0.9), rgba(0, 0, 0, 0.95));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Response Time Badge */
+        .response-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 255, 127, 0.1);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            border-radius: 20px;
+            color: #00ff7f;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        /* CTA Box */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 0, 0, 0.9));
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+    </style>
+</head>
+<body class="visible">
+    
+    <!-- Navigation Header -->
+    <header class="page-header" id="pageHeader">
+        <div class="page-nav-container">
+            <a href="../index-hybrid.html" style="text-decoration: none;">
+                <!-- Logo wird von page-core.js eingefügt -->
+            </a>
+            
+            <nav>
+                <ul class="page-nav-menu">
+                    <li class="page-nav-item">
+                        <a href="../index-hybrid.html" class="page-nav-link">Start</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="module.html" class="page-nav-link" data-page="module">Module</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="foerderung.html" class="page-nav-link" data-page="foerderung">Förderung</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="team.html" class="page-nav-link" data-page="team">Team</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="termine.html" class="page-nav-link" data-page="termine">Termine</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="kontakt.html" class="page-nav-link active" data-page="kontakt">Kontakt</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Background Effects -->
+    <div class="page-particles" id="pageParticles"></div>
+    
+    <!-- Main Content -->
+    <main class="page-container">
+        
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <h1 class="page-title">Lassen Sie uns sprechen</h1>
+            <p class="page-subtitle">Wir sind für Sie da - persönlich und digital</p>
+        </section>
+        
+        <!-- Quick Contact -->
+        <section class="page-section">
+            <div class="grid-container grid-3">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Telefon</h3>
+                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
+                        +49 (0) 89 123 456 789
+                    </p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 12px;">
+                        Mo-Fr: 09:00 - 18:00 Uhr
+                    </p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">E-Mail</h3>
+                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
+                        info@citech.de
+                    </p>
+                    <div class="response-badge" style="margin-top: 10px;">
+                        Antwort in 24h
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Standort</h3>
+                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
+                        München
+                    </p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 12px;">
+                        Oder Remote verfügbar
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Form Section -->
+        <section class="page-section">
+            <div class="grid-container grid-2" style="gap: 40px;">
+                <!-- Form -->
+                <div>
+                    <h2 style="font-size: 28px; margin-bottom: 30px;">Kostenlose Beratung anfragen</h2>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Ihr Name *</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="company">Unternehmen</label>
+                            <input type="text" id="company" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">E-Mail *</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Telefon</label>
+                            <input type="tel" id="phone" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="interest">Interessiert an</label>
+                            <select id="interest" class="form-input">
+                                <option value="">Bitte wählen...</option>
+                                <option value="all">Komplettpaket (alle Module)</option>
+                                <option value="module1">Modul 1: KI-Anwender</option>
+                                <option value="module2">Modul 2: KI-Spezialist</option>
+                                <option value="module3">Modul 3: KI-Projektleiter</option>
+                                <option value="inhouse">Inhouse-Schulung</option>
+                                <option value="consulting">Beratung</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Ihre Nachricht</label>
+                            <textarea id="message" class="form-textarea" rows="5"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                            <input type="checkbox" id="privacy" style="width: auto;">
+                            <label for="privacy" style="font-size: 12px; color: rgba(255,255,255,0.5);">
+                                Ich habe die Datenschutzerklärung gelesen und akzeptiert *
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                            Anfrage senden →
+                        </button>
+                        
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 15px; text-align: center;">
+                            * Pflichtfelder
+                        </p>
+                    </form>
+                </div>
+                
+                <!-- Info Side -->
+                <div>
+                    <h2 style="font-size: 28px; margin-bottom: 30px;">Direkter Draht zu uns</h2>
+                    
+                    <!-- Office Hours -->
+                    <div class="card" style="margin-bottom: 30px;">
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">🕐 Bürozeiten</h3>
+                        <div class="hours-grid">
+                            <div class="hours-day">Montag - Donnerstag</div>
+                            <div class="hours-time">09:00 - 18:00 Uhr</div>
+                            <div class="hours-day">Freitag</div>
+                            <div class="hours-time">09:00 - 17:00 Uhr</div>
+                            <div class="hours-day">Samstag & Sonntag</div>
+                            <div class="hours-time">Geschlossen</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Contacts -->
+                    <div class="card" style="margin-bottom: 30px;">
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">👥 Ihre Ansprechpartner</h3>
+                        
+                        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 5px;">Marcel Batur</h4>
+                            <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 10px;">
+                                Geschäftsführer & Lead Trainer
+                            </p>
+                            <p style="font-size: 14px; color: #00d4ff;">
+                                m.batur@citech.de
+                            </p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 5px;">Ingo Poschmann</h4>
+                            <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 10px;">
+                                Geschäftsführer & Senior Consultant
+                            </p>
+                            <p style="font-size: 14px; color: #00d4ff;">
+                                i.poschmann@citech.de
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 5px;">Support Team</h4>
+                            <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 10px;">
+                                Für alle Fragen rund um Ihre Weiterbildung
+                            </p>
+                            <p style="font-size: 14px; color: #00d4ff;">
+                                support@citech.de
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">⚡ Schnellzugriff</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <a href="termine.html" class="btn" style="text-align: center; text-decoration: none;">
+                                📅 Nächste Termine
+                            </a>
+                            <a href="foerderung.html" class="btn" style="text-align: center; text-decoration: none;">
+                                💰 Förderberatung
+                            </a>
+                            <a href="module.html" class="btn" style="text-align: center; text-decoration: none;">
+                                📚 Kursprogramm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Location Map -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">So finden Sie uns</h2>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div style="font-size: 48px; margin-bottom: 20px;">🗺️</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">CITECH München</h3>
+                    <p style="color: rgba(255,255,255,0.5);">
+                        [Interaktive Karte wird hier eingebunden]<br>
+                        S-Bahn: 5 Min Fußweg | Parkplätze vorhanden
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Box -->
+        <section class="page-section">
+            <div class="cta-box">
+                <h2 style="font-size: 32px; margin-bottom: 15px;">
+                    Noch Fragen? Wir rufen Sie zurück!
+                </h2>
+                <p style="font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 25px;">
+                    Hinterlassen Sie uns Ihre Nummer und wir melden uns innerhalb von 2 Stunden bei Ihnen.
+                </p>
+                <div style="display: inline-flex; gap: 15px; align-items: center;">
+                    <input type="tel" placeholder="Ihre Telefonnummer" class="form-input" style="width: 250px; margin: 0;">
+                    <button class="btn btn-primary">
+                        Rückruf anfordern
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Social & Additional Contact -->
+        <section class="page-section" style="text-align: center;">
+            <h3 style="color: #00d4ff; margin-bottom: 20px;">Folgen Sie uns</h3>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 40px;">
+                <a href="#" style="text-decoration: none; color: rgba(255,255,255,0.5); transition: all 0.3s;">
+                    <div style="width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        in
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none; color: rgba(255,255,255,0.5); transition: all 0.3s;">
+                    <div style="width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        X
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none; color: rgba(255,255,255,0.5); transition: all 0.3s;">
+                    <div style="width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        YT
+                    </div>
+                </a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Footer Buttons -->
+    <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
+    <div class="neural-network-return" id="neuralReturn"></div>
+    
+    <!-- Core JavaScript -->
+    <script src="../js/page-core.js"></script>
+    
+    <!-- Form Handler -->
+    <script>
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Hier würde normalerweise die Form-Verarbeitung stattfinden
+            alert('Vielen Dank für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden bei Ihnen.');
+        });
+    </script>
+</body>
+</html>

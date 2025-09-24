@@ -115,25 +115,6 @@
             border: 1px solid rgba(255, 69, 0, 0.4);
         }
         
-        /* Places Counter */
-        .places-counter {
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 12px;
-            padding: 20px;
-            margin: 20px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .places-number {
-            font-size: 48px;
-            font-weight: 700;
-            color: #00d4ff;
-            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-        }
-        
         /* Course Timeline */
         .course-timeline {
             display: grid;
@@ -167,34 +148,6 @@
             font-size: 18px;
             color: #00d4ff;
             font-weight: 600;
-        }
-        
-        /* Registration Form Preview */
-        .registration-box {
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 0, 0, 0.9));
-            border: 2px solid rgba(0, 212, 255, 0.4);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            margin: 40px 0;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .registration-box::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
-            animation: regGlow 5s linear infinite;
-        }
-        
-        @keyframes regGlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
         }
         
         /* Location Info */
@@ -251,6 +204,13 @@
             letter-spacing: 1px;
             margin-top: 10px;
         }
+        
+        /* Custom Button Hover */
+        .btn-primary:hover {
+            background: rgba(0, 212, 255, 0.1) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
     </style>
 </head>
 <body class="visible">
@@ -302,20 +262,33 @@
             <p class="page-subtitle">Sichern Sie sich jetzt Ihren Platz</p>
         </section>
         
-        <!-- Next Start Highlight -->
+        <!-- Next Start Highlight - NEUES DESIGN -->
         <section class="page-section">
-            <div class="registration-box">
-                <h2 style="font-size: 36px; margin-bottom: 20px;">Nächster Kursstart</h2>
-                <div style="font-size: 48px; font-weight: 700; color: #00d4ff; margin: 20px 0;">
+            <div class="calendar-card" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 60px 40px;">
+                <h2 style="font-size: 28px; font-weight: 400; color: rgba(255,255,255,0.9); margin-bottom: 30px; letter-spacing: 1px;">
+                    Nächster Kursstart
+                </h2>
+                
+                <div style="font-size: 56px; font-weight: 600; color: #00d4ff; margin: 30px 0; letter-spacing: 2px;">
                     03. März 2025
                 </div>
-                <div class="places-counter" style="max-width: 400px; margin: 20px auto;">
-                    <span style="color: rgba(255,255,255,0.7);">Verfügbare Plätze:</span>
-                    <span class="places-number">3</span>
+                
+                <div style="margin: 50px 0;">
+                    <div style="display: inline-block; padding: 20px 40px; background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 12px;">
+                        <div style="color: rgba(255,255,255,0.6); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">
+                            Verfügbare Plätze:
+                        </div>
+                        <div style="font-size: 48px; font-weight: 700; color: #00d4ff; text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);">
+                            3
+                        </div>
+                    </div>
                 </div>
-                <a href="kontakt.html" class="btn btn-primary" style="font-size: 16px; padding: 15px 30px;">
-                    Jetzt Platz sichern →
-                </a>
+                
+                <div style="margin-top: 50px;">
+                    <a href="kontakt.html" class="btn btn-primary" style="font-size: 14px; padding: 14px 32px; letter-spacing: 2px; text-transform: uppercase; border: 2px solid #00d4ff; background: transparent; color: #00d4ff; transition: all 0.3s ease;">
+                        JETZT PLATZ SICHERN →
+                    </a>
+                </div>
             </div>
         </section>
         
@@ -561,21 +534,7 @@
             </div>
         </section>
         
-        <!-- Early Bird -->
-        <section class="page-section">
-            <div class="support-banner" style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0.9)); border-color: rgba(255, 215, 0, 0.3);">
-                <h2 style="font-size: 28px; margin-bottom: 15px;">
-                    🎯 Early Bird Bonus
-                </h2>
-                <p style="font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 20px;">
-                    Bei Anmeldung bis 4 Wochen vor Kursstart erhalten Sie kostenlosen Zugang zu unseren 
-                    Vorbereitungsmaterialien im Wert von 299€
-                </p>
-                <a href="kontakt.html" class="btn btn-primary">
-                    Jetzt Early Bird sichern
-                </a>
-            </div>
-        </section>
+        <!-- EARLY BIRD SECTION ENTFERNT -->
         
     </main>
     
