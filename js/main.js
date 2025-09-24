@@ -107,6 +107,11 @@ class AISystem {
                         interactionContainer.classList.add('visible');
                         this.createInteractionPoints();
                         this.discoverPoints();
+
+                        const skipBtn = document.getElementById('skipMainAnimation');
+                         if (skipBtn) {
+                            skipBtn.classList.add('hidden');
+                         }   
                     }, 2000);
                 }
             }, 1500);
