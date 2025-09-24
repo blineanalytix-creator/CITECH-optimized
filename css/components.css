@@ -115,17 +115,18 @@
 }
 
 /* ============================================
-   Content Panels
+   Content Panels - RESPONSIVE FIX
    ============================================ */
 .content-panel {
     position: fixed;
-    width: 400px;
+    width: min(400px, 90vw);  /* Responsive width */
+    max-width: 90vw;
     background: rgba(0, 0, 0, 0.95);
     border: 1px solid var(--color-gray-light);
     padding: var(--spacing-lg);
     opacity: 0;
     pointer-events: none;
-    transform: scale(0.9);
+    transform: translate(-50%, -50%) scale(0.9);
     transition: all 0.5s var(--transition-quantum);
     z-index: var(--z-panel);
     backdrop-filter: blur(10px);
@@ -141,8 +142,8 @@
 
 /* Fullscreen Mode für Panels */
 .content-panel.fullscreen {
-    width: 90vw !important;
-    height: 90vh !important;
+    width: min(90vw, 1400px) !important;
+    height: min(90vh, 900px) !important;
     max-width: 1400px;
     max-height: 900px;
     padding: var(--spacing-xl);
@@ -150,7 +151,7 @@
 }
 
 .content-panel.fullscreen .panel-content {
-    max-height: calc(90vh - 150px);
+    max-height: calc(min(90vh, 900px) - 150px);
     overflow-y: auto;
     padding-right: 20px;
 }
@@ -180,7 +181,7 @@
 
 /* Panel Content */
 .panel-title {
-    font-size: var(--font-xl);
+    font-size: clamp(18px, 3vw, var(--font-xl));
     font-weight: 300;
     margin-bottom: 20px;
     letter-spacing: 1px;
@@ -239,27 +240,30 @@
 }
 
 /* ============================================
-   Navigation Tabs
+   Navigation Tabs - RESPONSIVE FIX
    ============================================ */
 .access-tabs {
     position: fixed;
-    bottom: 110px;
+    bottom: clamp(80px, 15vh, 110px);  /* Responsive positioning */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 20px;
+    gap: clamp(10px, 2vw, 20px);
     z-index: var(--z-navigation);
     opacity: 0;
     animation: tabsAppear 2s ease-out 6s forwards;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 90vw;
 }
 
 .tab-item {
-    padding: 8px 16px;
+    padding: 8px clamp(12px, 2vw, 16px);
     background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(10, 10, 10, 0.8));
     border: 1px solid rgba(0, 212, 255, 0.15);
     border-radius: 20px;
     color: rgba(255, 255, 255, 0.4);
-    font-size: var(--font-xs);
+    font-size: clamp(10px, 1.2vw, var(--font-xs));
     letter-spacing: 1.5px;
     text-transform: uppercase;
     cursor: none;
@@ -283,7 +287,7 @@
 }
 
 /* ============================================
-   Legal Footer
+   Legal Footer - RESPONSIVE FIX
    ============================================ */
 .legal-footer {
     position: fixed;
@@ -299,14 +303,15 @@
     backdrop-filter: blur(10px);
     border: 1px solid rgba(0, 212, 255, 0.15);
     border-radius: 30px;
-    min-width: 400px;
+    min-width: min(400px, 90vw);
+    width: auto;
 }
 
 .legal-links {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: clamp(10px, 2vw, 20px);
     margin-bottom: 8px;
     flex-wrap: wrap;
 }
@@ -314,7 +319,7 @@
 .legal-link {
     color: rgba(255, 255, 255, 0.3);
     text-decoration: none;
-    font-size: 11px;
+    font-size: clamp(9px, 1.2vw, 11px);
     letter-spacing: 1.2px;
     text-transform: uppercase;
     transition: all var(--transition-fast);
@@ -352,7 +357,7 @@
 /* Copyright Text */
 .copyright {
     color: rgba(255, 255, 255, 0.15);
-    font-size: 10px;
+    font-size: clamp(8px, 1vw, 10px);
     letter-spacing: 0.8px;
     margin-top: 2px;
     font-weight: 200;
@@ -463,6 +468,62 @@
 }
 
 /* ============================================
+   Responsive Breakpoints
+   ============================================ */
+@media screen and (max-width: 1200px) {
+    .access-tabs {
+        bottom: 90px;
+        gap: 15px;
+    }
+    
+    .tab-item {
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+    
+    .legal-footer {
+        padding: 12px 20px;
+        bottom: 15px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .access-tabs {
+        bottom: 80px;
+        gap: 10px;
+    }
+    
+    .legal-footer {
+        min-width: 85vw;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .legal-footer {
+        bottom: 20px;
+        padding: 10px 20px;
+        min-width: 90%;
+        border-radius: 20px;
+    }
+    
+    .legal-links {
+        gap: 15px;
+    }
+    
+    .legal-link {
+        font-size: 10px;
+    }
+    
+    .copyright {
+        font-size: 9px;
+    }
+    
+    .access-tabs {
+        display: none;
+    }
+}
+
+/* ============================================
    Transition Overlay
    ============================================ */
 #transition-overlay {
@@ -528,31 +589,7 @@
 }
 
 /* ============================================
-   Responsive Design
-   ============================================ */
-@media (max-width: 768px) {
-    .legal-footer {
-        bottom: 20px;
-        padding: 10px 20px;
-        min-width: 90%;
-        border-radius: 20px;
-    }
-    
-    .legal-links {
-        gap: 15px;
-    }
-    
-    .legal-link {
-        font-size: 10px;
-    }
-    
-    .copyright {
-        font-size: 9px;
-    }
-}
-
-/* ============================================
-   Interaction Hint (Deprecated - kept for compatibility)
+   Interaction Hint (Deprecated)
    ============================================ */
 .interaction-hint {
     display: none !important;

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="100% Förderung für Ihre KI-Weiterbildung. CITECH ist AZAV-zertifiziert. Qualifizierungschancengesetz nutzen.">
+    <title>Förderung - CITECH | 100% geförderte KI-Weiterbildung</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    
+    <!-- Page-Specific Styles -->
+    <style>
+        body {
+            opacity: 1 !important;
+            overflow-y: auto !important;
+        }
+        .ai-cursor { display: none !important; }
+        * { cursor: auto !important; }
+        
+        /* Funding Calculator */
+        .funding-calculator {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(0, 0, 0, 0.9));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .funding-calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: scanLine 3s ease-in-out infinite;
+        }
+        
+        @keyframes scanLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .calculator-result {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .result-amount {
+            font-size: 64px;
+            font-weight: 700;
+            color: #00d4ff;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        .result-label {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+        }
+        
+        /* Funding Steps */
+        .funding-step {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #000;
+        }
+        
+        .step-line {
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -40px;
+            width: 2px;
+            background: linear-gradient(180deg, #00d4ff, transparent);
+        }
+        
+        .funding-step:last-child .step-line {
+            display: none;
+        }
+        
+        /* Eligibility Check */
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .eligibility-card {
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .eligibility-card::after {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00d4ff;
+            font-size: 18px;
+        }
+        
+        .eligibility-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Percentage Display */
+        .percentage-display {
+            font-size: 120px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin: 40px 0;
+            text-shadow: 0 0 60px rgba(0, 212, 255, 0.5);
+            animation: percentagePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes percentagePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Support Banner */
+        .support-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05));
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: bannerGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes bannerGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+    </style>
+</head>
+<body class="visible">
+    
+    <!-- Navigation Header -->
+    <header class="page-header" id="pageHeader">
+        <div class="page-nav-container">
+            <a href="../index-hybrid.html" style="text-decoration: none;">
+                <!-- Logo wird von page-core.js eingefügt -->
+            </a>
+            
+            <nav>
+                <ul class="page-nav-menu">
+                    <li class="page-nav-item">
+                        <a href="../index-hybrid.html" class="page-nav-link">Start</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="module.html" class="page-nav-link" data-page="module">Module</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="foerderung.html" class="page-nav-link active" data-page="foerderung">Förderung</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="team.html" class="page-nav-link" data-page="team">Team</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="termine.html" class="page-nav-link" data-page="termine">Termine</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="kontakt.html" class="page-nav-link" data-page="kontakt">Kontakt</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Background Effects -->
+    <div class="page-particles" id="pageParticles"></div>
+    
+    <!-- Main Content -->
+    <main class="page-container">
+        
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <h1 class="page-title">100% Förderung möglich</h1>
+            <p class="page-subtitle">Wir navigieren Sie durch alle Förderprogramme</p>
+        </section>
+        
+        <!-- Big Percentage -->
+        <section class="page-section">
+            <div class="percentage-display">100%</div>
+            <p style="text-align: center; font-size: 24px; color: rgba(255,255,255,0.7);">
+                Ihrer Weiterbildungskosten können gefördert werden
+            </p>
+        </section>
+        
+        <!-- Funding Calculator -->
+        <section class="page-section">
+            <div class="funding-calculator">
+                <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">
+                    Ihre Ersparnis durch Förderung
+                </h2>
+                
+                <div class="calculator-result">
+                    <div class="result-amount">12.987€</div>
+                    <div class="result-label">Gesamtförderung für alle 3 Module</div>
+                    <p style="margin-top: 20px; color: rgba(255,255,255,0.5);">
+                        429 Unterrichtseinheiten × 30,25€ Fördersatz
+                    </p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; color: #00d4ff; font-weight: 600;">3.660€</div>
+                        <div style="font-size: 12px; color: rgba(255,255,255,0.5);">Modul 1</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; color: #00d4ff; font-weight: 600;">5.657€</div>
+                        <div style="font-size: 12px; color: rgba(255,255,255,0.5);">Modul 2</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; color: #00d4ff; font-weight: 600;">3.660€</div>
+                        <div style="font-size: 12px; color: rgba(255,255,255,0.5);">Modul 3</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Funding Options -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Ihre Fördermöglichkeiten</h2>
+                <p class="section-description">
+                    Verschiedene Programme stehen zur Verfügung - wir finden das passende für Sie
+                </p>
+            </div>
+            
+            <div class="grid-container grid-2">
+                <div class="card">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">
+                        📋 Qualifizierungschancengesetz
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">
+                        Das neue Gesetz ermöglicht umfassende Förderung für Weiterbildung im Bereich 
+                        Digitalisierung und KI.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.6);">
+                            ✓ Bis zu 100% Kostenübernahme
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.6);">
+                            ✓ Lohnfortzahlung während der Weiterbildung
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.6);">
+                            ✓ Für alle Unternehmensgrößen
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">
+                        🎓 Bildungsgutschein
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">
+                        Für Arbeitssuchende und von Arbeitslosigkeit bedrohte Personen.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.6);">
+                            ✓ 100% Kostenübernahme
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.6);">
+                            ✓ Fahrtkosten inklusive
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.6);">
+                            ✓ Kinderbetreuungskosten möglich
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Eligibility Check -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Wer wird gefördert?</h2>
+            </div>
+            
+            <div class="eligibility-grid">
+                <div class="eligibility-card">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Beschäftigte</h4>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
+                        Alle sozialversicherungspflichtig Beschäftigten haben Anspruch auf Förderung
+                    </p>
+                </div>
+                <div class="eligibility-card">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Unternehmen</h4>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
+                        Von Kleinunternehmen bis Konzern - alle Größen werden gefördert
+                    </p>
+                </div>
+                <div class="eligibility-card">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Arbeitssuchende</h4>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
+                        Mit Bildungsgutschein zur geförderten Weiterbildung
+                    </p>
+                </div>
+                <div class="eligibility-card">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Quereinsteiger</h4>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
+                        Berufliche Neuorientierung im KI-Bereich wird unterstützt
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Process Steps -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">In 5 Schritten zur Förderung</h2>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="funding-step">
+                    <div class="step-number">1</div>
+                    <div class="step-line"></div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Kostenlose Beratung</h3>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Wir analysieren Ihre Situation und finden die optimale Förderung für Sie.
+                    </p>
+                </div>
+                
+                <div class="funding-step">
+                    <div class="step-number">2</div>
+                    <div class="step-line"></div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Unterlagen vorbereiten</h3>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Wir stellen alle notwendigen Dokumente für Sie zusammen.
+                    </p>
+                </div>
+                
+                <div class="funding-step">
+                    <div class="step-number">3</div>
+                    <div class="step-line"></div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Antrag einreichen</h3>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Gemeinsam reichen wir den Förderantrag bei der zuständigen Stelle ein.
+                    </p>
+                </div>
+                
+                <div class="funding-step">
+                    <div class="step-number">4</div>
+                    <div class="step-line"></div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Zusage erhalten</h3>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Nach Prüfung erhalten Sie die Förderzusage - meist innerhalb von 2-4 Wochen.
+                    </p>
+                </div>
+                
+                <div class="funding-step">
+                    <div class="step-number">5</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Weiterbildung starten</h3>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Sie starten Ihre KI-Weiterbildung - komplett gefördert und ohne Eigenanteil.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Support Banner -->
+        <section class="page-section">
+            <div class="support-banner">
+                <h2 style="font-size: 32px; margin-bottom: 15px;">
+                    Wir übernehmen die komplette Abwicklung
+                </h2>
+                <p style="font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 25px;">
+                    Von der Beratung über die Antragstellung bis zur Abrechnung - 
+                    wir kümmern uns um alles.
+                </p>
+                <a href="kontakt.html" class="btn btn-primary" style="font-size: 16px; padding: 15px 30px;">
+                    Jetzt Förderberatung vereinbaren →
+                </a>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Häufige Fragen zur Förderung</h2>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="card" style="margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">
+                        Wie lange dauert die Bewilligung?
+                    </h4>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        In der Regel erhalten Sie innerhalb von 2-4 Wochen eine Rückmeldung. 
+                        Bei Bildungsgutscheinen oft sogar schneller.
+                    </p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">
+                        Muss mein Arbeitgeber zustimmen?
+                    </h4>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Bei betrieblicher Weiterbildung ja. Wir unterstützen Sie aber gerne bei der 
+                        Argumentation und stellen Infomaterial für Ihren Arbeitgeber bereit.
+                    </p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">
+                        Was passiert, wenn die Förderung abgelehnt wird?
+                    </h4>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Das kommt sehr selten vor. Falls doch, finden wir gemeinsam alternative 
+                        Fördermöglichkeiten oder Finanzierungsoptionen.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Footer Buttons -->
+    <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
+    <div class="neural-network-return" id="neuralReturn"></div>
+    
+    <!-- Core JavaScript -->
+    <script src="../js/page-core.js"></script>
+</body>
+</html>

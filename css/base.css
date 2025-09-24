@@ -61,6 +61,11 @@
     --z-panel: 500;
     --z-modal: 1000;
     --z-cursor: 10000;
+    
+    /* Responsive Scaling */
+    --scale-factor: 1;
+    --min-viewport-width: 1200px;
+    --min-viewport-height: 700px;
 }
 
 /* ============================================
@@ -75,14 +80,17 @@
 
 html {
     background: var(--color-black) !important;
+    min-height: 100vh;
 }
 
 body {
     font-family: 'Inter', -apple-system, sans-serif;
     background: var(--color-black);
     color: var(--color-white);
-    overflow: hidden;
-    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    min-width: 320px;
     position: relative;
     opacity: 0;
     transition: opacity var(--transition-fast);
@@ -90,6 +98,28 @@ body {
 
 body.visible {
     opacity: 1;
+}
+
+/* ============================================
+   Responsive Scaling Container
+   ============================================ */
+.viewport-scaler {
+    min-width: var(--min-viewport-width);
+    min-height: var(--min-viewport-height);
+    width: 100%;
+    height: 100vh;
+    transform-origin: top left;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Automatisches Scaling für kleinere Fenster */
+@media screen and (max-width: 1200px) and (min-width: 769px) {
+    .viewport-scaler {
+        transform: scale(var(--scale-factor));
+        width: calc(100% / var(--scale-factor));
+        height: calc(100vh / var(--scale-factor));
+    }
 }
 
 /* ============================================
@@ -172,15 +202,30 @@ strong {
    Layout Containers
    ============================================ */
 .ai-container {
-    position: absolute;
-    width: 100%;
-    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    min-width: var(--min-viewport-width);
+    min-height: var(--min-viewport-height);
     display: flex;
     align-items: center;
     justify-content: center;
     background: radial-gradient(ellipse at center, 
         var(--blue-dark) 0%, 
         var(--color-black) 50%);
+    overflow: hidden;
+    transform-origin: top left;
+}
+
+/* Responsive scaling for main container */
+@media screen and (max-width: 1200px) and (min-width: 769px) {
+    .ai-container {
+        transform: scale(var(--scale-factor));
+        width: calc(100vw / var(--scale-factor));
+        height: calc(100vh / var(--scale-factor));
+    }
 }
 
 .ai-container::before {
@@ -309,6 +354,24 @@ body.loading .loading {
 }
 
 /* ============================================
+   Window Resize Handling
+   ============================================ */
+@media screen and (max-width: 1400px) and (min-width: 1201px) {
+    .logo-container {
+        transform: scale(0.9);
+        transform-origin: top left;
+    }
+    
+    .evolution-marker {
+        font-size: 10px;
+    }
+    
+    .nav-hint {
+        font-size: 11px;
+    }
+}
+
+/* ============================================
    Responsive & Mobile
    ============================================ */
 .mobile-message {
@@ -324,8 +387,16 @@ body.loading .loading {
 }
 
 @media (max-width: 768px) {
-    .ai-container { display: none; }
-    .mobile-message { display: block; }
+    .ai-container { 
+        min-width: unset;
+        min-height: unset;
+        transform: none !important;
+        display: none;
+    }
+    
+    .mobile-message { 
+        display: block; 
+    }
     
     .logo-container {
         top: 20px;
@@ -334,6 +405,10 @@ body.loading .loading {
     }
     
     .evolution-marker {
+        display: none;
+    }
+    
+    body::after {
         display: none;
     }
 }
