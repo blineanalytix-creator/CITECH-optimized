@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CITECH KI-Compliance Beratung - EU AI Act, ISO 42001, Rechtssichere KI-Implementierung">
+    <title>Compliance-Beratung - CITECH | Rechtssichere KI</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    
+    <!-- Page-Specific Styles -->
+    <style>
+        body {
+            opacity: 1 !important;
+            overflow-y: auto !important;
+        }
+        .ai-cursor { display: none !important; }
+        * { cursor: auto !important; }
+        
+        /* Regulation Cards */
+        .regulation-card {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 20, 40, 0.7));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .regulation-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .regulation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: slideGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes slideGlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .regulation-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .regulation-icon {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 20px;
+        }
+        
+        .regulation-title h3 {
+            font-size: 24px;
+            color: #00d4ff;
+            margin: 0;
+            font-weight: 400;
+        }
+        
+        .regulation-title p {
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        
+        /* Process Timeline */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, rgba(0, 212, 255, 0.3), #00d4ff);
+            z-index: -1;
+        }
+        
+        .process-step {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            background: #000;
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00d4ff;
+            position: relative;
+        }
+        
+        .step-circle.active {
+            background: rgba(0, 212, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* Service Packages */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .package-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .package-card.featured {
+            border: 2px solid #00d4ff;
+            transform: scale(1.05);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .package-name {
+            font-size: 20px;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        
+        .package-price {
+            font-size: 32px;
+            color: #fff;
+            font-weight: 200;
+            margin: 20px 0;
+        }
+        
+        .package-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        
+        /* Risk Matrix */
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .risk-level {
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .risk-minimal {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+        }
+        
+        .risk-limited {
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid rgba(255, 255, 0, 0.3);
+        }
+        
+        .risk-high {
+            background: rgba(255, 165, 0, 0.1);
+            border: 1px solid rgba(255, 165, 0, 0.3);
+        }
+        
+        .risk-unacceptable {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .risk-level:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Checklist */
+        .checklist {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        
+        .check-icon {
+            color: #00d4ff;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="visible">
+    
+    <!-- Navigation Header -->
+    <header class="page-header" id="pageHeader">
+        <div class="page-nav-container">
+            <a href="../index-hybrid.html" style="text-decoration: none;">
+                <!-- Logo wird von page-core.js eingefügt -->
+            </a>
+            
+            <nav>
+                <ul class="page-nav-menu">
+                    <li class="page-nav-item">
+                        <a href="../index-hybrid.html" class="page-nav-link">Start</a>
+                    </li>
+                    <li class="page-nav-item dropdown">
+                        <a href="#" class="page-nav-link" onclick="toggleDropdown(event)">
+                            Leistungen <span style="font-size: 10px;">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
+                        </ul>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="foerderung.html" class="page-nav-link" data-page="foerderung">Förderung</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="team.html" class="page-nav-link" data-page="team">Team</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="termine.html" class="page-nav-link" data-page="termine">Termine</a>
+                    </li>
+                    <li class="page-nav-item">
+                        <a href="kontakt.html" class="page-nav-link" data-page="kontakt">Kontakt</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Background Effects -->
+    <div class="page-particles" id="pageParticles"></div>
+    
+    <!-- Main Content -->
+    <main class="page-container">
+        
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <h1 class="page-title">KI-Compliance Beratung</h1>
+            <p class="page-subtitle">Rechtssicher in die KI-Zukunft - EU AI Act, ISO 42001 & mehr</p>
+        </section>
+        
+        <!-- Quick Benefits -->
+        <section class="page-section">
+            <div class="grid-container grid-4">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">⚖️</div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">EU AI Act<br>Konformität</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">🛡️</div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">Rechtssicherheit<br>garantiert</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">📋</div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">ISO/IEC<br>Standards</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">✅</div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">CE-Kennzeichnung<br>vorbereitet</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- EU AI Act Section -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">EU AI Act - Der neue Standard</h2>
+                <p class="section-description">
+                    Ab 2024 gilt der EU AI Act. Wir machen Sie fit für alle Anforderungen.
+                </p>
+            </div>
+            
+            <div class="regulation-card">
+                <div class="regulation-header">
+                    <div class="regulation-icon">🇪🇺</div>
+                    <div class="regulation-title">
+                        <h3>EU AI Act Compliance</h3>
+                        <p>Vollständige Konformität mit der KI-Verordnung</p>
+                    </div>
+                </div>
+                
+                <div class="risk-matrix">
+                    <div class="risk-level risk-minimal">
+                        <h4 style="color: #00ff00; margin-bottom: 10px;">Minimales Risiko</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.7);">
+                            Chatbots, Spam-Filter<br>
+                            Freiwillige Verhaltenskodizes
+                        </p>
+                    </div>
+                    <div class="risk-level risk-limited">
+                        <h4 style="color: #ffff00; margin-bottom: 10px;">Begrenztes Risiko</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.7);">
+                            Transparenzpflichten<br>
+                            Kennzeichnung von KI
+                        </p>
+                    </div>
+                    <div class="risk-level risk-high">
+                        <h4 style="color: #ffa500; margin-bottom: 10px;">Hohes Risiko</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.7);">
+                            Strenge Auflagen<br>
+                            CE-Kennzeichnung nötig
+                        </p>
+                    </div>
+                    <div class="risk-level risk-unacceptable">
+                        <h4 style="color: #ff0000; margin-bottom: 10px;">Unzulässiges Risiko</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.7);">
+                            Verbotene Praktiken<br>
+                            Social Scoring etc.
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px;">Unsere Leistungen:</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.7);">
+                            ✓ Risikoklassifizierung Ihrer KI-Systeme
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.7);">
+                            ✓ Gap-Analyse und Handlungsempfehlungen
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.7);">
+                            ✓ Dokumentation nach EU-Vorgaben
+                        </li>
+                        <li style="padding: 8px 0; color: rgba(255,255,255,0.7);">
+                            ✓ Vorbereitung auf Audits und Prüfungen
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ISO Standards Section -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">ISO/IEC Standards für KI</h2>
+                <p class="section-description">
+                    Internationale Standards für vertrauenswürdige KI-Systeme
+                </p>
+            </div>
+            
+            <div class="grid-container grid-3">
+                <div class="regulation-card">
+                    <div class="regulation-header">
+                        <div class="regulation-icon">📊</div>
+                        <div class="regulation-title">
+                            <h3>ISO/IEC 42001</h3>
+                            <p>KI-Managementsystem</p>
+                        </div>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        Der Standard für KI-Managementsysteme. Wir implementieren:
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Governance-Strukturen
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Risikomanagement
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Leistungsbewertung
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Kontinuierliche Verbesserung
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="regulation-card">
+                    <div class="regulation-header">
+                        <div class="regulation-icon">🔍</div>
+                        <div class="regulation-title">
+                            <h3>ISO 9001</h3>
+                            <p>QM-Integration</p>
+                        </div>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        KI nahtlos in Ihr QM-System integrieren:
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Prozessintegration
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Dokumentenlenkung
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Auditfähigkeit
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • KVP für KI-Systeme
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="regulation-card">
+                    <div class="regulation-header">
+                        <div class="regulation-icon">🔐</div>
+                        <div class="regulation-title">
+                            <h3>DSGVO</h3>
+                            <p>Datenschutz-Compliance</p>
+                        </div>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                        KI-Systeme datenschutzkonform gestalten:
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Privacy by Design
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Datenschutz-Folgenabschätzung
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Betroffenenrechte
+                        </li>
+                        <li style="padding: 5px 0; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            • Transparenz & Erklärbarkeit
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Process -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Unser Beratungsprozess</h2>
+                <p class="section-description">
+                    In 5 Schritten zur vollständigen KI-Compliance
+                </p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-circle active">1</div>
+                    <h4 style="color: #00d4ff;">Analyse</h4>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                        IST-Zustand<br>erfassen
+                    </p>
+                </div>
+                <div class="process-step">
+                    <div class="step-circle">2</div>
+                    <h4 style="color: #00d4ff;">Bewertung</h4>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                        Risiken<br>klassifizieren
+                    </p>
+                </div>
+                <div class="process-step">
+                    <div class="step-circle">3</div>
+                    <h4 style="color: #00d4ff;">Konzeption</h4>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                        Maßnahmen<br>entwickeln
+                    </p>
+                </div>
+                <div class="process-step">
+                    <div class="step-circle">4</div>
+                    <h4 style="color: #00d4ff;">Umsetzung</h4>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                        Compliance<br>implementieren
+                    </p>
+                </div>
+                <div class="process-step">
+                    <div class="step-circle">5</div>
+                    <h4 style="color: #00d4ff;">Zertifizierung</h4>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                        Audit &<br>Nachweis
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Service Packages -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Unsere Beratungspakete</h2>
+                <p class="section-description">
+                    Maßgeschneiderte Lösungen für jeden Bedarf
+                </p>
+            </div>
+            
+            <div class="package-grid">
+                <div class="package-card">
+                    <h3 class="package-name">Quick Check</h3>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 20px;">
+                        Erste Einschätzung
+                    </p>
+                    <div class="package-price">ab 2.500€</div>
+                    <ul class="package-features">
+                        <li>1-Tages Workshop</li>
+                        <li>Gap-Analyse</li>
+                        <li>Risikobewertung</li>
+                        <li>Handlungsempfehlungen</li>
+                        <li>Management Summary</li>
+                    </ul>
+                    <button class="btn" style="width: 100%; margin-top: 20px;">Anfragen →</button>
+                </div>
+                
+                <div class="package-card featured">
+                    <div style="background: #00d4ff; color: #000; padding: 5px; margin: -30px -30px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">
+                        Beliebteste Wahl
+                    </div>
+                    <h3 class="package-name">Compliance Paket</h3>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 20px;">
+                        Vollständige Umsetzung
+                    </p>
+                    <div class="package-price">ab 12.500€</div>
+                    <ul class="package-features">
+                        <li>Komplette IST-Analyse</li>
+                        <li>EU AI Act Konformität</li>
+                        <li>ISO 42001 Vorbereitung</li>
+                        <li>Dokumentation komplett</li>
+                        <li>Mitarbeiterschulung</li>
+                        <li>3 Monate Begleitung</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">Anfragen →</button>
+                </div>
+                
+                <div class="package-card">
+                    <h3 class="package-name">Enterprise</h3>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 20px;">
+                        Konzernlösung
+                    </p>
+                    <div class="package-price">individuell</div>
+                    <ul class="package-features">
+                        <li>Konzernweite Strategie</li>
+                        <li>Multi-System Integration</li>
+                        <li>Internationale Standards</li>
+                        <li>Audit-Begleitung</li>
+                        <li>Dauerhafte Betreuung</li>
+                    </ul>
+                    <button class="btn" style="width: 100%; margin-top: 20px;">Kontakt →</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Compliance Checklist -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Sind Sie bereit für den EU AI Act?</h2>
+                <p class="section-description">
+                    Prüfen Sie mit unserer Checkliste Ihren Status
+                </p>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Haben Sie alle Ihre KI-Systeme identifiziert und dokumentiert?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Kennen Sie die Risikoklasse Ihrer KI-Anwendungen?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Ist Ihre technische Dokumentation vollständig?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Haben Sie ein KI-Risikomanagement etabliert?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Erfüllen Sie die Transparenzanforderungen?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Ist die menschliche Aufsicht gewährleistet?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Haben Sie Ihre Datenschutz-Folgenabschätzung durchgeführt?</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">□</span>
+                    <span>Sind Ihre Mitarbeiter geschult?</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">
+                    Unsicher bei einem oder mehreren Punkten? Wir helfen Ihnen!
+                </p>
+                <a href="kontakt.html" class="btn btn-primary">Kostenlose Erstberatung →</a>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="page-section" style="text-align: center; padding: 60px 20px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), transparent);">
+            <h2 style="font-size: 32px; font-weight: 200; margin-bottom: 20px;">
+                Rechtssicherheit für Ihre KI-Projekte
+            </h2>
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Der EU AI Act kommt. Seien Sie vorbereitet. Mit unserer Expertise navigieren Sie 
+                sicher durch alle regulatorischen Anforderungen.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="kontakt.html" class="btn btn-primary">Beratungstermin vereinbaren →</a>
+                <a href="module.html" class="btn" style="border-color: rgba(255,255,255,0.3);">Compliance-Schulungen →</a>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Footer Buttons -->
+    <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
+    
+    <!-- Core JavaScript -->
+    <script src="../js/page-core.js"></script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/global-settings-button.js"></script>
+</body>
+</html>

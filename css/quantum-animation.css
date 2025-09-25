@@ -243,19 +243,27 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate3d(-50%, -50%, 0); /* Start-Position */
     text-align: center;
-    z-index: var(--z-content);
+    z-index: 100;
     pointer-events: none;
-    transition: all 1.5s var(--transition-quantum);
-    white-space: nowrap;
+    
+    /* Performance */
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    
+    /* Smooth transition */
+    transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1),
+                top 1.5s cubic-bezier(0.23, 1, 0.32, 1),
+                left 1.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ai-text.slide-up {
     position: fixed;
-    top: 110px;
-    left: 55px;
-    transform: scale(0.9);
+    top: 110px;  /* Feste Position */
+    left: 55px;  /* Feste Position */
+    transform: translate3d(0, 0, 0) scale(0.9); /* Transform zurücksetzen + scale */
     text-align: left;
     width: 300px;
 }

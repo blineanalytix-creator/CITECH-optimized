@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KI-Transparenz - CITECH | EU AI Act Compliance und ethische KI-Nutzung"
+    />
+    <title>KI-Transparenz - CITECH</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+
+    <!-- Page-Specific Styles -->
+    <style>
+      body {
+        opacity: 1 !important;
+        overflow-y: auto !important;
+      }
+      .ai-cursor {
+        display: none !important;
+      }
+      * {
+        cursor: auto !important;
+      }
+
+      .legal-content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      /* AI Transparency Level System */
+      .ai-transparency-level {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 25px;
+        margin: 15px 0;
+      }
+
+      .level-dot {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(0, 212, 255, 0.2);
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+
+      .level-dot.active {
+        background: #00d4ff;
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+        animation: dotPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes dotPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      .level-text {
+        margin-left: 10px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Transparency Cards */
+      .transparency-card {
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 12px;
+        padding: 30px;
+        margin: 30px 0;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .transparency-card:hover {
+        border-color: rgba(0, 212, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .transparency-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+        animation: slideGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes slideGlow {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      /* Manifest Box */
+      .manifest-box {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 212, 255, 0.08),
+          rgba(0, 0, 0, 0.6)
+        );
+        border: 2px solid #00d4ff;
+        border-radius: 16px;
+        padding: 40px;
+        margin: 40px 0;
+        text-align: center;
+        position: relative;
+      }
+
+      .manifest-box h2 {
+        font-size: 28px;
+        background: linear-gradient(135deg, #00d4ff, #00ffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+      }
+
+      .manifest-quote {
+        font-size: 20px;
+        font-style: italic;
+        color: #00d4ff;
+        margin: 20px 0;
+        font-weight: 300;
+      }
+
+      /* Compliance Grid */
+      .compliance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .compliance-item {
+        padding: 25px;
+        background: rgba(0, 212, 255, 0.05);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 8px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .compliance-item:hover {
+        transform: translateY(-5px);
+        background: rgba(0, 212, 255, 0.08);
+        border-color: rgba(0, 212, 255, 0.4);
+      }
+
+      .compliance-icon {
+        font-size: 32px;
+        margin-bottom: 15px;
+      }
+
+      /* Quality Process */
+      .verify-process {
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 12px;
+        padding: 30px;
+        margin: 30px 0;
+      }
+
+      .verify-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .verify-item:last-child {
+        border-bottom: none;
+      }
+
+      .verify-letter {
+        font-size: 24px;
+        font-weight: 700;
+        color: #00d4ff;
+        margin-right: 20px;
+        min-width: 30px;
+      }
+
+      .verify-content h4 {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 5px;
+      }
+
+      .verify-content p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+      }
+
+      /* Rights List */
+      .rights-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .rights-list li {
+        padding: 15px 0 15px 40px;
+        position: relative;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .rights-list li:hover {
+        padding-left: 45px;
+        background: rgba(0, 212, 255, 0.02);
+      }
+
+      .rights-list li::before {
+        content: "→";
+        position: absolute;
+        left: 15px;
+        color: #00d4ff;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      /* Changelog Table */
+      .changelog-table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+      }
+
+      .changelog-table th,
+      .changelog-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+      }
+
+      .changelog-table th {
+        background: rgba(0, 212, 255, 0.1);
+        color: #00d4ff;
+        font-weight: 600;
+      }
+
+      .changelog-table td {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Section Headers */
+      .section-number {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 212, 255, 0.3),
+          rgba(0, 212, 255, 0.1)
+        );
+        border: 1px solid #00d4ff;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 35px;
+        margin-right: 15px;
+        font-weight: 600;
+        color: #00d4ff;
+      }
+
+      h2 {
+        display: flex;
+        align-items: center;
+        color: #00d4ff;
+        font-size: 24px;
+        font-weight: 400;
+        margin: 40px 0 20px;
+        letter-spacing: 1px;
+      }
+
+      h3 {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 18px;
+        font-weight: 500;
+        margin: 25px 0 15px;
+      }
+
+      /* Interactive Elements */
+      .expand-section {
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.3s ease;
+      }
+
+      .expand-section:hover {
+        color: #00ffff;
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .section-content.expanded {
+        max-height: 2000px;
+      }
+    </style>
+  </head>
+  <body class="visible">
+    <!-- Navigation Header -->
+    <header class="page-header" id="pageHeader">
+      <div class="page-nav-container">
+        <a href="../index-hybrid.html" style="text-decoration: none">
+          <!-- Logo wird von page-core.js eingefügt -->
+        </a>
+
+        <nav>
+          <ul class="page-nav-menu">
+            <li class="page-nav-item">
+              <a href="../index-hybrid.html" class="page-nav-link">
+                ← Zurück zur Hauptseite
+              </a>
+            </li>
+            <li class="page-nav-item">
+              <a
+                href="impressum.html"
+                class="page-nav-link"
+                data-page="impressum"
+                >Impressum</a
+              >
+            </li>
+            <li class="page-nav-item">
+              <a
+                href="datenschutz.html"
+                class="page-nav-link"
+                data-page="datenschutz"
+                >Datenschutz</a
+              >
+            </li>
+            <li class="page-nav-item">
+              <a href="agb.html" class="page-nav-link" data-page="agb">AGB</a>
+            </li>
+            <li class="page-nav-item">
+              <a
+                href="ki-transparenz.html"
+                class="page-nav-link"
+                data-page="ki-transparenz"
+              >
+                <span
+                  style="
+                    display: inline-block;
+                    padding: 2px 6px;
+                    background: rgba(0, 212, 255, 0.2);
+                    border: 1px solid rgba(0, 212, 255, 0.4);
+                    border-radius: 4px;
+                    font-size: 9px;
+                    margin-right: 5px;
+                  "
+                  >AI Act</span
+                >
+                KI-Transparenz
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Background Effects -->
+    <div class="page-particles" id="pageParticles"></div>
+
+    <!-- Main Content -->
+    <main class="page-container">
+      <!-- Hero Section -->
+      <section class="page-hero">
+        <h1 class="page-title">KI-Transparenz-Erklärung</h1>
+        <p class="page-subtitle">Unser Commitment zu verantwortungsvoller KI</p>
+      </section>
+
+      <!-- Legal Content -->
+      <div class="legal-content">
+        <!-- Manifest -->
+        <div class="manifest-box">
+          <h2>Unser KI-Transparenz-Manifest</h2>
+          <p
+            style="
+              font-size: 16px;
+              line-height: 1.8;
+              color: rgba(255, 255, 255, 0.8);
+            "
+          >
+            Bei CITECH wissen wir, dass Transparenz der Schlüssel zu
+            verantwortungsvoller KI-Nutzung ist. Als Bildungsanbieter im Bereich
+            Künstliche Intelligenz sehen wir uns in einer besonderen
+            Verantwortung: Wir nutzen KI nicht nur als Werkzeug, sondern lehren
+            auch ihren verantwortungsvollen Einsatz.
+          </p>
+          <p class="manifest-quote">
+            "Keine KI ohne Transparenz, keine Bildung ohne Verständnis."
+          </p>
+          <p
+            style="
+              color: rgba(255, 255, 255, 0.6);
+              font-size: 14px;
+              margin-top: 20px;
+            "
+          >
+            Diese Erklärung geht über die gesetzlichen Anforderungen des EU AI
+            Acts hinaus.<br />
+            Sie ist unser Versprechen an Sie.
+          </p>
+        </div>
+
+        <!-- Section 1: Website KI-Nutzung -->
+        <h2>
+          <span class="section-number">1</span> KI-Nutzung auf dieser Website
+        </h2>
+
+        <div class="transparency-card">
+          <h3>Wo KI zum Einsatz kommt:</h3>
+          <ul style="color: rgba(255, 255, 255, 0.7); line-height: 2">
+            <li>
+              <strong>Textinhalte:</strong> Teile unserer Website-Texte wurden
+              mit KI-Assistenten (GPT-4, Claude) erstellt und von unseren
+              Experten überarbeitet
+            </li>
+            <li>
+              <strong>Code & Funktionen:</strong> JavaScript-Funktionen und
+              CSS-Animationen wurden KI-unterstützt (Claude AI) entwickelt -
+              jede Zeile human-geprüft
+            </li>
+            <li>
+              <strong>Bilder & Grafiken:</strong> Einige visuelle Elemente
+              wurden mit KI-Tools generiert und bearbeitet
+            </li>
+            <li>
+              <strong>Übersetzungen:</strong> Mehrsprachige Inhalte werden
+              KI-gestützt übersetzt und human-verifiziert
+            </li>
+          </ul>
+
+          <h3 style="margin-top: 30px">Wo KEINE KI zum Einsatz kommt:</h3>
+          <ul style="color: rgba(255, 255, 255, 0.7); line-height: 2">
+            <li>
+              <strong>Logo & Branding:</strong> 100% KI-frei - künstlerisch
+              gestaltet
+            </li>
+            <li>
+              <strong>Personenbezogene Daten:</strong> Keine KI-Verarbeitung
+              Ihrer Daten
+            </li>
+            <li>
+              <strong>Tracking oder Profiling:</strong> Keine KI-Analyse Ihres
+              Verhaltens
+            </li>
+            <li>
+              <strong>Automatisierte Entscheidungen:</strong> Menschen treffen
+              alle Entscheidungen
+            </li>
+          </ul>
+
+          <div style="margin-top: 30px; text-align: center">
+            <strong style="color: rgba(255, 255, 255, 0.6)"
+              >Transparenz-Level dieser Website:</strong
+            ><br />
+            <div class="ai-transparency-level">
+              <span class="level-dot active"></span>
+              <span class="level-dot active"></span>
+              <span class="level-dot active"></span>
+              <span class="level-dot"></span>
+              <span class="level-dot"></span>
+              <span class="level-text"
+                >60% KI-unterstützt, 100% human-verifiziert</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: KI in Schulungen -->
+        <h2><span class="section-number">2</span> KI in unseren Schulungen</h2>
+
+        <div class="transparency-card">
+          <p style="font-size: 16px; margin-bottom: 20px">
+            <strong>Wir setzen KI als Lehrmittel ein, nicht als Lehrer.</strong>
+          </p>
+
+          <div class="compliance-grid">
+            <div class="compliance-item">
+              <div class="compliance-icon">🎓</div>
+              <h4 style="color: #00d4ff">Live-Demonstrationen</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Verschiedene KI-Modelle im praktischen Einsatz
+              </p>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">💻</div>
+              <h4 style="color: #00d4ff">Hands-on Training</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Schüler arbeiten direkt mit aktuellen KI-Tools
+              </p>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">🔍</div>
+              <h4 style="color: #00d4ff">Kritische Analyse</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Wir zeigen Stärken UND Schwächen von KI
+              </p>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">⚖️</div>
+              <h4 style="color: #00d4ff">Ethik-Module</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Verpflichtend in allen unseren Kursen
+              </p>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: rgba(0, 212, 255, 0.05);
+              padding: 20px;
+              border-radius: 8px;
+              margin-top: 20px;
+            "
+          >
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              <strong>Wichtiger Hinweis:</strong> In Schulungen nutzen wir
+              Cloud-basierte Systeme für maximale Aktualität und
+              Demonstrationszwecke. Unsere für Unternehmen entwickelten Tools
+              laufen jedoch 100% offline.
+            </p>
+          </div>
+        </div>
+
+        <!-- Section 3: Qualitätsstandards -->
+        <h2>
+          <span class="section-number">3</span> Unsere KI-Qualitätsstandards
+        </h2>
+
+        <div class="transparency-card">
+          <h3>Der CITECH-Standard: Kein blind übernommener KI-Output</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 30px">
+            Jeder KI-generierte Inhalt durchläuft unseren strengen
+            VERIFY-Prozess:
+          </p>
+
+          <div class="verify-process">
+            <div class="verify-item">
+              <div class="verify-letter">V</div>
+              <div class="verify-content">
+                <h4>Validierung durch Fachexperten</h4>
+                <p>
+                  Technische und inhaltliche Überprüfung durch unser
+                  Expertenteam
+                </p>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-letter">E</div>
+              <div class="verify-content">
+                <h4>Ethik-Check auf Bias und Fairness</h4>
+                <p>
+                  Prüfung auf ungewollte Voreingenommenheiten und
+                  Diskriminierung
+                </p>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-letter">R</div>
+              <div class="verify-content">
+                <h4>Rechtliche Prüfung</h4>
+                <p>
+                  Compliance mit DSGVO, EU AI Act und allen relevanten Gesetzen
+                </p>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-letter">I</div>
+              <div class="verify-content">
+                <h4>Inhaltliche Faktenkontrolle</h4>
+                <p>Verifizierung aller Fakten und Aussagen auf Richtigkeit</p>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-letter">F</div>
+              <div class="verify-content">
+                <h4>Finale menschliche Freigabe</h4>
+                <p>
+                  Letzte Kontrolle und Freigabe durch verantwortliche
+                  Mitarbeiter
+                </p>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-letter">Y</div>
+              <div class="verify-content">
+                <h4>Yearly Review</h4>
+                <p>
+                  Jährliche Überprüfung und Aktualisierung aller KI-generierten
+                  Inhalte
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p
+            style="
+              text-align: center;
+              margin-top: 30px;
+              font-style: italic;
+              color: #00d4ff;
+              font-size: 18px;
+            "
+          >
+            "KI macht Vorschläge, Menschen treffen Entscheidungen."
+          </p>
+        </div>
+
+        <!-- Section 4: Risikomanagement -->
+        <h2><span class="section-number">4</span> Unser Risikomanagement</h2>
+
+        <div class="transparency-card">
+          <h3>Quartalsweise Risikoanalysen</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px">
+            Wir führen alle drei Monate eine umfassende Bewertung unserer
+            KI-Systeme durch:
+          </p>
+
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.4);
+              padding: 25px;
+              border-radius: 8px;
+            "
+          >
+            <ul style="list-style: none; padding: 0">
+              <li
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                "
+              >
+                <strong style="color: #00d4ff">Bias-Analyse:</strong>
+                <span style="color: rgba(255, 255, 255, 0.6)"
+                  >Prüfung auf ungewollte Voreingenommenheiten</span
+                >
+              </li>
+              <li
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                "
+              >
+                <strong style="color: #00d4ff">Qualitätskontrolle:</strong>
+                <span style="color: rgba(255, 255, 255, 0.6)"
+                  >Stichproben aller KI-generierten Inhalte</span
+                >
+              </li>
+              <li
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                "
+              >
+                <strong style="color: #00d4ff">Compliance-Check:</strong>
+                <span style="color: rgba(255, 255, 255, 0.6)"
+                  >Abgleich mit aktuellem EU AI Act</span
+                >
+              </li>
+              <li
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                "
+              >
+                <strong style="color: #00d4ff">Ethik-Review:</strong>
+                <span style="color: rgba(255, 255, 255, 0.6)"
+                  >Bewertung durch unser internes Ethik-Board</span
+                >
+              </li>
+              <li style="padding: 10px 0">
+                <strong style="color: #00d4ff">Feedback-Auswertung:</strong>
+                <span style="color: rgba(255, 255, 255, 0.6)"
+                  >Integration von Nutzer-Rückmeldungen</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 20px;
+              margin-top: 30px;
+            "
+          >
+            <div
+              style="
+                text-align: center;
+                padding: 15px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5)">
+                Letzte Analyse
+              </div>
+              <div style="font-size: 16px; color: #00d4ff; margin-top: 5px">
+                [DATUM]
+              </div>
+            </div>
+            <div
+              style="
+                text-align: center;
+                padding: 15px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5)">
+                Risikostufe
+              </div>
+              <div style="font-size: 16px; color: #00ff7f; margin-top: 5px">
+                Minimal
+              </div>
+            </div>
+            <div
+              style="
+                text-align: center;
+                padding: 15px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5)">
+                Nächste Analyse
+              </div>
+              <div style="font-size: 16px; color: #00d4ff; margin-top: 5px">
+                [DATUM + 3 Monate]
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Ihre Rechte -->
+        <h2>
+          <span class="section-number">5</span> Ihre Rechte - Unsere Pflichten
+        </h2>
+
+        <div class="transparency-card">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px">
+            <div>
+              <h3>Sie haben das Recht auf:</h3>
+              <ul class="rights-list">
+                <li>
+                  <strong>Information:</strong> Wann und wie KI eingesetzt wurde
+                </li>
+                <li>
+                  <strong>Transparenz:</strong> Welche KI-Systeme wir nutzen
+                </li>
+                <li>
+                  <strong>Alternative:</strong> Menschliche Bearbeitung auf
+                  Wunsch
+                </li>
+                <li><strong>Korrektur:</strong> Meldung von KI-Fehlern</li>
+                <li>
+                  <strong>Feedback:</strong> Ihre Meinung zu unserer KI-Nutzung
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Wir verpflichten uns zu:</h3>
+              <ul class="rights-list">
+                <li><strong>Offenheit:</strong> Keine versteckte KI-Nutzung</li>
+                <li>
+                  <strong>Kennzeichnung:</strong> Klare Markierung von
+                  KI-Inhalten
+                </li>
+                <li><strong>Qualität:</strong> Nur geprüfte KI-Outputs</li>
+                <li>
+                  <strong>Verbesserung:</strong> Kontinuierliche Optimierung
+                </li>
+                <li><strong>Dialog:</strong> Offenes Ohr für Ihre Bedenken</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: KI-Tools -->
+        <h2>
+          <span class="section-number">6</span> KI-Tools in unseren Angeboten
+        </h2>
+
+        <div class="transparency-card">
+          <h3>Für Unternehmen entwickelte Tools</h3>
+          <p style="font-size: 18px; color: #00d4ff; margin-bottom: 20px">
+            100% Offline-Betrieb - Ihre Daten bleiben bei Ihnen
+          </p>
+          <div class="ai-transparency-level" style="justify-content: center">
+            <span class="level-dot active"></span>
+            <span class="level-dot active"></span>
+            <span class="level-dot active"></span>
+            <span class="level-dot active"></span>
+            <span class="level-dot active"></span>
+            <span class="level-text">100% Datenschutz garantiert</span>
+          </div>
+        </div>
+
+        <div class="transparency-card">
+          <h3>In Schulungen verwendete Systeme</h3>
+          <div class="compliance-grid">
+            <div class="compliance-item">
+              <h4 style="color: #00d4ff">GPT-4 / Claude</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Textgenerierung und Code-Assistenz
+              </p>
+            </div>
+            <div class="compliance-item">
+              <h4 style="color: #00d4ff">Stable Diffusion</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Bildgenerierung und -bearbeitung
+              </p>
+            </div>
+            <div class="compliance-item">
+              <h4 style="color: #00d4ff">GitHub Copilot</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Programmier-Unterstützung
+              </p>
+            </div>
+            <div class="compliance-item">
+              <h4 style="color: #00d4ff">LangChain</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                RAG-Systeme und Chains
+              </p>
+            </div>
+          </div>
+          <p
+            style="
+              margin-top: 20px;
+              padding: 15px;
+              background: rgba(255, 215, 0, 0.1);
+              border: 1px solid rgba(255, 215, 0, 0.3);
+              border-radius: 8px;
+              color: rgba(255, 255, 255, 0.8);
+            "
+          >
+            <strong>⚠️ Hinweis:</strong> In Schulungen nutzen wir Cloud-Services
+            zu Demonstrationszwecken. Alle Übungsdaten werden nach Kursende
+            vollständig gelöscht.
+          </p>
+        </div>
+
+        <!-- Section 7: Nachhaltigkeit -->
+        <h2>
+          <span class="section-number">7</span> Nachhaltigkeit & Verantwortung
+        </h2>
+
+        <div class="transparency-card">
+          <h3>Unser Beitrag zur nachhaltigen KI</h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 20px;
+              margin-top: 20px;
+            "
+          >
+            <div
+              style="
+                padding: 20px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <h4 style="color: #00d4ff; margin-bottom: 10px">
+                🌱 Energieeffizienz
+              </h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Bevorzugung energieeffizienter Modelle und lokaler Systeme
+              </p>
+            </div>
+            <div
+              style="
+                padding: 20px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <h4 style="color: #00d4ff; margin-bottom: 10px">
+                🔄 Ressourcenschonung
+              </h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Vermeidung unnötiger KI-Anfragen und Mehrfachberechnungen
+              </p>
+            </div>
+            <div
+              style="
+                padding: 20px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <h4 style="color: #00d4ff; margin-bottom: 10px">📚 Bildung</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Schulung in ressourcenschonendem KI-Einsatz
+              </p>
+            </div>
+            <div
+              style="
+                padding: 20px;
+                background: rgba(0, 212, 255, 0.05);
+                border-radius: 8px;
+              "
+            >
+              <h4 style="color: #00d4ff; margin-bottom: 10px">
+                🏠 Lokale Systeme
+              </h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Offline-Tools reduzieren Datacenter-Belastung
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 8: Zukunftsvision -->
+        <h2><span class="section-number">8</span> Unsere Zukunftsvision</h2>
+
+        <div class="transparency-card">
+          <p style="font-size: 16px; margin-bottom: 30px">
+            Wir arbeiten kontinuierlich an der Verbesserung unserer
+            KI-Transparenz:
+          </p>
+          <div class="compliance-grid">
+            <div class="compliance-item">
+              <div class="compliance-icon">🏆</div>
+              <h4 style="color: #00d4ff">KI-Transparenz-Siegel</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Entwicklung eines Branchenstandards
+              </p>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">💡</div>
+              <h4 style="color: #00d4ff">Open Source</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Teilen unserer Erkenntnisse mit der Community
+              </p>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">🎓</div>
+              <h4 style="color: #00d4ff">Bildungsinitiative</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Kostenlose KI-Ethik-Workshops
+              </p>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">🔬</div>
+              <h4 style="color: #00d4ff">Forschung</h4>
+              <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+                Zusammenarbeit mit Universitäten
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 9: Kontakt -->
+        <h2>
+          <span class="section-number">9</span> Kontakt für KI-Transparenz
+        </h2>
+
+        <div class="transparency-card" style="text-align: center">
+          <h3 style="color: #00d4ff; margin-bottom: 20px">
+            Ihr Feedback ist uns wichtig!
+          </h3>
+
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.4);
+              padding: 25px;
+              border-radius: 8px;
+              margin-bottom: 25px;
+            "
+          >
+            <p style="font-size: 16px; margin-bottom: 15px">
+              <strong>KI-Transparenz-Beauftragter</strong>
+            </p>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Marcel Batur<br />
+              📧 m.batur@citech-ai.de<br />
+              📞 +49 (0) 89 123 456 789
+            </p>
+          </div>
+
+          <h4 style="color: rgba(255, 255, 255, 0.9); margin-bottom: 15px">
+            Melden Sie uns:
+          </h4>
+          <ul
+            style="
+              list-style: none;
+              padding: 0;
+              color: rgba(255, 255, 255, 0.7);
+            "
+          >
+            <li style="padding: 8px 0">• Unklare KI-Kennzeichnungen</li>
+            <li style="padding: 8px 0">• Qualitätsprobleme bei KI-Inhalten</li>
+            <li style="padding: 8px 0">• Verbesserungsvorschläge</li>
+            <li style="padding: 8px 0">• Ethische Bedenken</li>
+          </ul>
+        </div>
+
+        <!-- Changelog -->
+        <h2><span class="section-number">10</span> Changelog</h2>
+
+        <div class="transparency-card">
+          <table class="changelog-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Version</th>
+                <th>Änderung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>[DATUM]</td>
+                <td>1.0</td>
+                <td>Erste Veröffentlichung der KI-Transparenz-Erklärung</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div
+            style="
+              margin-top: 30px;
+              padding: 20px;
+              background: rgba(0, 212, 255, 0.05);
+              border-radius: 8px;
+              text-align: center;
+            "
+          >
+            <p style="color: rgba(255, 255, 255, 0.6)">
+              <strong
+                >Diese Erklärung wird quartalsweise überprüft und
+                aktualisiert.</strong
+              ><br />
+              Letzte Prüfung: [DATUM] | Nächste Prüfung: [DATUM + 3 Monate]
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Buttons -->
+    <button
+      class="back-to-top"
+      id="backToTop"
+      onclick="pageCore.scrollToTop()"
+    ></button>
+    <div class="neural-network-return" id="neuralReturn"></div>
+
+    <!-- Core JavaScript -->
+    <script src="../js/page-core.js"></script>
+
+    <!-- Page Specific JS for Interactive Elements -->
+    <script>
+      // Animated dots on scroll
+      window.addEventListener("scroll", () => {
+        const scrolled = window.scrollY;
+        const dots = document.querySelectorAll(".level-dot.active");
+        dots.forEach((dot, index) => {
+          const delay = index * 0.1;
+          dot.style.transform = `scale(${
+            1 + Math.sin(scrolled * 0.01 + delay) * 0.1
+          })`;
+        });
+      });
+
+      // Hover effects for transparency cards
+      const cards = document.querySelectorAll(".transparency-card");
+      cards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.boxShadow = "0 10px 40px rgba(0, 212, 255, 0.2)";
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.boxShadow = "none";
+        });
+      });
+    </script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/global-settings-button.js"></script>
+  </body>
+</html>

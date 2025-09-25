@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CITECH Methodik - 100% Offline KI-Weiterbildung. Sicher, DSGVO-konform, praxisorientiert.">
-    <title>Unsere Methodik - CITECH | 100% Offline KI-Training</title>
+    <meta name="description" content="CITECH Methodik - Praxisnahe KI-Schulungen, Compliance-Beratung und maßgeschneiderte Tool-Entwicklung">
+    <title>Unsere Expertise - CITECH | KI-Schulung, Beratung & Entwicklung</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -23,178 +23,187 @@
         .ai-cursor { display: none !important; }
         * { cursor: auto !important; }
         
-        /* Methodology Cards */
-        .method-card {
-            position: relative;
-            padding: 40px;
+        /* Core Service Cards */
+        .service-card {
             background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 20, 40, 0.7));
             border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
             overflow: hidden;
-            transition: all 0.4s ease;
         }
         
-        .method-card::before {
+        .service-card::before {
             content: '';
             position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #00d4ff, transparent, #00d4ff);
-            border-radius: 12px;
-            opacity: 0;
-            z-index: -1;
-            transition: opacity 0.4s ease;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: slideGlow 3s ease-in-out infinite;
         }
         
-        .method-card:hover::before {
-            opacity: 0.3;
-            animation: borderRotate 3s linear infinite;
+        @keyframes slideGlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
         
-        @keyframes borderRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
         }
         
-        .method-icon {
+        .service-icon {
             width: 80px;
             height: 80px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 212, 255, 0.1);
-            border: 2px solid rgba(0, 212, 255, 0.3);
-            border-radius: 50%;
-            position: relative;
-        }
-        
-        .method-icon::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 50%;
-            animation: iconPulse 2s ease-in-out infinite;
-        }
-        
-        @keyframes iconPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.2); opacity: 0; }
-        }
-        
-        .method-number {
-            font-size: 28px;
-            font-weight: 700;
-            color: #00d4ff;
-        }
-        
-        /* Security Badge */
-        .security-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 20px;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 30px;
-            margin: 10px;
-        }
-        
-        .security-badge .badge-icon {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        /* Process Timeline */
-        .process-timeline {
-            position: relative;
-            padding: 40px 0;
-            margin: 60px 0;
-        }
-        
-        .process-line {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, 
-                transparent, 
-                rgba(0, 212, 255, 0.3) 20%, 
-                rgba(0, 212, 255, 0.3) 80%, 
-                transparent);
-            z-index: 0;
-        }
-        
-        .process-steps {
-            display: flex;
-            justify-content: space-between;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .process-step {
-            text-align: center;
-            flex: 1;
-        }
-        
-        .step-dot {
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 15px;
-            background: #000;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
             border: 2px solid #00d4ff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 36px;
+            margin-right: 30px;
+        }
+        
+        .service-title h2 {
+            font-size: 32px;
+            font-weight: 300;
             color: #00d4ff;
-            position: relative;
+            margin: 0;
+            letter-spacing: 1px;
         }
         
-        .step-dot::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 50%;
-            animation: stepPulse 2s ease-in-out infinite;
-            animation-delay: calc(var(--step-index) * 0.2s);
+        .service-title p {
+            color: rgba(255,255,255,0.6);
+            margin-top: 5px;
+            font-size: 14px;
         }
         
-        @keyframes stepPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.5); opacity: 0; }
-        }
-        
-        /* Feature Grid */
-        .feature-grid {
+        .service-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 40px 0;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
         }
         
-        .feature-item {
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.4);
-            border-left: 3px solid #00d4ff;
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Method Cards */
+        .method-card {
+            position: relative;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(0, 20, 40, 0.6));
+            border: 1px solid rgba(0, 212, 255, 0.3);
             transition: all 0.3s ease;
         }
         
-        .feature-item:hover {
-            background: rgba(0, 0, 0, 0.6);
-            transform: translateX(5px);
+        .method-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .method-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: rgba(0, 212, 255, 0.2);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 200;
+            color: #00d4ff;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 20, 40, 0.8));
+            border: 2px solid #00d4ff;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .highlight-box h3 {
+            color: #00d4ff;
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+        
+        /* Tech Stack Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .tech-item {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
         }
     </style>
 </head>
@@ -212,11 +221,18 @@
                     <li class="page-nav-item">
                         <a href="../index-hybrid.html" class="page-nav-link">Start</a>
                     </li>
-                    <li class="page-nav-item">
-                        <a href="module.html" class="page-nav-link" data-page="module">Module</a>
+                    <li class="page-nav-item dropdown">
+                        <a href="#" class="page-nav-link" onclick="toggleDropdown(event)">
+                            Leistungen <span style="font-size: 10px;">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
+                        </ul>
                     </li>
                     <li class="page-nav-item">
-                        <a href="methodik.html" class="page-nav-link active" data-page="methodik">Methodik</a>
+                        <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
                     </li>
                     <li class="page-nav-item">
                         <a href="foerderung.html" class="page-nav-link" data-page="foerderung">Förderung</a>
@@ -243,209 +259,226 @@
         
         <!-- Hero Section -->
         <section class="page-hero">
-            <h1 class="page-title">100% Offline. 100% Sicher.</h1>
-            <p class="page-subtitle">Ihre KI-Weiterbildung ohne Kompromisse</p>
+            <h1 class="page-title">Drei Säulen der Expertise</h1>
+            <p class="page-subtitle">Schulung. Beratung. Entwicklung. Alles aus einer Hand.</p>
         </section>
         
-        <!-- Security Badges -->
-        <section class="page-section" style="text-align: center;">
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
-                <div class="security-badge">
-                    <div class="badge-icon">🔒</div>
-                    <span>DSGVO-konform</span>
+        <!-- Quick Stats -->
+        <section class="page-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">429</div>
+                    <div class="stat-label">Unterrichtseinheiten</div>
                 </div>
-                <div class="security-badge">
-                    <div class="badge-icon">🛡️</div>
-                    <span>EU AI Act ready</span>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Praxisanteil</div>
                 </div>
-                <div class="security-badge">
-                    <div class="badge-icon">🔐</div>
-                    <span>Datenschutz garantiert</span>
+                <div class="stat-item">
+                    <div class="stat-value">DSGVO</div>
+                    <div class="stat-label">Konform</div>
                 </div>
-                <div class="security-badge">
-                    <div class="badge-icon">✓</div>
-                    <span>AZAV-zertifiziert</span>
+                <div class="stat-item">
+                    <div class="stat-value">ISO</div>
+                    <div class="stat-label">Zertifiziert</div>
                 </div>
             </div>
         </section>
         
-        <!-- Core Methodology -->
+        <!-- Service 1: KI-Schulungen -->
+        <section class="page-section">
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">🎓</div>
+                    <div class="service-title">
+                        <h2>KI-Schulungen</h2>
+                        <p>Praxisnahes Lernen mit echten Use Cases</p>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <div>
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">Unsere Lernphilosophie</h3>
+                        <ul class="feature-list">
+                            <li>80% praktische Übungen mit realen Projekten aus Ihrer Branche</li>
+                            <li>Kleine Lerngruppen für maximale individuelle Betreuung</li>
+                            <li>Erfahrene Dozenten aus der KI-Praxis mit didaktischer Expertise</li>
+                            <li>Sofort anwendbares Wissen für Ihren Arbeitsalltag</li>
+                            <li>Regelmäßige Wiederholungen für nachhaltigen Lernerfolg</li>
+                            <li>Zertifizierte Abschlüsse mit Prüfung und Fachgespräch</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">Technologie-Stack</h3>
+                        <p style="margin-bottom: 20px; color: rgba(255,255,255,0.7);">
+                            Wir arbeiten mit allen führenden KI-Systemen und Automatisierungs-Tools:
+                        </p>
+                        <div class="tech-grid">
+                            <div class="tech-item">ChatGPT/GPT-4</div>
+                            <div class="tech-item">Claude</div>
+                            <div class="tech-item">Gemini</div>
+                            <div class="tech-item">Midjourney</div>
+                            <div class="tech-item">n8n</div>
+                            <div class="tech-item">Make.com</div>
+                            <div class="tech-item">Python</div>
+                            <div class="tech-item">LangChain</div>
+                            <div class="tech-item">RAG-Systeme</div>
+                            <div class="tech-item">Ollama</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <h3>Verstehen kommt von Anwenden</h3>
+                    <p style="color: rgba(255,255,255,0.7);">
+                        Unsere Teilnehmer arbeiten vom ersten Tag an mit echten KI-Tools. 
+                        Theorie wird sofort in die Praxis umgesetzt - so bleibt das Wissen hängen.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Service 2: Compliance-Beratung -->
+        <section class="page-section">
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">⚖️</div>
+                    <div class="service-title">
+                        <h2>Compliance-Beratung</h2>
+                        <p>Rechtssichere KI-Implementierung nach EU-Standards</p>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <div>
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">Unsere Expertise</h3>
+                        <ul class="feature-list">
+                            <li>EU AI Act Compliance - Vollständige Konformität sicherstellen</li>
+                            <li>ISO/IEC 42001 - KI-Managementsysteme aufbauen</li>
+                            <li>ISO 9001 Integration - KI in bestehende QM-Systeme einbetten</li>
+                            <li>Risikoklassifizierung nach EU-Vorgaben</li>
+                            <li>Dokumentationspflichten erfüllen</li>
+                            <li>CE-Kennzeichnung für KI-Produkte vorbereiten</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">Ihr Nutzen</h3>
+                        <ul class="feature-list">
+                            <li>Rechtssicherheit bei KI-Projekten</li>
+                            <li>Vermeidung von Bußgeldern und Sanktionen</li>
+                            <li>Wettbewerbsvorteil durch frühzeitige Compliance</li>
+                            <li>Vertrauen bei Kunden und Partnern</li>
+                            <li>Nahtlose Integration in bestehende Systeme</li>
+                            <li>Zukunftssichere Prozesse und Strukturen</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.5); border-left: 3px solid #00d4ff;">
+                    <p style="color: rgba(255,255,255,0.8); font-style: italic;">
+                        "Wir verbinden Ihre vorhandenen Managementsysteme mit den neuen Anforderungen 
+                        der KI-Regulierung. So sind Sie optimal auf die Zukunft vorbereitet."
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Service 3: Tool-Entwicklung -->
+        <section class="page-section">
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">🛠️</div>
+                    <div class="service-title">
+                        <h2>KI-Tool Entwicklung</h2>
+                        <p>Maßgeschneiderte Offline-Lösungen für maximale Datenhoheit</p>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <div>
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">100% Offline, 100% Sicher</h3>
+                        <ul class="feature-list">
+                            <li>Vollständige Datenhoheit - Ihre Daten bleiben bei Ihnen</li>
+                            <li>Hosting in deutschen Rechenzentren</li>
+                            <li>DSGVO-konforme Implementierung</li>
+                            <li>Keine Cloud-Abhängigkeit oder API-Gebühren</li>
+                            <li>Maßgeschneiderte Lösungen für Ihre Prozesse</li>
+                            <li>Open-Source Technologien ohne Vendor-Lock-in</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #00d4ff; margin-bottom: 20px;">Unsere Lösungen</h3>
+                        <ul class="feature-list">
+                            <li>Offline RAG-Systeme für Ihr Unternehmenswissen</li>
+                            <li>Intelligente Chatbots für Support und Vertrieb</li>
+                            <li>Automatisierte Dokumentenverarbeitung</li>
+                            <li>Predictive Analytics für Ihre Geschäftsprozesse</li>
+                            <li>Computer Vision für Qualitätskontrolle</li>
+                            <li>Custom LLMs für spezielle Anforderungen</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <h3>🇩🇪 Made & Hosted in Germany</h3>
+                    <p style="color: rgba(255,255,255,0.7);">
+                        Alle unsere Lösungen werden in Deutschland entwickelt und gehostet. 
+                        Ihre sensiblen Daten verlassen niemals deutsche Rechenzentren.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why CITECH Section -->
         <section class="page-section">
             <div class="section-header">
-                <h2 class="section-title">Unsere einzigartige Methodik</h2>
+                <h2 class="section-title">Warum CITECH?</h2>
                 <p class="section-description">
-                    Wir bringen die KI zu Ihnen - nicht Ihre Daten in die Cloud. 
-                    Trainieren Sie mit echten KI-Systemen, komplett offline, auf Ihrer Hardware.
+                    Drei Kompetenzbereiche, ein Partner - für Ihre erfolgreiche KI-Transformation
                 </p>
             </div>
             
             <div class="grid-container grid-3">
                 <div class="method-card">
-                    <div class="method-icon">
-                        <div class="method-number">01</div>
-                    </div>
-                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px;">Lokale Installation</h3>
-                    <p style="text-align: center; color: rgba(255,255,255,0.7);">
-                        Wir installieren alle KI-Tools direkt auf Ihren Systemen. 
-                        Keine Cloud-Abhängigkeit, keine Datenlecks, volle Kontrolle.
+                    <div class="method-number">01</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">Ganzheitlicher Ansatz</h3>
+                    <p style="color: rgba(255,255,255,0.7);">
+                        Von der Schulung über die Beratung bis zur Implementierung - 
+                        wir begleiten Sie auf dem gesamten Weg.
                     </p>
                 </div>
                 
                 <div class="method-card">
-                    <div class="method-icon">
-                        <div class="method-number">02</div>
-                    </div>
-                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px;">Praxis-Fokus</h3>
-                    <p style="text-align: center; color: rgba(255,255,255,0.7);">
-                        80% praktische Übungen, 20% Theorie. Sie arbeiten mit echten 
-                        Use Cases aus Ihrem Unternehmen.
+                    <div class="method-number">02</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">Praxiserprobt</h3>
+                    <p style="color: rgba(255,255,255,0.7);">
+                        Unsere Experten kommen aus der Praxis und kennen die 
+                        Herausforderungen der KI-Integration.
                     </p>
                 </div>
                 
                 <div class="method-card">
-                    <div class="method-icon">
-                        <div class="method-number">03</div>
-                    </div>
-                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px;">Sofort anwendbar</h3>
-                    <p style="text-align: center; color: rgba(255,255,255,0.7);">
-                        Nach der Schulung können Sie sofort loslegen. Alle Tools 
-                        bleiben auf Ihren Systemen verfügbar.
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Learning Process -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Ihr Lernprozess</h2>
-            </div>
-            
-            <div class="process-timeline">
-                <div class="process-line"></div>
-                <div class="process-steps">
-                    <div class="process-step">
-                        <div class="step-dot" style="--step-index: 0;">1</div>
-                        <h4 style="color: #00d4ff; margin-bottom: 5px;">Analyse</h4>
-                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Ihre Anforderungen</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-dot" style="--step-index: 1;">2</div>
-                        <h4 style="color: #00d4ff; margin-bottom: 5px;">Setup</h4>
-                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Lokale Installation</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-dot" style="--step-index: 2;">3</div>
-                        <h4 style="color: #00d4ff; margin-bottom: 5px;">Training</h4>
-                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Intensiv-Schulung</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-dot" style="--step-index: 3;">4</div>
-                        <h4 style="color: #00d4ff; margin-bottom: 5px;">Praxis</h4>
-                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Reale Projekte</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-dot" style="--step-index: 4;">5</div>
-                        <h4 style="color: #00d4ff; margin-bottom: 5px;">Support</h4>
-                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Nachbetreuung</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Why Offline -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Warum 100% Offline?</h2>
-            </div>
-            
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <h4 style="color: #00d4ff; margin-bottom: 10px;">🔒 Datenschutz</h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
-                        Ihre sensiblen Daten verlassen niemals Ihr Unternehmen
-                    </p>
-                </div>
-                <div class="feature-item">
-                    <h4 style="color: #00d4ff; margin-bottom: 10px;">⚡ Performance</h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
-                        Keine Latenz, keine Internetabhängigkeit
-                    </p>
-                </div>
-                <div class="feature-item">
-                    <h4 style="color: #00d4ff; margin-bottom: 10px;">💰 Kosteneffizienz</h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
-                        Keine laufenden Cloud-Kosten oder API-Gebühren
-                    </p>
-                </div>
-                <div class="feature-item">
-                    <h4 style="color: #00d4ff; margin-bottom: 10px;">🎯 Anpassbarkeit</h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
-                        100% auf Ihre Bedürfnisse zugeschnitten
-                    </p>
-                </div>
-                <div class="feature-item">
-                    <h4 style="color: #00d4ff; margin-bottom: 10px;">🛡️ Compliance</h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
-                        DSGVO, EU AI Act und alle Regularien erfüllt
-                    </p>
-                </div>
-                <div class="feature-item">
-                    <h4 style="color: #00d4ff; margin-bottom: 10px;">🔄 Unabhängigkeit</h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
-                        Keine Abhängigkeit von externen Anbietern
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Technologies We Teach -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Technologien die wir schulen</h2>
-                <p class="section-description">
-                    Alle führenden KI-Frameworks und Tools - lokal installiert und einsatzbereit
-                </p>
-            </div>
-            
-            <div class="grid-container grid-4">
-                <div class="card" style="text-align: center;">
-                    <h4 style="color: #00d4ff;">LLMs</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.5);">
-                        Llama, Mistral, GPT4All
-                    </p>
-                </div>
-                <div class="card" style="text-align: center;">
-                    <h4 style="color: #00d4ff;">Frameworks</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.5);">
-                        LangChain, Ollama, vLLM
-                    </p>
-                </div>
-                <div class="card" style="text-align: center;">
-                    <h4 style="color: #00d4ff;">Vector DBs</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.5);">
-                        Chroma, Pinecone, Weaviate
-                    </p>
-                </div>
-                <div class="card" style="text-align: center;">
-                    <h4 style="color: #00d4ff;">Tools</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.5);">
-                        ComfyUI, Stable Diffusion
+                    <div class="method-number">03</div>
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">Zukunftssicher</h3>
+                    <p style="color: rgba(255,255,255,0.7);">
+                        Mit uns sind Sie rechtlich abgesichert und technologisch 
+                        auf dem neuesten Stand.
                     </p>
                 </div>
             </div>
         </section>
         
         <!-- CTA Section -->
-        <section class="page-section" style="text-align: center; padding: 80px 40px;">
-            <h2 class="section-title">Bereit für sichere KI-Innovation?</h2>
-            <p style="color: rgba(255,255,255,0.7); margin: 20px 0 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                Entdecken Sie, wie Sie KI sicher und effizient in Ihrem Unternehmen einsetzen können - 
-                ohne Kompromisse beim Datenschutz.
+        <section class="page-section" style="text-align: center; padding: 60px 20px;">
+            <h2 style="font-size: 32px; font-weight: 200; margin-bottom: 20px;">
+                Lassen Sie uns über Ihre KI-Zukunft sprechen
+            </h2>
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 30px;">
+                Egal ob Schulung, Beratung oder Entwicklung - wir finden die passende Lösung für Sie.
             </p>
             <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="kontakt.html" class="btn btn-primary">Beratungstermin vereinbaren</a>
-                <a href="module.html" class="btn" style="border-color: #00d4ff; color: #00d4ff;">Module ansehen</a>
+                <a href="kontakt.html" class="btn btn-primary">Kostenlose Erstberatung →</a>
+                <a href="module.html" class="btn" style="border-color: rgba(255,255,255,0.3);">Schulungen ansehen →</a>
             </div>
         </section>
         
@@ -453,9 +486,10 @@
     
     <!-- Footer Buttons -->
     <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
-    <div class="neural-network-return" id="neuralReturn"></div>
     
     <!-- Core JavaScript -->
     <script src="../js/page-core.js"></script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/global-settings-button.js"></script>
 </body>
 </html>

@@ -208,14 +208,21 @@
                     <li class="page-nav-item">
                         <a href="../index-hybrid.html" class="page-nav-link">Start</a>
                     </li>
-                    <li class="page-nav-item">
-                        <a href="module.html" class="page-nav-link" data-page="module">Module</a>
+                    <li class="page-nav-item dropdown">
+                        <a href="#" class="page-nav-link" onclick="toggleDropdown(event)">
+                            Leistungen <span style="font-size: 10px;">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
+                        </ul>
                     </li>
                     <li class="page-nav-item">
                         <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
                     </li>
                     <li class="page-nav-item">
-                        <a href="foerderung.html" class="page-nav-link active" data-page="foerderung">Förderung</a>
+                        <a href="foerderung.html" class="page-nav-link" data-page="foerderung">Förderung</a>
                     </li>
                     <li class="page-nav-item">
                         <a href="team.html" class="page-nav-link" data-page="team">Team</a>
@@ -486,5 +493,7 @@
     
     <!-- Core JavaScript -->
     <script src="../js/page-core.js"></script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/global-settings-button.js"></script>
 </body>
 </html>

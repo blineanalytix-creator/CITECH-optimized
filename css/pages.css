@@ -112,9 +112,13 @@
     min-height: 100vh;
     padding-top: 120px;
     padding-bottom: 80px;
-    background: radial-gradient(ellipse at top center, 
-        rgba(0, 20, 40, 0.3) 0%, 
-        var(--color-black) 40%
+    background: radial-gradient(ellipse 800px 2000px at top center,  /* Ellipse Form definieren */
+            rgba(0, 30, 60, 0.4) 0%,      /* Etwas heller am Start */
+            rgba(0, 20, 40, 0.25) 20%,    /* Zusätzliche Schicht */
+            rgba(0, 15, 30, 0.15) 40%,    /* Weiterer Verlauf */
+            rgba(0, 10, 20, 0.08) 60%,    /* Noch subtiler */
+            rgba(0, 5, 10, 0.04) 80%,     /* Fast transparent */
+            var(--color-black) 100%        /* Erst ganz unten schwarz */
     );
     position: relative;
     overflow-x: hidden;
@@ -139,6 +143,8 @@
     border-radius: 50%;
     opacity: 0;
     animation: pageParticleFloat 15s linear infinite;
+    filter: blur(0.5px);
+    box-shadow: 0 0 04px rgba(0, 212, 255, 0.4);
 }
 
 @keyframes pageParticleFloat {
@@ -472,4 +478,55 @@
     .page-section {
         padding: 40px 20px;
     }
+}
+/* Dropdown Menu Styles */
+.page-nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 220px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-top: 10px;
+    list-style: none;
+}
+
+.dropdown-menu.show {
+    display: block;
+    animation: dropdownFade 0.3s ease;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-link {
+    display: block;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.dropdown-link:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    padding-left: 25px;
 }

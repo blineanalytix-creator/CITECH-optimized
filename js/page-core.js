@@ -65,7 +65,7 @@ const pageCore = {
         const particlesContainer = document.getElementById('pageParticles');
         if (!particlesContainer) return;
         
-        const particleCount = window.innerWidth > 768 ? 20 : 10; // Weniger auf Mobile
+        const particleCount = window.innerWidth > 768 ? 35 : 35; // Weniger auf Mobile
         
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
@@ -692,3 +692,28 @@ if (document.readyState === 'loading') {
 
 // Export for global use
 window.pageCore = pageCore;
+// Dropdown Toggle Function
+function toggleDropdown(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    const dropdown = event.target.closest('.dropdown');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    
+    // Close all other dropdowns
+    document.querySelectorAll('.dropdown-menu').forEach(m => {
+        if (m !== menu) m.classList.remove('show');
+    });
+    
+    // Toggle current dropdown
+    menu.classList.toggle('show');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.classList.remove('show');
+        });
+    }
+});

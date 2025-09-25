@@ -237,8 +237,15 @@
                     <li class="page-nav-item">
                         <a href="../index-hybrid.html" class="page-nav-link">Start</a>
                     </li>
-                    <li class="page-nav-item">
-                        <a href="module.html" class="page-nav-link" data-page="module">Module</a>
+                    <li class="page-nav-item dropdown">
+                        <a href="#" class="page-nav-link" onclick="toggleDropdown(event)">
+                            Leistungen <span style="font-size: 10px;">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
+                        </ul>
                     </li>
                     <li class="page-nav-item">
                         <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
@@ -253,7 +260,7 @@
                         <a href="termine.html" class="page-nav-link" data-page="termine">Termine</a>
                     </li>
                     <li class="page-nav-item">
-                        <a href="kontakt.html" class="page-nav-link active" data-page="kontakt">Kontakt</a>
+                        <a href="kontakt.html" class="page-nav-link" data-page="kontakt">Kontakt</a>
                     </li>
                 </ul>
             </nav>
@@ -518,5 +525,7 @@
             alert('Vielen Dank für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden bei Ihnen.');
         });
     </script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/global-settings-button.js"></script>
 </body>
 </html>

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CITECH Seiteneinstellungen - Passen Sie die Darstellung an Ihre Bedürfnisse an">
+    <title>Seiteneinstellungen - CITECH</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    
+    <!-- Page-Specific Styles -->
+    <style>
+        body {
+            opacity: 1 !important;
+            overflow-y: auto !important;
+            background: #000;
+            position: relative;
+        }
+        
+        /* Custom Cursor deaktiviert für diese Seite */
+        .ai-cursor { 
+            display: none !important; 
+        }
+        
+        /* Cursor Fix - Stelle sicher dass der normale Cursor sichtbar ist */
+        * {
+            cursor: auto;
+        }
+        
+        button, a, .theme-option, .size-btn, .toggle-switch, .btn-quantum {
+            cursor: pointer !important;
+        }
+        
+        /* Quantum Background Animation */
+        .quantum-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .quantum-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, 
+                rgba(0, 212, 255, 0.15) 0%, 
+                rgba(0, 212, 255, 0.05) 30%,
+                transparent 70%);
+            filter: blur(40px);
+            animation: quantumFloat 20s ease-in-out infinite;
+        }
+        
+        .quantum-orb:nth-child(1) {
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+        
+        .quantum-orb:nth-child(2) {
+            bottom: -200px;
+            left: -200px;
+            animation-delay: 10s;
+            background: radial-gradient(circle at center, 
+                rgba(0, 100, 255, 0.15) 0%, 
+                rgba(0, 50, 255, 0.05) 30%,
+                transparent 70%);
+        }
+        
+        @keyframes quantumFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -30px) scale(1.1); }
+            66% { transform: translate(-30px, 50px) scale(0.9); }
+        }
+        
+        /* Neural Grid Background */
+        .neural-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            animation: gridMove 30s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+        
+        /* Main Container */
+        .settings-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 140px 40px 60px;
+            z-index: 10;
+        }
+        
+        /* Animated Header */
+        .settings-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .settings-title {
+            font-size: 48px;
+            font-weight: 200;
+            background: linear-gradient(135deg, #fff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% { filter: brightness(1) drop-shadow(0 0 20px rgba(0, 212, 255, 0.3)); }
+            100% { filter: brightness(1.2) drop-shadow(0 0 30px rgba(0, 212, 255, 0.6)); }
+        }
+        
+        .settings-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* Settings Cards Grid */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 1100px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Futuristic Card Design */
+        .settings-card {
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.9) 0%, 
+                rgba(0, 20, 40, 0.7) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .settings-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #00d4ff, 
+                transparent);
+            animation: scanLine 3s linear infinite;
+        }
+        
+        @keyframes scanLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .settings-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 
+                0 10px 40px rgba(0, 212, 255, 0.2),
+                inset 0 0 30px rgba(0, 212, 255, 0.05);
+        }
+        
+        /* Card Title with Icon */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, 
+                rgba(0, 212, 255, 0.2) 0%, 
+                rgba(0, 212, 255, 0.05) 70%);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 400;
+            color: #00d4ff;
+            letter-spacing: 1px;
+        }
+        
+        /* Setting Items */
+        .setting-item {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .setting-item:nth-child(1) { animation-delay: 0.1s; }
+        .setting-item:nth-child(2) { animation-delay: 0.2s; }
+        .setting-item:nth-child(3) { animation-delay: 0.3s; }
+        .setting-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .setting-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .setting-description {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Theme Selector - Holographic Style */
+        .theme-selector {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .theme-option {
+            flex: 1;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theme-option::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, 
+                rgba(0, 212, 255, 0.4) 0%, 
+                transparent 70%);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .theme-option:hover::after {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .theme-option.active {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            box-shadow: 
+                inset 0 0 20px rgba(0, 212, 255, 0.2),
+                0 0 20px rgba(0, 212, 255, 0.1);
+        }
+        
+        .theme-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .theme-name {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .theme-option.active .theme-name {
+            color: #00d4ff;
+        }
+        
+        /* Font Size Control - Quantum Style */
+        .size-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .size-btn:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.5);
+            color: #00d4ff;
+            transform: scale(1.1);
+        }
+        
+        .size-btn.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+            color: #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        /* Futuristic Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(255, 255, 255, 0.4) 100%);
+            top: 2px;
+            left: 3px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toggle-switch.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+        }
+        
+        .toggle-switch.active::after {
+            left: 33px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0088cc 100%);
+            box-shadow: 0 2px 15px rgba(0, 212, 255, 0.5);
+        }
+        
+        .toggle-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        /* Preview Section */
+        .preview-section {
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.95) 0%, 
+                rgba(0, 30, 60, 0.8) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .preview-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                transparent 0deg,
+                rgba(0, 212, 255, 0.1) 60deg,
+                transparent 120deg
+            );
+            animation: rotate360 20s linear infinite;
+        }
+        
+        @keyframes rotate360 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .preview-title {
+            font-size: 24px;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .preview-text {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 60px;
+        }
+        
+        .btn-quantum {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.1) 0%, 
+                rgba(0, 212, 255, 0.2) 100%);
+            border: 1px solid #00d4ff;
+            border-radius: 30px;
+            color: #00d4ff;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-quantum::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+        
+        .btn-quantum:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-quantum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.2) 0%, 
+                rgba(0, 212, 255, 0.3) 100%);
+        }
+        
+        .btn-quantum span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Particle settings - wichtig: pointer-events none! */
+        .particle {
+            position: fixed;
+            pointer-events: none !important;
+            opacity: 0;
+            z-index: 5;
+        }
+        
+        .particle.active {
+            animation: particleFloat 10s linear infinite;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .settings-container {
+                padding: 100px 20px 40px;
+            }
+            
+            .settings-title {
+                font-size: 32px;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-selector {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-quantum {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="visible">
+    <!-- Navigation Header -->
+    <header class="page-header" id="pageHeader">
+        <div class="page-nav-container">
+            <a href="../index-hybrid.html" style="text-decoration: none;">
+                <!-- Logo wird von page-core.js eingefügt -->
+            </a>
+            
+            <nav>
+                <ul class="page-nav-menu">
+                    <li class="page-nav-item">
+                        <a href="../index-hybrid.html" class="page-nav-link">
+                            ← Zurück zur Hauptseite
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Quantum Background Effects -->
+    <div class="quantum-bg">
+        <div class="quantum-orb"></div>
+        <div class="quantum-orb"></div>
+    </div>
+    
+    <!-- Neural Grid -->
+    <div class="neural-grid"></div>
+    
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+    
+    <!-- Main Content -->
+    <main class="settings-container">
+        
+        <!-- Animated Header -->
+        <div class="settings-header">
+            <h1 class="settings-title">SEITENEINSTELLUNGEN</h1>
+            <p class="settings-subtitle">Passen Sie die Darstellung an Ihre Bedürfnisse an</p>
+        </div>
+        
+        <!-- Settings Grid -->
+        <div class="settings-grid">
+            
+            <!-- Visual Settings Card -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <div class="card-icon">🎨</div>
+                    <h2 class="card-title">Visuelle Einstellungen</h2>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Farbschema</label>
+                    <p class="setting-description">Wählen Sie zwischen hellem und dunklem Design</p>
+                    <div class="theme-selector">
+                        <div class="theme-option active" onclick="setTheme('dark')">
+                            <div class="theme-icon">🌙</div>
+                            <div class="theme-name">Dunkel</div>
+                        </div>
+                        <div class="theme-option" onclick="setTheme('light')">
+                            <div class="theme-icon">☀️</div>
+                            <div class="theme-name">Hell</div>
+                        </div>
+                        <div class="theme-option" onclick="setTheme('auto')">
+                            <div class="theme-icon">🔄</div>
+                            <div class="theme-name">Auto</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Schriftgröße</label>
+                    <p class="setting-description">Passen Sie die Textgröße für bessere Lesbarkeit an</p>
+                    <div class="size-control">
+                        <button class="size-btn" onclick="setFontSize('small')">A-</button>
+                        <button class="size-btn active" onclick="setFontSize('normal')">A</button>
+                        <button class="size-btn" onclick="setFontSize('large')">A+</button>
+                        <button class="size-btn" onclick="setFontSize('xlarge')">A++</button>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Hoher Kontrast</label>
+                    <p class="setting-description">Erhöht den Kontrast für bessere Sichtbarkeit</p>
+                    <div class="toggle-container">
+                        <div class="toggle-switch" id="contrastToggle" onclick="toggleContrast()"></div>
+                        <span class="toggle-label">Deaktiviert</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Accessibility Card -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <div class="card-icon">♿</div>
+                    <h2 class="card-title">Barrierefreiheit</h2>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Animationen reduzieren</label>
+                    <p class="setting-description">Deaktiviert bewegte Elemente und Übergänge</p>
+                    <div class="toggle-container">
+                        <div class="toggle-switch" id="animationToggle" onclick="toggleAnimations()"></div>
+                        <span class="toggle-label">Aktiviert</span>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Animierter Cursor</label>
+                    <p class="setting-description">Schaltet den speziellen Mauszeiger ein/aus</p>
+                    <div class="toggle-container">
+                        <div class="toggle-switch" id="cursorToggle" onclick="toggleCursor()"></div>
+                        <span class="toggle-label">Aktiviert</span>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Verstärkte Fokus-Anzeige</label>
+                    <p class="setting-description">Zeigt deutlicher, welches Element gerade aktiv ist</p>
+                    <div class="toggle-container">
+                        <div class="toggle-switch" id="focusToggle" onclick="toggleFocus()"></div>
+                        <span class="toggle-label">Deaktiviert</span>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">Screenreader-Optimierung</label>
+                    <p class="setting-description">Verbessert die Kompatibilität mit Vorleseprogrammen</p>
+                    <div class="toggle-container">
+                        <div class="toggle-switch active" id="screenreaderToggle" onclick="toggleScreenreader()"></div>
+                        <span class="toggle-label">Aktiviert</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <h3 class="preview-title">Vorschau Ihrer Einstellungen</h3>
+            <p class="preview-text">
+                Dies ist ein Beispieltext, um Ihre aktuellen Einstellungen zu demonstrieren. 
+                Alle Änderungen werden sofort angewendet und automatisch gespeichert. 
+                CITECH - Wir formen KI-Experten mit modernster Technologie und praxisnahen Methoden.
+            </p>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn-quantum" onclick="saveSettings()">
+                <span>Einstellungen speichern</span>
+            </button>
+            <button class="btn-quantum" onclick="resetSettings()">
+                <span>Zurücksetzen</span>
+            </button>
+        </div>
+        
+    </main>
+    
+    <!-- Scripts -->
+    <script src="../js/page-core.js"></script>
+    <script>
+        // Initialize particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `rgba(0, 212, 255, ${Math.random() * 0.5 + 0.3})`;
+                particle.style.borderRadius = '50%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = 10 + Math.random() * 10 + 's';
+                particle.classList.add('active');
+                container.appendChild(particle);
+            }
+        }
+        
+        // Theme switching
+        function setTheme(theme) {
+            document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
+            event.target.closest('.theme-option').classList.add('active');
+            
+            if (theme === 'light') {
+                // Schöner blauer Gradient für Light Mode
+                document.body.style.background = 'linear-gradient(135deg, #001a4d 0%, #003d7a 25%, #0066cc 75%, #00a6ff 100%)';
+                document.body.style.color = '#ffffff';
+                
+                // Anpassungen für bessere Lesbarkeit im blauen Theme
+                document.querySelectorAll('.settings-card').forEach(card => {
+                    card.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)';
+                    card.style.backdropFilter = 'blur(10px)';
+                });
+                
+                document.querySelectorAll('.quantum-orb').forEach(orb => {
+                    orb.style.opacity = '0.3';
+                });
+                
+            } else if (theme === 'dark') {
+                // Dark Mode zurücksetzen
+                document.body.style.background = '#000';
+                document.body.style.color = '#fff';
+                
+                document.querySelectorAll('.settings-card').forEach(card => {
+                    card.style.background = '';
+                    card.style.backdropFilter = '';
+                });
+                
+                document.querySelectorAll('.quantum-orb').forEach(orb => {
+                    orb.style.opacity = '';
+                });
+                
+            } else {
+                // Auto mode - check system preference
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                setTheme(prefersDark ? 'dark' : 'light');
+            }
+            
+            localStorage.setItem('theme', theme);
+        }
+        
+        // Font size control
+        function setFontSize(size) {
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const sizes = {
+                'small': '14px',
+                'normal': '16px',
+                'large': '18px',
+                'xlarge': '20px'
+            };
+            
+            document.body.style.fontSize = sizes[size];
+            localStorage.setItem('fontSize', size);
+        }
+        
+        // Toggle functions
+        function toggleContrast() {
+            const toggle = document.getElementById('contrastToggle');
+            toggle.classList.toggle('active');
+            const label = toggle.nextElementSibling;
+            
+            if (toggle.classList.contains('active')) {
+                document.body.style.filter = 'contrast(1.5)';
+                label.textContent = 'Aktiviert';
+            } else {
+                document.body.style.filter = 'none';
+                label.textContent = 'Deaktiviert';
+            }
+            
+            localStorage.setItem('highContrast', toggle.classList.contains('active'));
+        }
+        
+        function toggleAnimations() {
+            const toggle = document.getElementById('animationToggle');
+            toggle.classList.toggle('active');
+            const label = toggle.nextElementSibling;
+            
+            if (toggle.classList.contains('active')) {
+                document.body.style.setProperty('--animation-play-state', 'paused');
+                label.textContent = 'Deaktiviert';
+            } else {
+                document.body.style.setProperty('--animation-play-state', 'running');
+                label.textContent = 'Aktiviert';
+            }
+            
+            localStorage.setItem('reducedMotion', toggle.classList.contains('active'));
+        }
+        
+        function toggleCursor() {
+            const toggle = document.getElementById('cursorToggle');
+            toggle.classList.toggle('active');
+            const label = toggle.nextElementSibling;
+            
+            label.textContent = toggle.classList.contains('active') ? 'Deaktiviert' : 'Aktiviert';
+            localStorage.setItem('customCursor', !toggle.classList.contains('active'));
+        }
+        
+        function toggleFocus() {
+            const toggle = document.getElementById('focusToggle');
+            toggle.classList.toggle('active');
+            const label = toggle.nextElementSibling;
+            
+            label.textContent = toggle.classList.contains('active') ? 'Aktiviert' : 'Deaktiviert';
+            localStorage.setItem('enhancedFocus', toggle.classList.contains('active'));
+        }
+        
+        function toggleScreenreader() {
+            const toggle = document.getElementById('screenreaderToggle');
+            toggle.classList.toggle('active');
+            const label = toggle.nextElementSibling;
+            
+            label.textContent = toggle.classList.contains('active') ? 'Aktiviert' : 'Deaktiviert';
+            localStorage.setItem('screenreaderOptimized', toggle.classList.contains('active'));
+        }
+        
+        // Save and Reset
+        function saveSettings() {
+            const btn = event.target.closest('.btn-quantum');
+            const originalText = btn.querySelector('span').textContent;
+            btn.querySelector('span').textContent = 'Gespeichert ✓';
+            btn.style.background = 'rgba(0, 255, 100, 0.2)';
+            
+            setTimeout(() => {
+                btn.querySelector('span').textContent = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+        
+        function resetSettings() {
+            if (confirm('Möchten Sie wirklich alle Einstellungen zurücksetzen?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Load saved settings
+            const savedTheme = localStorage.getItem('theme');
+            const savedFontSize = localStorage.getItem('fontSize');
+            const savedContrast = localStorage.getItem('highContrast');
+            const savedMotion = localStorage.getItem('reducedMotion');
+            
+            // Apply saved settings
+            if (savedTheme) {
+                // Apply theme
+            }
+            if (savedFontSize) {
+                // Apply font size
+            }
+            // etc...
+        });
+    </script>
+</body>
+</html>

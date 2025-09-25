@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CITECH Kurstermine 2025 - KI-Weiterbildung in München. Nächster Start: März 2025. Jetzt Platz sichern.">
-    <title>Termine & Kursstarts - CITECH | KI-Weiterbildung München</title>
+    <meta name="description" content="CITECH Kurstermine 2025 - KI-Weiterbildung. Nächster Start: März 2025. Jetzt Platz sichern.">
+    <title>Termine & Kursstarts - CITECH | KI-Weiterbildung</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -227,8 +227,15 @@
                     <li class="page-nav-item">
                         <a href="../index-hybrid.html" class="page-nav-link">Start</a>
                     </li>
-                    <li class="page-nav-item">
-                        <a href="module.html" class="page-nav-link" data-page="module">Module</a>
+                    <li class="page-nav-item dropdown">
+                        <a href="#" class="page-nav-link" onclick="toggleDropdown(event)">
+                            Leistungen <span style="font-size: 10px;">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
+                        </ul>
                     </li>
                     <li class="page-nav-item">
                         <a href="methodik.html" class="page-nav-link" data-page="methodik">Methodik</a>
@@ -240,7 +247,7 @@
                         <a href="team.html" class="page-nav-link" data-page="team">Team</a>
                     </li>
                     <li class="page-nav-item">
-                        <a href="termine.html" class="page-nav-link active" data-page="termine">Termine</a>
+                        <a href="termine.html" class="page-nav-link" data-page="termine">Termine</a>
                     </li>
                     <li class="page-nav-item">
                         <a href="kontakt.html" class="page-nav-link" data-page="kontakt">Kontakt</a>
@@ -323,7 +330,7 @@
                 <h2 class="section-title">Alle Termine 2025</h2>
                 <p class="section-description">
                     Vollzeit-Intensivkurse mit 46 Tagen Dauer. 
-                    Wahlweise vor Ort in München oder Remote.
+                    Wahlweise vor Ort in Essen oder Remote.
                 </p>
             </div>
             
@@ -474,7 +481,7 @@
             <div class="location-card">
                 <div class="location-icon">📍</div>
                 <div style="flex: 1;">
-                    <h3 style="color: #00d4ff; margin-bottom: 10px;">CITECH Schulungszentrum München</h3>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px;">CITECH Schulungszentrum Essen</h3>
                     <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px;">
                         Moderne Schulungsräume mit High-End Hardware für KI-Training.<br>
                         Direkte S-Bahn Anbindung | Parkplätze vorhanden | Barrierefrei
@@ -570,5 +577,7 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
     </script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/global-settings-button.js"></script>
 </body>
 </html>

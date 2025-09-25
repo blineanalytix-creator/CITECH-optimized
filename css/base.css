@@ -67,7 +67,35 @@
     --min-viewport-width: 1200px;
     --min-viewport-height: 700px;
 }
+/* Global Brightness Optimization */
+:root {
+    /* Default slightly brighter for better visibility */
+    --base-brightness: 1.05;
+}
 
+/* Brighten dark backgrounds slightly */
+.ai-container {
+    background: radial-gradient(ellipse at center, 
+        rgba(0, 20, 40, 0.4) 0%,  /* Lighter than before */
+        rgba(0, 0, 0, 0.95) 50%);
+}
+
+.content-panel {
+    background: rgba(0, 0, 0, 0.90); /* was 0.95 */
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.4); /* was 0.5 */
+}
+
+.transparency-card {
+    background: rgba(0, 0, 0, 0.5); /* was 0.6 */
+}
+
+/* Better visibility for text */
+p, .legal-section p {
+    color: rgba(255, 255, 255, 0.75); /* was 0.7 */
+}
 /* ============================================
    CSS Reset & Base
    ============================================ */

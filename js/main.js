@@ -1,7 +1,7 @@
 /**
  * CITECH - Main Application Logic
- * Version: 1.0
- * Description: Initializes and coordinates all systems
+ * Version: 1.1
+ * Description: Initializes and coordinates all systems with session memory
  */
 
 class AISystem {
@@ -62,8 +62,16 @@ class AISystem {
         // Initialize all systems
         this.initializeSystems();
         
-        // Start main animation sequence
-        this.startAnimationSequence();
+        // Check if animation was already seen in this session
+        if (sessionStorage.getItem('main-animation-seen')) {
+            // Skip directly to end state
+            this.skipToEndState();
+        } else {
+            // Start main animation sequence
+            this.startAnimationSequence();
+            // Mark animation as seen
+            sessionStorage.setItem('main-animation-seen', 'true');
+        }
         
         // Setup interaction handlers
         this.setupInteractionHandlers();
@@ -82,21 +90,46 @@ class AISystem {
         this.panelManager.setNeuralNetwork(this.neuralNetwork);
     }
 
-    startAnimationSequence() {
+startAnimationSequence() {
         // Text slide animation after 2 seconds
         setTimeout(() => {
             const aiText = document.getElementById('aiText');
             if (aiText) {
-                aiText.classList.add('slide-up');
+                // WICHTIG: Wir setzen NICHT transform initial, da CSS das schon macht!
+                // Nur will-change für Performance
+                aiText.style.willChange = 'transform';
+                
+                // Double requestAnimationFrame für smooth start
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        // Einfach die Klasse hinzufügen - CSS kümmert sich um den Rest
+                        aiText.classList.add('slide-up');
+                        
+                        // Clean up nach Animation (1.5s transition time)
+                        setTimeout(() => {
+                            aiText.style.willChange = 'auto';
+                        }, 1500);
+                    });
+                });
             }
             
             // After text slides, show network
             setTimeout(() => {
                 if (this.neuralNetwork) {
+                    // Optional: Network GPU-Optimierung
+                    const networkContainer = document.querySelector('.neural-network');
+                    if (networkContainer) {
+                        networkContainer.style.transform = 'translateZ(0)';
+                    }
                     this.neuralNetwork.revealNetwork();
                 }
                 
                 if (this.quantumEffect) {
+                    // Optional: Quantum nodes GPU-Optimierung
+                    const quantumContainer = document.getElementById('quantumNodesContainer');
+                    if (quantumContainer) {
+                        quantumContainer.style.willChange = 'transform';
+                    }
                     this.quantumEffect.showQuantumNodes();
                 }
                 
@@ -104,18 +137,125 @@ class AISystem {
                 const interactionContainer = document.getElementById('interactionContainer');
                 if (interactionContainer) {
                     setTimeout(() => {
+                        // GPU-Layer für interaction points
+                        interactionContainer.style.transform = 'translateZ(0)';
                         interactionContainer.classList.add('visible');
+                        
                         this.createInteractionPoints();
                         this.discoverPoints();
 
                         const skipBtn = document.getElementById('skipMainAnimation');
-                         if (skipBtn) {
+                        if (skipBtn) {
                             skipBtn.classList.add('hidden');
-                         }   
+                        }
+                        
+                        // Clean up will-change nach allen Animationen
+                        setTimeout(() => {
+                            if (quantumContainer) {
+                                quantumContainer.style.willChange = 'auto';
+                            }
+                            interactionContainer.style.willChange = 'auto';
+                        }, 2000);
                     }, 2000);
                 }
             }, 1500);
-        }, 3000);
+        }, 3000); // Zurück auf 3000ms für besseres Timing
+    }
+
+    skipToEndState() {
+        // Text direkt nach oben
+        const aiText = document.getElementById('aiText');
+        if (aiText) {
+            aiText.classList.add('slide-up');
+        }
+        
+        // Neural Network sofort sichtbar ohne Animation
+        if (this.neuralNetwork) {
+            // Direkt alle Paths und Nodes sichtbar machen
+            const paths = document.querySelectorAll('.neural-path');
+            const nodes = document.querySelectorAll('.neural-node');
+            
+            paths.forEach(path => {
+                path.style.animation = 'none';
+                path.style.opacity = '1';
+                path.style.strokeDashoffset = '0';
+            });
+            
+            nodes.forEach(node => {
+                node.style.animation = 'none';
+                node.style.opacity = '1';
+            });
+            
+            // Start ambient animations
+            this.neuralNetwork.startAmbientAnimations();
+        }
+        
+        // Quantum Nodes sofort sichtbar
+        if (this.quantumEffect) {
+            const quantumNodes = document.querySelectorAll('.quantum-node');
+            quantumNodes.forEach(node => {
+                node.classList.add('visible');
+            });
+        }
+        
+        // Interaction Points sofort sichtbar und discovered
+        const interactionContainer = document.getElementById('interactionContainer');
+        if (interactionContainer) {
+            interactionContainer.classList.add('visible');
+            
+            // Create points if not already created
+            if (interactionContainer.children.length === 0) {
+                this.createInteractionPoints();
+            }
+            
+            // Alle Punkte sofort als discovered markieren
+            setTimeout(() => {
+                const points = document.querySelectorAll('.interaction-point');
+                points.forEach(point => {
+                    point.classList.add('discovered');
+                });
+                this.discovered = points.length;
+            }, 100);
+        }
+        
+        // Skip Button verstecken
+        const skipBtn = document.getElementById('skipMainAnimation');
+        if (skipBtn) {
+            skipBtn.style.display = 'none';
+        }
+        
+        // Tabs und Footer sofort zeigen ohne Animation
+        const tabs = document.getElementById('accessTabs');
+        const footer = document.getElementById('legalFooter');
+        
+        if (tabs) {
+            tabs.style.animation = 'none';
+            tabs.style.opacity = '1';
+        }
+        
+        if (footer) {
+            footer.style.animation = 'none';
+            footer.style.opacity = '1';
+        }
+        
+        // Evolution direkt auf "Verstehend" setzen
+        this.understanding = 50;
+        this.evolutionStage = 2;
+        this.updateEvolution();
+        
+        // Logo sofort zeigen
+        const logo = document.getElementById('logo');
+        if (logo) {
+            logo.style.animation = 'none';
+            logo.style.opacity = '1';
+        }
+        
+        // Nav hint sofort zeigen und wieder ausblenden
+        const navHint = document.querySelector('.nav-hint');
+        if (navHint) {
+            navHint.style.animation = 'none';
+            navHint.style.opacity = '0';
+        }
     }
 
     createInteractionPoints() {
@@ -249,3 +389,64 @@ document.addEventListener('DOMContentLoaded', () => {
     window.aiSystem = new AISystem();
     window.aiSystem.init();
 });
+
+// Also make the skipMainAnimation function available globally (for the button)
+window.skipMainAnimation = function() {
+    // Skip Button ausblenden
+    const skipBtn = document.getElementById('skipMainAnimation');
+    if (skipBtn) {
+        skipBtn.classList.add('hidden');
+    }
+
+    // Text sofort nach oben verschieben
+    const aiText = document.getElementById('aiText');
+    if (aiText) {
+        aiText.classList.add('slide-up');
+    }
+
+    // Neural Network sofort zeigen
+    if (window.aiSystem && window.aiSystem.neuralNetwork) {
+        window.aiSystem.neuralNetwork.revealNetwork();
+    }
+
+    // Quantum Nodes sofort zeigen
+    if (window.aiSystem && window.aiSystem.quantumEffect) {
+        window.aiSystem.quantumEffect.showQuantumNodes();
+    }
+
+    // Interaction Points sofort zeigen
+    const interactionContainer = document.getElementById('interactionContainer');
+    if (interactionContainer) {
+        interactionContainer.classList.add('visible');
+
+        // Create interaction points if not already created
+        if (window.aiSystem && interactionContainer.children.length === 0) {
+            window.aiSystem.createInteractionPoints();
+            window.aiSystem.discoverPoints();
+        }
+    }
+
+    // Tabs sofort zeigen
+    const tabs = document.getElementById('accessTabs');
+    if (tabs) {
+        tabs.style.animation = 'none';
+        tabs.style.opacity = '1';
+    }
+
+    // Legal Footer sofort zeigen
+    const footer = document.getElementById('legalFooter');
+    if (footer) {
+        footer.style.animation = 'none';
+        footer.style.opacity = '1';
+    }
+
+    // Evolution auf "Verstehend" setzen
+    if (window.aiSystem) {
+        window.aiSystem.understanding = 100;
+        window.aiSystem.evolutionStage = 2;
+        window.aiSystem.updateEvolution();
+    }
+    
+    // Mark as seen for this session
+    sessionStorage.setItem('main-animation-seen', 'true');
+}
