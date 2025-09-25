@@ -48,7 +48,7 @@
                     width: 44px !important;
                     height: 44px !important;
                     background: rgba(0, 0, 0, 0.8) !important;
-                    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                    border: 1px solid rgba(0, 212, 255, 0.2) !important;
                     border-radius: 50% !important;
                     display: flex !important;
                     align-items: center !important;
@@ -63,7 +63,7 @@
                 
                 .accessibility-settings-btn:hover {
                     background: rgba(0, 0, 0, 0.95) !important;
-                    border-color: rgba(0, 212, 255, 0.3) !important;
+                    border-color: rgba(0, 212, 255, 0.5) !important;
                     color: rgba(0, 212, 255, 0.8) !important;
                     transform: scale(1.1) !important;
                     box-shadow: 0 0 20px rgba(0, 212, 255, 0.2) !important;

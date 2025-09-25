@@ -18,68 +18,224 @@
     <!-- Nach den anderen CSS Links, vor dem </head> Tag -->
     <link rel="stylesheet" href="css/responsive-fix.css" />
     <style>
-      /* Accessibility Settings Button */
-      .accessibility-settings-btn {
-        position: fixed;
-        bottom: 140px;
-        left: 30px;
-        width: 44px;
-        height: 44px;
-        background: rgba(0, 0, 0, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(255, 255, 255, 0.4);
-        transition: all 0.3s ease;
-        z-index: 9999;
-        cursor: pointer;
-        text-decoration: none;
-        backdrop-filter: blur(10px);
-      }
+<!-- LÖSUNG: Buttons erscheinen erst nach der Haupt-Animation -->
 
-      .accessibility-settings-btn:hover {
-        background: rgba(0, 0, 0, 0.95);
-        border-color: rgba(0, 212, 255, 0.3);
-        color: rgba(0, 212, 255, 0.8);
-        transform: scale(1.1);
-        box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
-      }
+<!-- FÜGE DIESEN CODE IN index-hybrid.html EIN -->
 
-      .accessibility-settings-btn:hover svg {
-        animation: settingsRotate 2s linear infinite;
-      }
+<!-- 1. ERSETZE den Style-Block für .accessibility-settings-btn im <head> Bereich mit diesem: -->
 
-      @keyframes settingsRotate {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
+<!-- VOLLSTÄNDIGE LÖSUNG FÜR BEIDE BUTTONS -->
 
-      .accessibility-label {
-        position: absolute;
-        left: 55px;
-        background: rgba(0, 0, 0, 0.95);
-        color: rgba(255, 255, 255, 0.9);
-        padding: 8px 15px;
-        border-radius: 4px;
-        font-size: 12px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-        white-space: nowrap;
-        border: 1px solid rgba(0, 212, 255, 0.2);
-      }
+<!-- 1. FÜGE DIESEN STYLE-BLOCK IN index-hybrid.html im <head> Bereich ein -->
+<!-- (Ersetze den bestehenden .accessibility-settings-btn Block) -->
 
-      .accessibility-settings-btn:hover .accessibility-label {
-        opacity: 1;
+<style>
+  /* Beide Buttons starten unsichtbar */
+  .accessibility-settings-btn,
+  #brightnessControl {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  
+  /* Klasse für sichtbare Buttons nach Animation */
+  .buttons-visible .accessibility-settings-btn,
+  .buttons-visible #brightnessControl {
+    opacity: 1 !important;
+    pointer-events: all !important;
+    animation: slideInFromLeft 0.8s ease-out forwards;
+  }
+  
+  /* Settings Button Basis-Styles */
+  .accessibility-settings-btn {
+    position: fixed;
+    bottom: 140px;
+    left: 30px;
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    cursor: pointer;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transform: translateX(-100px);
+  }
+
+  /* Animation für Einblenden */
+  @keyframes slideInFromLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Hover-Effekte bleiben gleich */
+  .accessibility-settings-btn:hover {
+    background: rgba(0, 0, 0, 0.95);
+    border-color: rgba(0, 212, 255, 0.3);
+    color: rgba(0, 212, 255, 0.8);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+
+  .accessibility-settings-btn:hover svg {
+    animation: settingsRotate 2s linear infinite;
+  }
+
+  @keyframes settingsRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .accessibility-label {
+    position: absolute;
+    left: 55px;
+    background: rgba(0, 0, 0, 0.95);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+  }
+
+  .accessibility-settings-btn:hover .accessibility-label {
+    opacity: 1;
+  }
+  
+  /* Brightness Button bekommt auch die Animation */
+  #brightnessControl {
+    transform: translateX(-100px);
+  }
+  
+  .buttons-visible #brightnessControl {
+    animation-delay: 0.3s; /* Leicht versetzt zum Settings Button */
+  }
+</style>
+
+<!-- ================================================ -->
+<!-- 2. FÜGE DIESES SCRIPT DIREKT NACH DEM STYLE-BLOCK EIN -->
+<!-- ================================================ -->
+
+<script>
+  // Zeige Buttons nach 5 Sekunden
+  setTimeout(function() {
+    document.body.classList.add('buttons-visible');
+  }, 5000);
+</script>
+
+<!-- ================================================ -->
+<!-- 3. ERWEITERE DIE skipMainAnimation() FUNKTION -->
+<!-- ================================================ -->
+
+<script>
+  function skipMainAnimation() {
+    // Skip Button ausblenden
+    const skipBtn = document.getElementById("skipMainAnimation");
+    if (skipBtn) {
+      skipBtn.classList.add("hidden");
+    }
+
+    // Text sofort nach oben verschieben
+    const aiText = document.getElementById("aiText");
+    if (aiText) {
+      aiText.classList.add("slide-up");
+    }
+
+    // Neural Network sofort zeigen
+    if (window.aiSystem && window.aiSystem.neuralNetwork) {
+      window.aiSystem.neuralNetwork.revealNetwork();
+    }
+
+    // Quantum Nodes sofort zeigen
+    if (window.aiSystem && window.aiSystem.quantumEffect) {
+      window.aiSystem.quantumEffect.showQuantumNodes();
+    }
+
+    // Interaction Points sofort zeigen
+    const interactionContainer = document.getElementById("interactionContainer");
+    if (interactionContainer) {
+      interactionContainer.classList.add("visible");
+      if (window.aiSystem && interactionContainer.children.length === 0) {
+        window.aiSystem.createInteractionPoints();
+        window.aiSystem.discoverPoints();
       }
+    }
+
+    // Tabs sofort zeigen
+    const tabs = document.getElementById("accessTabs");
+    if (tabs) {
+      tabs.style.animation = "none";
+      tabs.style.opacity = "1";
+    }
+
+    // Legal Footer sofort zeigen
+    const footer = document.getElementById("legalFooter");
+    if (footer) {
+      footer.style.animation = "none";
+      footer.style.opacity = "1";
+    }
+
+    // Evolution auf "Verstehend" setzen
+    if (window.aiSystem) {
+      window.aiSystem.understanding = 100;
+      window.aiSystem.evolutionStage = 2;
+      window.aiSystem.updateEvolution();
+    }
+
+    // NEU: BUTTONS SOFORT ZEIGEN WENN SKIP GEDRÜCKT WIRD
+    document.body.classList.add('buttons-visible');
+  }
+</script>
+
+<!-- ================================================ -->
+<!-- ALTERNATIVE LÖSUNG WENN ES IMMER NOCH NICHT GEHT -->
+<!-- ================================================ -->
+
+<!-- Füge diesen Code ganz am Ende vor </body> ein: -->
+
+<style>
+  /* Force Override für beide Buttons */
+  body:not(.buttons-visible) .accessibility-settings-btn,
+  body:not(.buttons-visible) #brightnessControl {
+    opacity: 0 !important;
+    transform: translateX(-100px) !important;
+    pointer-events: none !important;
+  }
+  
+  body.buttons-visible .accessibility-settings-btn,
+  body.buttons-visible #brightnessControl {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: all !important;
+    transition: all 0.8s ease-out !important;
+  }
+</style>
+
+<script>
+  // Backup-Timer falls der erste nicht funktioniert
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      document.body.classList.add('buttons-visible');
+      console.log('Buttons sollten jetzt sichtbar sein');
+    }, 5000);
+  });
+</script>
     </style>
   </head>
 
@@ -108,6 +264,29 @@
           .logo-cls-2 {
             fill: #ffffff;
           }
+            <style>
+    /* LEGAL FOOTER FIX - Override all box styles */
+    .legal-footer {
+      background: none !important;
+      backdrop-filter: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    
+    .legal-link {
+      padding: 0 !important;
+      background: none !important;
+      border: none !important;
+      color: rgba(255, 255, 255, 0.4) !important;
+    }
+    
+    .legal-link:hover {
+      color: rgba(0, 212, 255, 0.8) !important;
+      text-shadow: 0 0 10px rgba(0, 212, 255, 0.5) !important;
+    }
+  </style>
         </style>
         <g>
           <g>
