@@ -1,0 +1,98 @@
+/* ============================================
+   CITECH - Cursor Override
+   Version: 1.0
+   Description: Entfernt ALLE Browser-Cursor global
+   ============================================ */
+
+/* KRITISCH: Versteckt ALLE Standard-Cursor */
+* {
+    cursor: none !important;
+}
+
+*::before,
+*::after {
+    cursor: none !important;
+}
+
+/* Spezifisch für problematische Elemente */
+a,
+button,
+input,
+select,
+textarea,
+label,
+svg,
+img,
+video,
+iframe,
+.interaction-point,
+.sound-waves,
+.tab-item,
+.panel-close,
+.expand-button,
+.neural-node,
+.legal-link,
+.btn,
+.btn-quantum,
+.skip-button,
+.ai-cursor,
+[onclick],
+[role="button"],
+[role="link"],
+[role="checkbox"],
+[role="radio"],
+[contenteditable],
+[tabindex]:not([tabindex="-1"]) {
+    cursor: none !important;
+}
+
+/* Auch für inline styles */
+[style*="cursor"] {
+    cursor: none !important;
+}
+
+/* Custom Cursor soll immer sichtbar sein */
+#cursor,
+.custom-cursor,
+.ai-cursor {
+    cursor: none !important;
+    pointer-events: none !important;
+    z-index: 999999 !important;
+}
+
+/* Fix für Hover-States */
+*:hover {
+    cursor: none !important;
+}
+
+/* Fix für Focus-States */
+*:focus {
+    cursor: none !important;
+}
+
+/* Fix für Active-States */
+*:active {
+    cursor: none !important;
+}
+
+/* Wichtig: Body und HTML auch */
+html,
+body {
+    cursor: none !important;
+}
+
+/* Falls irgendwelche Libraries eigene Cursor setzen */
+.cursor-pointer,
+.cursor-default,
+.cursor-grab,
+.cursor-grabbing,
+.cursor-text,
+.cursor-move,
+.cursor-not-allowed,
+.cursor-help,
+.cursor-wait,
+.cursor-crosshair,
+.cursor-zoom-in,
+.cursor-zoom-out {
+    cursor: none !important;
+}

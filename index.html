@@ -4,20 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CITECH - Loading...</title>
-    <style>
-        body {
-            background: #000;
-            margin: 0;
-            padding: 0;
-        }
-    </style>
     <script>
-        // Direkt zur Hauptseite weiterleiten
-        window.location.href = 'index-final.html';
+        // Passwortschutz Check
+        if (!sessionStorage.getItem('citech_authenticated')) {
+            // Nicht authentifiziert - zur Login-Seite
+            window.location.replace('auth-check.html');
+        } else {
+            // Authentifiziert - weiter zur Hauptseite
+            window.location.replace('index-final.html');
+        }
     </script>
 </head>
-<body>
-    <!-- Fallback -->
-    <meta http-equiv="refresh" content="0; url=index-final.html">
+<body style="background: #000; margin: 0;">
+    <!-- Fallback falls JavaScript deaktiviert -->
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=auth-check.html">
+    </noscript>
 </body>
 </html>

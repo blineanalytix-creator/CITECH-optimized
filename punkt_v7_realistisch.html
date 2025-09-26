@@ -3,14 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
     <title>CITECH AI - Intro Animation</title>
     
-    <!-- Google Fonts -->
+    <!-- DNS Prefetch für schnelleres Font Loading -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    
+    <!-- Critical CSS für sofortige Darstellung -->
+    <style>
+        /* CRITICAL: Verhindert weißen Flash */
+        html, body {
+            background: #000 !important;
+            margin: 0;
+            padding: 0;
+        }
+        
+        #intro-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 10000;
+        }
+        
+        /* Sofortiger Placeholder während Video lädt */
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000; /* Erstmal reines Schwarz */
+            z-index: 1;
+            opacity: 0;
+            animation: placeholderFadeIn 0.5s ease-out 0.3s forwards;
+        }
+        
+        @keyframes placeholderFadeIn {
+            to {
+                opacity: 1;
+                background: linear-gradient(180deg, #000511 0%, #001122 50%, #001a33 100%);
+            }
+        }
+    </style>
+    
+    <!-- Preload kritische Assets -->
+    <link rel="preload" href="assets/images/Orb.png" as="image">
+    <link rel="preload" href="assets/images/logo/citech-logo-white.svg" as="image">
+    
+    <!-- Google Fonts async laden -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- ALL CSS INLINE -->
+    <!-- Main CSS -->
     <style>
         * {
             margin: 0;
@@ -19,9 +67,49 @@
         }
         
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             overflow: hidden;
             background: #000;
+            -webkit-font-smoothing: antialiased;
+            cursor: none; /* Hide default cursor */
+        }
+        
+        /* Cursor für ALLE Elemente verstecken */
+        * {
+            cursor: none !important;
+        }
+        
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+        
+        .custom-cursor::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 212, 255, 0.8);
+            border-radius: 50%;
+        }
+        
+        .custom-cursor.hover {
+            width: 30px;
+            height: 30px;
+            border-color: rgba(0, 212, 255, 0.8);
+            background: rgba(0, 212, 255, 0.1);
         }
         
         /* Transition Overlay */
@@ -44,14 +132,7 @@
         }
         
         #intro-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: #000;
-            z-index: 10000;
-            transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         #intro-container.hiding {
@@ -59,7 +140,7 @@
             pointer-events: none;
         }
         
-        /* Video Background */
+        /* Optimized Video Background */
         #water-video {
             position: absolute;
             top: 50%;
@@ -68,23 +149,23 @@
             min-height: 100%;
             width: auto;
             height: auto;
-            transform: translate(-50%, -50%) scale(1.1);
-            z-index: 1;
+            transform: translate(-50%, -50%) translateZ(0); /* GPU Acceleration */
+            transform-origin: center;
+            z-index: 2;
             filter: brightness(0.3) contrast(1.2) saturate(0.7);
             opacity: 0;
-            transition: opacity 3s ease, filter 3s ease;
+            transition: opacity 2s ease;
             object-fit: cover;
+            will-change: transform, opacity; /* Performance hint */
+            backface-visibility: hidden; /* Prevent flickering */
+            -webkit-backface-visibility: hidden;
         }
         
         #water-video.visible {
             opacity: 1;
         }
         
-        #water-video.awakening {
-            filter: brightness(0.6) contrast(1.3) saturate(0.9);
-        }
-        
-        /* Animated Water Fallback */
+        /* Animated Water Fallback - Optimized */
         .water-fallback {
             position: absolute;
             top: 0;
@@ -98,7 +179,13 @@
             );
             z-index: 1;
             overflow: hidden;
-            display: block; /* Make sure it's visible initially */
+            transition: opacity 1s ease;
+            will-change: opacity;
+        }
+        
+        .water-fallback.hidden {
+            opacity: 0;
+            pointer-events: none;
         }
         
         .water-fallback::before {
@@ -114,19 +201,21 @@
                 rgba(0, 30, 60, 0.2) 100%
             );
             animation: waterFlow 20s linear infinite;
+            transform: translateZ(0); /* GPU Acceleration */
+            will-change: transform;
         }
         
         @keyframes waterFlow {
-            0% { transform: rotate(0deg) scale(1.5); }
-            100% { transform: rotate(360deg) scale(1.5); }
+            0% { transform: rotate(0deg) scale(1.5) translateZ(0); }
+            100% { transform: rotate(360deg) scale(1.5) translateZ(0); }
         }
         
-        /* The i-Dot Orb */
+        /* Optimized i-Dot Orb */
         .i-dot {
             position: absolute;
             left: 50%;
             top: 35%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%) translateZ(0);
             width: 150px;
             height: 150px;
             cursor: pointer;
@@ -135,9 +224,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            will-change: transform;
+            /* contain: layout style paint; REMOVED - verursacht sichtbaren Kasten */
         }
         
-        /* White Glow Behind Orb */
+        /* Optimized Glow Effect */
         .i-dot::after {
             content: '';
             position: absolute;
@@ -148,22 +239,22 @@
             background: radial-gradient(circle at center, 
                 rgba(255, 255, 255, 0.3) 0%,
                 rgba(255, 255, 255, 0.15) 20%, 
-                rgba(255, 255, 255, 0.08) 40%,
-                rgba(255, 255, 255, 0.03) 60%,
-                transparent 80%
+                transparent 60%
             );
             border-radius: 50%;
             filter: blur(30px);
             animation: outerGlow 4s ease-in-out infinite;
             z-index: 1;
+            will-change: transform, opacity;
+            pointer-events: none;
         }
         
         @keyframes floatIdleBounce {
             0%, 100% { 
-                transform: translate(-50%, -50%) translateY(0px); 
+                transform: translate(-50%, -50%) translateY(0px) translateZ(0); 
             }
             50% { 
-                transform: translate(-50%, -50%) translateY(-15px); 
+                transform: translate(-50%, -50%) translateY(-15px) translateZ(0); 
             }
         }
         
@@ -178,7 +269,7 @@
             }
         }
         
-        /* The 3D Orb */
+        /* Optimized Orb Image */
         .orb-image {
             width: 80%;
             height: 80%;
@@ -187,23 +278,20 @@
                 brightness(1.4)
                 contrast(1.3)
                 drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
-                drop-shadow(0 0 40px rgba(0, 212, 255, 0.5))
-                drop-shadow(0 0 60px rgba(0, 150, 255, 0.3));
+                drop-shadow(0 0 40px rgba(0, 212, 255, 0.5));
             animation: 
                 orbRotate 8s linear infinite,
                 orbPulse 3s ease-in-out infinite;
             position: relative;
             z-index: 2;
             transform-style: preserve-3d;
+            will-change: transform, filter;
+            image-rendering: auto; /* Optimize image rendering */
         }
         
         @keyframes orbRotate {
-            0% { 
-                transform: rotateY(0deg) scale(1);
-            }
-            100% { 
-                transform: rotateY(360deg) scale(1);
-            }
+            0% { transform: rotateY(0deg) translateZ(0); }
+            100% { transform: rotateY(360deg) translateZ(0); }
         }
         
         @keyframes orbPulse {
@@ -221,14 +309,10 @@
             }
         }
         
-        /* Falling animation */
+        /* Falling animation - Optimized */
         .i-dot.falling {
             animation: energyDropSmooth 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
             pointer-events: none;
-        }
-        
-        .i-dot.falling .orb-image {
-            animation: orbFallScale 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
         
         @keyframes energyDropSmooth {
@@ -239,54 +323,6 @@
             100% {
                 top: 50.5%;
                 opacity: 0;
-            }
-        }
-        
-        @keyframes orbFallScale {
-            0% {
-                transform: scale(1);
-                filter: brightness(1.4) contrast(1.3)
-                    drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
-            }
-            100% {
-                transform: scale(0);
-                filter: brightness(10) contrast(3)
-                    drop-shadow(0 0 50px rgba(255, 255, 255, 1));
-            }
-        }
-        
-        /* Water Impact */
-        .water-impact {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 100px;
-            height: 100px;
-            pointer-events: none;
-            z-index: 5;
-        }
-        
-        .water-wave {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 2px solid rgba(0, 212, 255, 0.7);
-            border-radius: 50%;
-            animation: waveExpand 4s ease-out forwards;
-            filter: blur(0.3px);
-        }
-        
-        @keyframes waveExpand {
-            0% {
-                transform: scale(0);
-                opacity: 1;
-                border-width: 3px;
-            }
-            100% {
-                transform: scale(15);
-                opacity: 0;
-                border-width: 0.5px;
             }
         }
         
@@ -306,12 +342,11 @@
             animation: fadeInSubtle 3s ease-out 1s forwards;
             z-index: 50;
             text-shadow: 0 0 20px rgba(0, 100, 200, 0.5);
+            will-change: opacity;
         }
         
         @keyframes fadeInSubtle {
-            to { 
-                opacity: 0.8;
-            }
+            to { opacity: 0.8; }
         }
         
         .intro-text strong {
@@ -320,17 +355,18 @@
             text-shadow: 0 0 30px rgba(150, 220, 255, 0.8);
         }
         
-        /* Logo Container */
+        /* Logo Container - Optimized */
         .logo-container-intro {
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%) translateZ(0);
             opacity: 0;
             pointer-events: none;
             z-index: 200;
-            width: 600px;
-            height: 120px;
+            width: min(600px, 80vw);
+            height: auto;
+            will-change: transform, opacity, filter;
         }
         
         .logo-container-intro.show {
@@ -340,12 +376,12 @@
         @keyframes logoReveal {
             0% {
                 opacity: 0;
-                transform: translate(-50%, -40%) scale(0.9);
+                transform: translate(-50%, -40%) scale(0.9) translateZ(0);
                 filter: blur(10px);
             }
             100% {
                 opacity: 1;
-                transform: translate(-50%, -50%) scale(1);
+                transform: translate(-50%, -50%) scale(1) translateZ(0);
                 filter: blur(0);
             }
         }
@@ -373,6 +409,7 @@
             cursor: pointer;
             transition: all 0.5s ease;
             z-index: 300;
+            font-family: inherit;
         }
         
         .skip-button:hover {
@@ -380,144 +417,312 @@
             color: rgba(200, 230, 255, 0.8);
             background: rgba(0, 50, 100, 0.2);
         }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            #water-video {
+                filter: brightness(0.3) contrast(1.1) saturate(0.6) blur(0.5px);
+            }
+            
+            .i-dot {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .intro-text {
+                font-size: 12px;
+                letter-spacing: 4px;
+            }
+            
+            /* Disable complex animations on mobile */
+            @media (hover: none) {
+                .i-dot::after {
+                    animation: none;
+                    opacity: 0.6;
+                }
+            }
+        }
+        
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Loading State */
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-top-color: rgba(0, 212, 255, 0.8);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 1000;
+            display: none;
+        }
+        
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
     </style>
+    
+    <!-- Font Loading mit font-display: swap für bessere Performance -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Smooth Transition Overlay -->
     <div id="transition-overlay"></div>
     
     <div id="intro-container">
-        <!-- Video Background -->
-        <video id="water-video" autoplay muted loop playsinline>
-            <source src="assets/videos/ocean-surface.mp4" type="video/mp4">
+        <!-- Custom Cursor -->
+        <div class="custom-cursor" id="customCursor"></div>
+        
+        <!-- Video Placeholder für sofortige Darstellung -->
+        <div class="video-placeholder"></div>
+        
+        <!-- Optimized Video Background mit Poster Frame -->
+        <video id="water-video" 
+               autoplay 
+               muted 
+               loop 
+               playsinline
+               preload="metadata"
+               poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23001122'/%3E%3C/svg%3E">
+            <!-- WebM zuerst für bessere Kompression -->
             <source src="assets/videos/ocean-surface.webm" type="video/webm">
+            <source src="assets/videos/ocean-surface.mp4" type="video/mp4">
         </video>
         
-        <!-- Animated Fallback (always visible initially) -->
+        <!-- Animated Fallback -->
         <div class="water-fallback" id="waterFallback"></div>
+        
+        <!-- Loading Spinner (nur bei Bedarf) -->
+        <div class="loading-spinner" id="loadingSpinner"></div>
         
         <!-- i-Punkt mit 3D Orb -->
         <div class="i-dot" id="iDot">
-            <img src="assets/images/Orb.png" class="orb-image" alt="Click to start">
+            <img src="assets/images/Orb.png" 
+                 class="orb-image" 
+                 alt="Click to start"
+                 loading="eager"
+                 decoding="async">
         </div>
         
         <!-- Text -->
         <p class="intro-text" id="introText">
-            Klicke Sie um zu <strong>beginnen</strong>
+            Klicken Sie um zu <strong>beginnen</strong>
         </p>
         
         <!-- Logo Container -->
         <div class="logo-container-intro" id="logo">
-            <img src="assets/images/logo/citech-logo-white.svg" alt="CITECH AI" class="logo-svg-img">
+            <img src="assets/images/logo/citech-logo-white.svg" 
+                 alt="CITECH AI" 
+                 class="logo-svg-img"
+                 loading="lazy">
         </div>
         
         <button class="skip-button" onclick="skipIntro()">Skip</button>
     </div>
     
-    <!-- Inline JavaScript -->
+    <!-- Optimized JavaScript -->
     <script>
-        // Debug: Check if elements exist
-        console.log('Checking elements...');
-        console.log('iDot:', document.getElementById('iDot'));
-        console.log('waterFallback:', document.getElementById('waterFallback'));
+        'use strict';
         
-        const waterVideo = document.getElementById('water-video');
-        const waterFallback = document.getElementById('waterFallback');
-        const iDot = document.getElementById('iDot');
-        const logo = document.getElementById('logo');
-        const introText = document.getElementById('introText');
-        const introContainer = document.getElementById('intro-container');
-        const transitionOverlay = document.getElementById('transition-overlay');
+        // Performance Monitoring
+        const perfStart = performance.now();
         
-        let animationPhase = 'idle';
-        let videoLoaded = false;
+        // Cache DOM Elements
+        const elements = {
+            waterVideo: document.getElementById('water-video'),
+            waterFallback: document.getElementById('waterFallback'),
+            iDot: document.getElementById('iDot'),
+            logo: document.getElementById('logo'),
+            introText: document.getElementById('introText'),
+            introContainer: document.getElementById('intro-container'),
+            transitionOverlay: document.getElementById('transition-overlay'),
+            loadingSpinner: document.getElementById('loadingSpinner'),
+            placeholder: document.querySelector('.video-placeholder'),
+            customCursor: document.getElementById('customCursor')
+        };
+        
+        // Custom Cursor Movement
+        function initCustomCursor() {
+            if (!elements.customCursor) return;
+            
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+            
+            // Smooth cursor animation
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.2;
+                cursorY += (mouseY - cursorY) * 0.2;
+                
+                elements.customCursor.style.left = cursorX + 'px';
+                elements.customCursor.style.top = cursorY + 'px';
+                
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+            
+            // Hover effects
+            const interactiveElements = [elements.iDot, document.querySelector('.skip-button')];
+            interactiveElements.forEach(el => {
+                if (el) {
+                    el.addEventListener('mouseenter', () => {
+                        elements.customCursor.classList.add('hover');
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        elements.customCursor.classList.remove('hover');
+                    });
+                }
+            });
+            
+            // Hide cursor when leaving window
+            document.addEventListener('mouseleave', () => {
+                elements.customCursor.style.opacity = '0';
+            });
+            document.addEventListener('mouseenter', () => {
+                elements.customCursor.style.opacity = '1';
+            });
+        }
+        
+        // State Management
+        const state = {
+            animationPhase: 'idle',
+            videoLoaded: false,
+            videoFailed: false,
+            interactionStarted: false
+        };
         
         // Check if intro was already seen
         if (sessionStorage.getItem('intro-seen')) {
             window.location.replace('index-hybrid.html');
         }
         
-        // Video handling
-        waterVideo.addEventListener('loadeddata', function() {
-            console.log('Video loaded successfully');
-            videoLoaded = true;
-            waterFallback.style.display = 'none';
-            waterVideo.classList.add('visible');
-        });
-        
-        waterVideo.addEventListener('error', function(e) {
-            console.log('Video failed to load, showing fallback');
-            // Keep fallback visible
-        });
-        
-        // Try to load video
-        waterVideo.load();
-        
-        // Create water impact
-        function createWaterImpact(x, y) {
-            const impact = document.createElement('div');
-            impact.className = 'water-impact';
-            impact.style.left = x + 'px';
-            impact.style.top = y + 'px';
-            introContainer.appendChild(impact);
+        // Optimized Video Loading
+        function initVideo() {
+            const video = elements.waterVideo;
             
-            for (let i = 0; i < 5; i++) {
-                setTimeout(() => {
-                    const wave = document.createElement('div');
-                    wave.className = 'water-wave';
-                    wave.style.animationDelay = `${i * 0.15}s`;
-                    impact.appendChild(wave);
-                }, i * 150);
+            // Set up event listeners
+            video.addEventListener('loadedmetadata', handleVideoReady);
+            video.addEventListener('canplay', handleVideoCanPlay);
+            video.addEventListener('error', handleVideoError);
+            
+            // Check connection speed
+            if ('connection' in navigator) {
+                const connection = navigator.connection;
+                const slowConnection = connection.effectiveType === '2g' || 
+                                      connection.effectiveType === 'slow-2g';
+                
+                if (slowConnection) {
+                    console.log('Slow connection detected, using fallback');
+                    handleVideoError();
+                    return;
+                }
             }
             
-            setTimeout(() => impact.remove(), 6000);
+            // Progressive loading
+            video.load();
+            
+            // Timeout fallback
+            setTimeout(() => {
+                if (!state.videoLoaded) {
+                    console.log('Video loading timeout, using fallback');
+                    handleVideoError();
+                }
+            }, 5000);
         }
         
-        // Click handler
-        if (iDot) {
-            iDot.addEventListener('click', () => {
-                console.log('Orb clicked!');
-                if (animationPhase !== 'idle') return;
-                animationPhase = 'dropping';
+        function handleVideoReady() {
+            console.log('Video metadata loaded');
+            elements.placeholder.style.display = 'none';
+        }
+        
+        function handleVideoCanPlay() {
+            if (state.videoLoaded) return;
+            
+            console.log('Video can play');
+            state.videoLoaded = true;
+            
+            // Smooth transition
+            requestAnimationFrame(() => {
+                elements.waterFallback.classList.add('hidden');
+                elements.waterVideo.classList.add('visible');
                 
-                iDot.classList.add('falling');
-                introText.style.opacity = '0';
-                
-                setTimeout(() => {
-                    introText.innerHTML = 'Eintauchen ins <strong>Digitale</strong>';
-                    introText.style.opacity = '0.8';
-                }, 900);
-                
-                setTimeout(() => {
-                    // REMOVED: createWaterImpact() - no water impact rings
-                    // REMOVED: createUnderwaterGlow() - no blue sphere wave
-                    introText.innerHTML = 'Transformation <strong>beginnt</strong>';
-                }, 2000);
-                
-                setTimeout(() => {
-                    logo.classList.add('show');
-                    introText.innerHTML = 'Willkommen bei <strong>CITECH AI</strong>';
-                }, 4500);
-                
-                setTimeout(() => {
-                    showMainContent();
-                }, 8000);
+                // Try to play
+                const playPromise = elements.waterVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(e => {
+                        console.log('Autoplay prevented:', e);
+                    });
+                }
+            });
+        }
+        
+        function handleVideoError(e) {
+            if (state.videoFailed) return;
+            
+            console.log('Video failed, using fallback animation');
+            state.videoFailed = true;
+            elements.placeholder.style.display = 'none';
+            // Fallback bleibt sichtbar
+        }
+        
+        // Optimized Click Handler
+        function handleOrbClick(e) {
+            e.preventDefault();
+            
+            if (state.animationPhase !== 'idle' || state.interactionStarted) return;
+            state.interactionStarted = true;
+            state.animationPhase = 'dropping';
+            
+            // Start animation sequence
+            elements.iDot.classList.add('falling');
+            
+            // Use requestAnimationFrame for smooth animations
+            const timeline = [
+                { delay: 0, action: () => elements.introText.style.opacity = '0' },
+                { delay: 900, action: () => {
+                    elements.introText.innerHTML = 'Eintauchen ins <strong>Digitale</strong>';
+                    elements.introText.style.opacity = '0.8';
+                }},
+                { delay: 2000, action: () => {
+                    elements.introText.innerHTML = 'Transformation <strong>beginnt</strong>';
+                }},
+                { delay: 3500, action: () => {  // REDUZIERT von 4500 auf 3500
+                    elements.logo.classList.add('show');
+                    elements.introText.innerHTML = 'Willkommen bei <strong>CITECH AI</strong>';
+                }},
+                { delay: 6500, action: showMainContent }  // REDUZIERT von 8000 auf 6500
+            ];
+            
+            timeline.forEach(({ delay, action }) => {
+                setTimeout(() => requestAnimationFrame(action), delay);
             });
         }
         
         function showMainContent() {
-            // Start fading current content
-            introContainer.style.transition = 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)';
-            introContainer.style.opacity = '0';
-            
             // Set session storage early
             sessionStorage.setItem('intro-seen', 'true');
             
-            // After intro fades out, show black overlay
+            // Fade out intro
+            elements.introContainer.style.opacity = '0';
+            
+            // Transition to main page
             setTimeout(() => {
-                transitionOverlay.classList.add('active');
-                
-                // Small delay for smooth transition
+                elements.transitionOverlay.classList.add('active');
                 setTimeout(() => {
                     window.location.href = 'index-hybrid.html';
                 }, 300);
@@ -525,18 +730,46 @@
         }
         
         function skipIntro() {
-            transitionOverlay.classList.add('active');
+            if (state.interactionStarted) return;
+            
             sessionStorage.setItem('intro-seen', 'true');
+            elements.transitionOverlay.classList.add('active');
             
             setTimeout(() => {
                 window.location.href = 'index-hybrid.html';
             }, 300);
         }
         
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize custom cursor
+            initCustomCursor();
+            
+            // Attach event listeners
+            if (elements.iDot) {
+                elements.iDot.addEventListener('click', handleOrbClick);
+                // Touch support
+                elements.iDot.addEventListener('touchend', handleOrbClick);
+            }
+            
+            // Start video loading
+            initVideo();
+            
+            // Performance log
+            const loadTime = performance.now() - perfStart;
+            console.log(`Intro initialized in ${loadTime.toFixed(2)}ms`);
+        });
+        
         // Make skipIntro global
         window.skipIntro = skipIntro;
         
-        console.log('Intro ready - you should see the orb or water background!');
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (elements.waterVideo) {
+                elements.waterVideo.pause();
+                elements.waterVideo.src = '';
+            }
+        });
     </script>
 </body>
 </html>
