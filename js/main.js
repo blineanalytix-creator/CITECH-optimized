@@ -21,20 +21,20 @@ class AISystem {
             'Willkommen.',
             'Wir lernen.',
             'Wir verstehen.',
-            'Wir sind verbunden.'
+            'Wilkommen im Team.'
         ];
         
         this.states = [
             'Wir sind CITECH',
             'Wir formen Experten',
             'Wir teilen Wissen',
-            'Gemeinsam zur Excellence'
+            'Lassen Sie uns beginnen.'
         ];
         
         this.hintMessages = [
             "Entdecken Sie unsere Welt",
             "Klicken Sie die leuchtenden Punkte",
-            "6 Module warten auf Sie", 
+            "3 Module warten auf Sie", 
             "Fast vollständig erkundet",
             "Sie verstehen uns",
             "Wir sind bereit für Sie"
@@ -42,11 +42,13 @@ class AISystem {
         
         this.interactionData = [
             { label: 'Module', panel: 'module' },
+            { label: 'Compliance', panel: 'compliance' },
+            { label: 'Tools', panel: 'tools' },
             { label: 'Methodik', panel: 'methodik' },
             { label: 'Förderung', panel: 'foerderung' },
-            { label: 'Kontakt', panel: 'kontakt' },
             { label: 'Team', panel: 'team' },
-            { label: 'Start', panel: 'start' }
+            { label: 'Termine', panel: 'termine' },
+            { label: 'Kontakt', panel: 'kontakt' }
         ];
         
         // System references
@@ -239,8 +241,8 @@ startAnimationSequence() {
         }
         
         // Evolution direkt auf "Verstehend" setzen
-        this.understanding = 50;
-        this.evolutionStage = 2;
+        this.understanding =100;
+        this.evolutionStage = 3;
         this.updateEvolution();
         
         // Logo sofort zeigen
@@ -258,31 +260,45 @@ startAnimationSequence() {
         }
     }
 
-    createInteractionPoints() {
-        const interactionContainer = document.getElementById('interactionContainer');
-        const selectedNodeIndices = [10, 25, 40, 55, 65, 35];
+createInteractionPoints() {
+    const interactionContainer = document.getElementById('interactionContainer');
+    const aiCore = document.getElementById('aiCore');
+    const rect = aiCore ? aiCore.getBoundingClientRect() : { width: 500, height: 500 };
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    // Feste, aber natürlich aussehende Positionen für 8 Orbs
+    const positions = [
+        { radius: 50, angle: 0.2 },      // Module
+        { radius: 120, angle: 0.9 },      // Compliance  
+        { radius: 170, angle: 1.6 },      // Tools
+        { radius: 100, angle: 2.5 },      // Methodik
+        { radius: 150, angle: 3.4 },      // Förderung
+        { radius: 130, angle: 4.3 },      // Team
+        { radius: 180, angle: 5.2 },      // Termine
+        { radius: 110, angle: 6.0 }       // Kontakt
+    ];
+    
+    this.interactionData.forEach((data, index) => {
+        const pos = positions[index] || { radius: 150, angle: index };
         
-        this.interactionData.forEach((data, index) => {
-            if (index < selectedNodeIndices.length && this.neuralNetwork) {
-                const nodePosition = this.neuralNetwork.getNodePosition(selectedNodeIndices[index]);
-                
-                if (nodePosition) {
-                    const point = document.createElement('div');
-                    point.className = 'interaction-point';
-                    point.setAttribute('data-label', data.label);
-                    point.setAttribute('data-panel', data.panel);
-                    point.style.left = nodePosition.x + 'px';
-                    point.style.top = nodePosition.y + 'px';
-                    interactionContainer.appendChild(point);
-                    
-                    // Add hover effect
-                    if (window.customCursor) {
-                        window.customCursor.addHoverToElement(point);
-                    }
-                }
-            }
-        });
-    }
+        const x = centerX + Math.cos(pos.angle) * pos.radius;
+        const y = centerY + Math.sin(pos.angle) * pos.radius;
+        
+        const point = document.createElement('div');
+        point.className = 'interaction-point';
+        point.setAttribute('data-label', data.label);
+        point.setAttribute('data-panel', data.panel);
+        point.style.left = x + 'px';
+        point.style.top = y + 'px';
+        interactionContainer.appendChild(point);
+        
+        if (window.customCursor) {
+            window.customCursor.addHoverToElement(point);
+        }
+    });
+}
 
     discoverPoints() {
         const points = document.querySelectorAll('.interaction-point');
@@ -328,7 +344,7 @@ startAnimationSequence() {
     }
 
     updateProgress() {
-        this.understanding = Math.min(100, this.understanding + (100/6));
+        this.understanding = Math.min(100, this.understanding + (100/8));
         
         // Update hint message
         const messageIndex = Math.floor((this.understanding / 100) * (this.hintMessages.length - 1));

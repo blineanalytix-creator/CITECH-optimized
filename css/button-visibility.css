@@ -1,0 +1,117 @@
+/**
+ * CITECH - Button Visibility Animations
+ * Extracted from index-hybrid.html inline styles
+ */
+
+/* Beide Buttons starten unsichtbar */
+.accessibility-settings-btn,
+#brightnessControl {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Klasse für sichtbare Buttons nach Animation */
+.buttons-visible .accessibility-settings-btn,
+.buttons-visible #brightnessControl {
+  opacity: 1 !important;
+  pointer-events: all !important;
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+/* Settings Button Basis-Styles */
+.accessibility-settings-btn {
+  position: fixed;
+  bottom: 140px;
+  left: 30px;
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+  z-index: 9999;
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transform: translateX(-100px);
+}
+
+/* Animation für Einblenden */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Hover-Effekte */
+.accessibility-settings-btn:hover {
+  background: rgba(0, 0, 0, 0.95);
+  border-color: rgba(0, 212, 255, 0.3);
+  color: rgba(0, 212, 255, 0.8);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.accessibility-settings-btn:hover svg {
+  animation: settingsRotate 2s linear infinite;
+}
+
+@keyframes settingsRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.accessibility-label {
+  position: absolute;
+  left: 55px;
+  background: rgba(0, 0, 0, 0.95);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.accessibility-settings-btn:hover .accessibility-label {
+  opacity: 1;
+}
+
+/* Brightness Button Animation */
+#brightnessControl {
+  transform: translateX(-100px);
+}
+
+.buttons-visible #brightnessControl {
+  animation-delay: 0.3s; /* Leicht versetzt zum Settings Button */
+}
+
+/* Force Override für beide Buttons */
+body:not(.buttons-visible) .accessibility-settings-btn,
+body:not(.buttons-visible) #brightnessControl {
+  opacity: 0 !important;
+  transform: translateX(-100px) !important;
+  pointer-events: none !important;
+}
+
+body.buttons-visible .accessibility-settings-btn,
+body.buttons-visible #brightnessControl {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+  pointer-events: all !important;
+  transition: all 0.8s ease-out !important;
+}

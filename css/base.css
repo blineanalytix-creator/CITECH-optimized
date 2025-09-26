@@ -107,7 +107,7 @@ p, .legal-section p {
 }
 
 html {
-    background: var(--color-black) !important;
+    background: var(--color-black);
     min-height: 100vh;
 }
 

@@ -1,0 +1,372 @@
+/**
+ * CITECH - Settings Styles
+ * CSS für verschiedene Accessibility-Modi
+ */
+
+/* ============================================
+   FONT SIZE VARIATIONS
+   ============================================ */
+
+:root {
+    --base-font-size: 16px;
+}
+
+[data-font-size="small"] {
+    font-size: 14px;
+}
+
+[data-font-size="normal"] {
+    font-size: 16px;
+}
+
+[data-font-size="large"] {
+    font-size: 18px;
+}
+
+[data-font-size="large"] h1 { font-size: 2.5em; }
+[data-font-size="large"] h2 { font-size: 2em; }
+[data-font-size="large"] h3 { font-size: 1.7em; }
+[data-font-size="large"] .tab-item { font-size: 13px; }
+[data-font-size="large"] .legal-link { font-size: 13px; }
+
+[data-font-size="xlarge"] {
+    font-size: 20px;
+}
+
+[data-font-size="xlarge"] h1 { font-size: 2.8em; }
+[data-font-size="xlarge"] h2 { font-size: 2.3em; }
+[data-font-size="xlarge"] h3 { font-size: 1.9em; }
+[data-font-size="xlarge"] .tab-item { font-size: 14px; }
+[data-font-size="xlarge"] .legal-link { font-size: 14px; }
+
+/* ============================================
+   LIGHT THEME - Echter Hell-Modus
+   ============================================ */
+
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --accent-color: #0066cc;
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Haupthintergrund - Weißer/Heller Hintergrund mit blauem Akzent-Gradient */
+[data-theme="light"] body {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e6f3ff 100%) !important;
+    color: #1a1a1a !important;
+}
+
+/* Alternative: Wenn du den blauen Gradient aus dem Original willst */
+[data-theme="light"].blue-gradient body {
+    background: linear-gradient(135deg, #001a4d 0%, #003d7a 25%, #0066cc 75%, #00a6ff 100%) !important;
+    color: #ffffff !important;
+}
+
+/* Content Panels im Light Mode */
+[data-theme="light"] .content-panel {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 100, 200, 0.2) !important;
+    color: #1a1a1a !important;
+    box-shadow: 0 10px 40px rgba(0, 100, 200, 0.1);
+}
+
+[data-theme="light"] .panel-title {
+    color: #0066cc !important;
+}
+
+[data-theme="light"] .panel-content {
+    color: #333333 !important;
+}
+
+/* Access Tabs im Light Mode */
+[data-theme="light"] .access-tabs {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="light"] .tab-item {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #333333 !important;
+    border: 1px solid rgba(0, 100, 200, 0.3) !important;
+}
+
+[data-theme="light"] .tab-item:hover {
+    background: #0066cc !important;
+    color: #ffffff !important;
+    border-color: #0066cc !important;
+}
+
+[data-theme="light"] .tab-item.active {
+    background: #0099cc !important;
+    color: #ffffff !important;
+    border-color: #0099cc !important;
+}
+
+/* Legal Footer im Light Mode */
+[data-theme="light"] .legal-footer {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .legal-link {
+    color: #666666 !important;
+}
+
+[data-theme="light"] .legal-link:hover {
+    color: #0066cc !important;
+}
+
+/* AI Core und Text im Light Mode */
+[data-theme="light"] .ai-text {
+    color: #1a1a1a !important;
+}
+
+[data-theme="light"] .ai-greeting,
+[data-theme="light"] .ai-learning-state {
+    color: #333333 !important;
+}
+
+/* Evolution Display im Light Mode */
+[data-theme="light"] .evolution-display {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 100, 200, 0.2);
+}
+
+[data-theme="light"] .evolution-stage {
+    color: #666666;
+}
+
+[data-theme="light"] .evolution-stage.active {
+    color: #0066cc;
+}
+
+/* Interaction Points im Light Mode */
+[data-theme="light"] .interaction-point {
+    background: linear-gradient(135deg, #ffffff 0%, #e6f3ff 100%) !important;
+    border: 2px solid #0066cc !important;
+    color: #333333 !important;
+}
+
+[data-theme="light"] .interaction-label {
+    color: #ffffff !important;
+    background: #0066cc !important;
+}
+
+/* Quantum Effects reduziert im Light Mode */
+[data-theme="light"] .quantum-particle {
+    background: rgba(0, 100, 200, 0.3);
+}
+
+[data-theme="light"] .quantum-orb {
+    opacity: 0.1 !important;
+}
+
+[data-theme="light"] .neural-grid {
+    opacity: 0.3;
+}
+
+/* Logo im Light Mode */
+[data-theme="light"] .logo-svg {
+    filter: brightness(0) saturate(100%) invert(13%) sepia(68%) saturate(2483%) hue-rotate(203deg) brightness(94%) contrast(101%);
+}
+
+/* ============================================
+   HIGH CONTRAST MODE
+   ============================================ */
+
+.high-contrast {
+    --contrast-black: #000000;
+    --contrast-white: #ffffff;
+    --contrast-accent: #ffff00;
+}
+
+.high-contrast * {
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+.high-contrast body {
+    background: var(--contrast-black) !important;
+    color: var(--contrast-white) !important;
+}
+
+.high-contrast .content-panel {
+    background: var(--contrast-black) !important;
+    border: 3px solid var(--contrast-white) !important;
+    color: var(--contrast-white) !important;
+}
+
+.high-contrast .panel-title {
+    color: var(--contrast-accent) !important;
+    text-decoration: underline;
+}
+
+.high-contrast a,
+.high-contrast .tab-item,
+.high-contrast .legal-link {
+    color: var(--contrast-accent) !important;
+    text-decoration: underline !important;
+    border: 2px solid var(--contrast-accent) !important;
+}
+
+.high-contrast a:hover,
+.high-contrast .tab-item:hover,
+.high-contrast .legal-link:hover {
+    background: var(--contrast-accent) !important;
+    color: var(--contrast-black) !important;
+}
+
+.high-contrast button {
+    background: var(--contrast-black) !important;
+    color: var(--contrast-white) !important;
+    border: 2px solid var(--contrast-white) !important;
+}
+
+.high-contrast button:hover {
+    background: var(--contrast-white) !important;
+    color: var(--contrast-black) !important;
+}
+
+/* ============================================
+   NO ANIMATIONS MODE
+   ============================================ */
+
+.no-animations * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Nur dekorative Animationselemente verstecken, nicht die Hauptinhalte */
+.no-animations .quantum-particle,
+.no-animations .quantum-orb,
+.no-animations .neural-grid {
+    animation: none !important;
+    opacity: 0.1;
+}
+
+.no-animations .sound-wave {
+    display: none;
+}
+
+/* Hintergrund-Animationen stoppen, aber sichtbar lassen */
+.no-animations .aurora,
+.no-animations .light-beam,
+.no-animations .light-trail {
+    animation: none !important;
+    opacity: 0.05;
+}
+
+/* Scan-Lines und andere dekorative Animationen stoppen */
+.no-animations .settings-card::before {
+    animation: none !important;
+    opacity: 0;
+}
+
+.no-animations .card-icon {
+    animation: none !important;
+}
+
+/* Fade-Animationen sofort anzeigen */
+.no-animations .setting-item {
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+/* ============================================
+   KEYBOARD NAVIGATION MODE
+   ============================================ */
+
+.keyboard-nav *:focus {
+    outline: 3px solid #00d4ff !important;
+    outline-offset: 2px !important;
+}
+
+.keyboard-nav .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100000;
+}
+
+.keyboard-nav .skip-link:focus {
+    top: 0;
+}
+
+/* Fokussierbare Elemente für Tastaturnavigation */
+.keyboard-nav [tabindex="-1"] {
+    outline: 2px dotted rgba(0, 212, 255, 0.5);
+}
+
+/* Tastatur-Hinweise anzeigen */
+.keyboard-nav .tab-item::after,
+.keyboard-nav .legal-link::after {
+    content: attr(data-key);
+    position: absolute;
+    top: -20px;
+    right: 5px;
+    background: rgba(0, 212, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.keyboard-nav .tab-item:hover::after,
+.keyboard-nav .legal-link:hover::after {
+    opacity: 1;
+}
+
+/* ============================================
+   COMBINED MODES
+   ============================================ */
+
+/* Light Theme + High Contrast */
+[data-theme="light"].high-contrast {
+    --contrast-black: #ffffff;
+    --contrast-white: #000000;
+    --contrast-accent: #0000ff;
+}
+
+/* Large Font + High Contrast */
+[data-font-size="large"].high-contrast {
+    line-height: 1.8;
+}
+
+[data-font-size="xlarge"].high-contrast {
+    line-height: 2;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+    [data-font-size="large"] {
+        font-size: 16px;
+    }
+    
+    [data-font-size="xlarge"] {
+        font-size: 18px;
+    }
+    
+    .high-contrast * {
+        border-width: 2px !important;
+    }
+}
+/* FORCE OVERRIDE - Light Theme Background */
+[data-theme="light"] body {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e6f3ff 100%) !important;
+    color: #1a1a1a !important;
+}
+
+/* FORCE OVERRIDE - Dark Theme Background */
+[data-theme="dark"] body {
+    background: #000000 !important;
+    color: #ffffff !important;
+}

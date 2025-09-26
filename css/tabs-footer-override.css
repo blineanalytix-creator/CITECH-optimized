@@ -1,0 +1,92 @@
+/**
+ * CITECH - Tabs and Footer Override
+ * Force single-line layout for tabs and footer
+ */
+
+/* FORCE OVERRIDE - Alles in einer Zeile */
+
+/* Tabs müssen in einer Zeile bleiben - ERWEITERT für 8 Tabs */
+.access-tabs {
+  position: fixed !important;
+  bottom: 110px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 15px !important;
+  width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  z-index: 200 !important;
+}
+
+.tab-item {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  min-width: max-content !important;
+  padding: 8px 16px !important;
+  font-size: 11px !important;
+}
+
+/* Legal Footer muss breiter werden */
+.legal-footer {
+  position: fixed !important;
+  bottom: 45px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: max-content !important;
+  max-width: none !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
+}
+
+.legal-links {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 20px !important;
+  white-space: nowrap !important;
+}
+
+.legal-link {
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+
+/* Bei kleinen Fenstern - alles kleiner skalieren statt umbrechen */
+@media (max-width: 1400px) {
+  .access-tabs {
+    gap: 10px !important;
+  }
+  .tab-item {
+    padding: 6px 12px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .access-tabs,
+  .legal-footer {
+    font-size: 9px !important;
+  }
+
+  .tab-item {
+    padding: 5px 10px !important;
+  }
+
+  .legal-footer {
+    padding: 10px 20px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .access-tabs,
+  .legal-footer {
+    font-size: 8px !important;
+  }
+
+  .tab-item {
+    padding: 4px 8px !important;
+  }
+}
