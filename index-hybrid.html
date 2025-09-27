@@ -1,463 +1,473 @@
 <!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CITECH - Wir formen KI-Experten</title>
 
-    <!-- Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Core CSS Files -->
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/quantum-animation.css" />
-    <link rel="stylesheet" href="css/cookie-banner.css" />
-    <link rel="stylesheet" href="css/responsive-fix.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    
-    <!-- Im <head> Bereich -->
-    <link rel="stylesheet" href="css/settings-styles.css">
-
-    <link rel="stylesheet" href="css/settings-styles.css">
-    
-    <!-- Extracted CSS Files (NEW) -->
-    <link rel="stylesheet" href="css/button-visibility.css" />
-    <link rel="stylesheet" href="css/legal-footer-fix.css" />
-    <link rel="stylesheet" href="css/tabs-footer-override.css" />
-  </head>
 <head>
-    <!-- ... andere Links ... -->
-    <link rel="stylesheet" href="css/tabs-footer-override.css" />
-    <link rel="stylesheet" href="css/cursor-override.css" />
-    
-    <!-- Light/Dark Theme Styles direkt hier -->
-    <style>
-        /* Light Theme Styles */
-        body[data-theme="light"] {
-            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e6f3ff 100%) !important;
-            color: #1a1a1a !important;
-        }
-        
-        body[data-theme="light"] .content-panel {
-            background: rgba(255, 255, 255, 0.95) !important;
-            border: 1px solid rgba(0, 100, 200, 0.2) !important;
-            color: #1a1a1a !important;
-        }
-        
-        body[data-theme="light"] .panel-title {
-            color: #0066cc !important;
-        }
-        
-        body[data-theme="light"] .tab-item {
-            background: rgba(255, 255, 255, 0.95) !important;
-            color: #333333 !important;
-            border: 1px solid rgba(0, 100, 200, 0.3) !important;
-        }
-        
-        body[data-theme="light"] .legal-link {
-            color: #666666 !important;
-        }
-        
-        /* Dark Theme Reset */
-        body[data-theme="dark"] {
-            background: #000000 !important;
-            color: #ffffff !important;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITECH - Wir formen KI-Experten</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Core CSS Files -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/quantum-animation.css" />
+  <link rel="stylesheet" href="css/cookie-banner.css" />
+  <link rel="stylesheet" href="css/responsive-fix.css" />
+  <link rel="stylesheet" href="css/settings-styles.css">
+  <link rel="stylesheet" href="css/button-visibility.css" />
+  <link rel="stylesheet" href="css/legal-footer-fix.css" />
+  <link rel="stylesheet" href="css/tabs-footer-override.css" />
+  <link rel="stylesheet" href="css/cursor-override.css" />
+
+  <!-- Light/Dark Theme Styles -->
+  <style>
+    /* Light Theme Styles */
+    body[data-theme="light"] {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e6f3ff 100%) !important;
+      color: #1a1a1a !important;
+    }
+
+    body[data-theme="light"] .content-panel {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border: 1px solid rgba(0, 100, 200, 0.2) !important;
+      color: #1a1a1a !important;
+    }
+
+    body[data-theme="light"] .panel-title {
+      color: #0066cc !important;
+    }
+
+    body[data-theme="light"] .tab-item {
+      background: rgba(255, 255, 255, 0.95) !important;
+      color: #333333 !important;
+      border: 1px solid rgba(0, 100, 200, 0.3) !important;
+    }
+
+    body[data-theme="light"] .legal-link {
+      color: #666666 !important;
+    }
+
+    /* Dark Theme Reset */
+    body[data-theme="dark"] {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+  </style>
 </head>
 
-  <body>
-    <!-- Custom Cursor -->
-    <div class="ai-cursor" id="cursor">
-      <div class="cursor-ring"></div>
-      <div class="cursor-dot"></div>
-    </div>
-
-    <!-- Navigation Hint -->
-    <div class="nav-hint">Erkunden Sie mich</div>
-
-    <!-- Logo -->
-<!-- Logo -->
-  <div class="logo-container" id="logo">
-    <img src="assets/images/logo/citech-logo-white.svg" 
-        alt="CITECH - Wir formen KI-Experten" 
-        class="logo-svg"
-        width="280" 
-        height="auto">
+<body>
+  <!-- Custom Cursor -->
+  <div class="ai-cursor" id="cursor">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
   </div>
 
-    <!-- Skip Animation Button -->
-    <button
-      class="skip-main-animation"
-      id="skipMainAnimation"
-      onclick="skipMainAnimation()"
-    >
-      Skip
-    </button>
+  <!-- Navigation Hint -->
+  <div class="nav-hint">Erkunden Sie mich</div>
 
-    <!-- Accessibility Settings Button -->
-    <a
-      href="pages/einstellungen.html"
-      class="accessibility-settings-btn"
-      id="accessibilityBtn"
-      aria-label="Barrierefreiheit Einstellungen"
-      title="Barrierefreiheit & Einstellungen"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="3"></circle>
-        <path
-          d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 9.54l4.24 4.24M20.46 14.46l-4.24 4.24M7.78 7.78L3.54 3.54M20.46 9.54l-4.24-4.24M7.78 16.22L3.54 20.46M16.22 16.22l4.24 4.24M16.22 7.78l4.24-4.24"
-        ></path>
+  <!-- Logo -->
+  <div class="logo-container" id="logo">
+    <img src="assets/images/logo/citech-logo-white.svg" alt="CITECH - Wir formen KI-Experten" class="logo-svg"
+      width="280" height="auto">
+  </div>
+
+  <!-- Skip Animation Button -->
+  <button class="skip-main-animation" id="skipMainAnimation" onclick="skipMainAnimation()">
+    Skip
+  </button>
+
+  <!-- Accessibility Settings Button -->
+  <a href="pages/einstellungen.html" class="accessibility-settings-btn" id="accessibilityBtn"
+    aria-label="Barrierefreiheit Einstellungen" title="Barrierefreiheit & Einstellungen">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path
+        d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 9.54l4.24 4.24M20.46 14.46l-4.24 4.24M7.78 7.78L3.54 3.54M20.46 9.54l-4.24-4.24M7.78 16.22L3.54 20.46M16.22 16.22l4.24 4.24M16.22 7.78l4.24-4.24">
+      </path>
+    </svg>
+    <span class="accessibility-label">Einstellungen</span>
+  </a>
+
+  <!-- Evolution Marker -->
+  <div class="evolution-marker" id="evolution">Bewusstsein: Erwachend</div>
+
+  <!-- Main AI Container -->
+  <div class="ai-container">
+    <!-- Ambient Background Layers -->
+    <div class="ambient-background">
+      <div class="light-beam"></div>
+      <div class="aurora"></div>
+      <div class="light-trail"></div>
+    </div>
+
+    <!-- AI Brain Visualization -->
+    <div class="ai-core" id="aiCore">
+      <svg class="ai-brain" viewBox="0 0 500 500">
+        <g id="neural-network"></g>
       </svg>
-      <span class="accessibility-label">Einstellungen</span>
-    </a>
 
-    
-    <!-- Evolution Marker -->
-    <div class="evolution-marker" id="evolution">Bewusstsein: Erwachend</div>
+      <!-- Quantum Nodes Container -->
+      <div class="quantum-nodes-container" id="quantumNodesContainer"></div>
 
-    <!-- Main AI Container -->
-    <div class="ai-container">
-      <!-- Ambient Background Layers -->
-      <div class="ambient-background">
-        <div class="light-beam"></div>
-        <div class="aurora"></div>
-        <div class="light-trail"></div>
+      <!-- Central Text -->
+      <div class="ai-text" id="aiText">
+        <div class="ai-greeting" id="greeting">Willkommen.</div>
+        <div class="ai-learning-state" id="state">Wir sind CITECH</div>
       </div>
 
-      <!-- AI Brain Visualization -->
-      <div class="ai-core" id="aiCore">
-        <svg class="ai-brain" viewBox="0 0 500 500">
-          <g id="neural-network"></g>
-        </svg>
-
-        <!-- Quantum Nodes Container -->
-        <div class="quantum-nodes-container" id="quantumNodesContainer"></div>
-
-        <!-- Central Text -->
-        <div class="ai-text" id="aiText">
-          <div class="ai-greeting" id="greeting">Willkommen.</div>
-          <div class="ai-learning-state" id="state">Wir sind CITECH</div>
-        </div>
-
-        <!-- Interaction Points -->
-        <div class="interaction-points" id="interactionContainer"></div>
-      </div>
+      <!-- Interaction Points -->
+      <div class="interaction-points" id="interactionContainer"></div>
     </div>
+  </div>
 
-    <!-- Content Panels -->
-    
-    <!-- Panel 1: Module -->
-    <div class="content-panel" id="panel-module">
-      <div class="quantum-particle" style="top: 10%; left: 5%; animation-delay: 0s"></div>
-      <div class="quantum-particle" style="top: 80%; right: 10%; animation-delay: 0.5s"></div>
-      <div class="quantum-particle" style="top: 50%; left: 90%; animation-delay: 1s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">KI-Schulungen in drei Modulen</h2>
-      <div class="panel-content">
-        <p>
-          <strong>Modul 1: KI-Anwender (121 UE)</strong><br />
-          Grundlagen verstehen. Tools beherrschen. Effizienz steigern.
-        </p>
-        <br />
-        <p>
-          <strong>Modul 2: KI-Spezialist (187 UE)</strong><br />
-          Programmieren. Modelle trainieren. Lösungen entwickeln.
-        </p>
-        <br />
-        <p>
-          <strong>Modul 3: KI-Projektleiter (121 UE)</strong><br />
-          Strategien entwickeln. Teams führen. Innovation vorantreiben.
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/module.html'">
-        <span class="expand-button-title">MODULE</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Panel 2: Compliance -->
-    <div class="content-panel" id="panel-compliance">
-      <div class="quantum-particle" style="top: 15%; right: 8%; animation-delay: 0.3s"></div>
-      <div class="quantum-particle" style="bottom: 10%; left: 10%; animation-delay: 0.8s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">EU AI Act Compliance-Beratung</h2>
-      <div class="panel-content">
-        <p>
-          <strong>Rechtssicherheit für Ihre KI-Projekte</strong><br />
-          Wir navigieren Sie durch die EU-Regulierung.
-        </p>
-        <br />
-        <p>
-          Risk Assessment. Dokumentation. Zertifizierung.<br />
-          100% konform mit aktueller Gesetzgebung.
-        </p>
-        <br />
-        <p>
-          Von der Analyse bis zur Implementierung.<br />
-          Ihr Partner für verantwortungsvolle KI.
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/compliance.html'">
-        <span class="expand-button-title">COMPLIANCE</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Panel 3: Tools -->
-    <div class="content-panel" id="panel-tools">
-      <div class="quantum-particle" style="top: 20%; left: 15%; animation-delay: 0.2s"></div>
-      <div class="quantum-particle" style="bottom: 20%; right: 5%; animation-delay: 0.7s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">Maßgeschneiderte KI-Tools</h2>
-      <div class="panel-content">
-        <p>
-          <strong>Ihre KI. Ihre Daten. Ihre Kontrolle.</strong><br />
-          On-Premise Lösungen für maximale Sicherheit.
-        </p>
-        <br />
-        <p>
-          Custom GPTs. Chatbots. Automatisierung.<br />
-          100% offline. 100% DSGVO-konform.
-        </p>
-        <br />
-        <p>
-          Von der Konzeption bis zum Deployment.<br />
-          Wir entwickeln Ihre KI-Zukunft.
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/tools.html'">
-        <span class="expand-button-title">TOOLS</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Panel 4: Methodik -->
-    <div class="content-panel" id="panel-methodik">
-      <div class="quantum-particle" style="top: 25%; right: 20%; animation-delay: 0.4s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">100% Offline. 100% Sicher.</h2>
-      <div class="panel-content">
-        <p>
-          Keine Cloud. Keine externe Verbindung.<br />
-          Ihre Daten bleiben wo sie hingehören: Bei Ihnen.
-        </p>
-        <br />
-        <p>
-          Wir bringen die KI zu Ihnen.<br />
-          Direkt auf Ihre Hardware.<br />
-          In Ihre sichere Umgebung.
-        </p>
-        <br />
-        <p>
-          Praxisnah. Hands-on. Sofort anwendbar.<br />
-          Learning by Doing mit echten Use Cases.
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/methodik.html'">
-        <span class="expand-button-title">METHODIK</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
- <!-- Panel 5: Förderung -->
-    <div class="content-panel" id="panel-foerderung">
-      <div class="quantum-particle" style="top: 30%; left: 25%; animation-delay: 0.6s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">100% staatlich gefördert</h2>
-      <div class="panel-content">
-        <p>
-          <strong>Qualifizierungschancengesetz nutzen</strong><br />
-          Wir übernehmen die komplette Antragstellung.
-        </p>
-        <br />
-        <p>
-          Ihre Investition: 0€<br />
-          Unsere Leistung: Vollständig<br />
-          Ihr Gewinn: Unbezahlbar
-        </p>
-        <br />
-        <p>
-          AZAV-zertifiziert.<br />
-          Förderung garantiert oder Geld zurück.
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/foerderung.html'">
-        <span class="expand-button-title">FÖRDERUNG</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Panel 6: Team -->
-    <div class="content-panel" id="panel-team">
-      <div class="quantum-particle" style="bottom: 15%; left: 20%; animation-delay: 0.5s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">Ihre KI-Experten</h2>
-      <div class="panel-content">
-        <p>
-          15+ Jahre Erfahrung in der IT-Bildung.<br />
-          Zertifizierte KI-Trainer und Entwickler.<br />
-          Praktiker aus der Industrie.
-        </p>
-        <br />
-        <p>
-          Wir leben, was wir lehren.<br />
-          Jeden Tag. In jedem Projekt.
-        </p>
-        <br />
-        <p>
-          München. Frankfurt. Berlin.<br />
-          Deutschlandweit für Sie im Einsatz.
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/team.html'">
-        <span class="expand-button-title">TEAM</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Panel 7: Termine -->
-    <div class="content-panel" id="panel-termine">
-      <div class="quantum-particle" style="top: 35%; right: 15%; animation-delay: 0.7s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">Kurstermine 2025</h2>
-      <div class="panel-content">
-        <p>
-          <strong>Nächster Start: 03. März 2025</strong><br />
-          46 Tage intensives Training
-        </p>
-        <br />
-        <p>
-          <span style="font-size: 24px; font-weight: 600; color: #00d4ff;">Nur noch 3 Plätze</span><br />
-          Sichern Sie sich jetzt Ihren Platz
-        </p>
-        <br />
-        <p>
-          Format: Vollzeit / Teilzeit<br />
-          Ort: München / Online / Hybrid
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/termine.html'">
-        <span class="expand-button-title">TERMINE</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Panel 8: Kontakt -->
-    <div class="content-panel" id="panel-kontakt">
-      <div class="quantum-particle" style="top: 40%; left: 30%; animation-delay: 0.8s"></div>
-      <button class="panel-close">×</button>
-      <h2 class="panel-title">Lassen Sie uns sprechen</h2>
-      <div class="panel-content">
-        <p>
-          Kostenlose Erstberatung.<br />
-          Unverbindliche Potenzialanalyse.<br />
-          Individuelle Lösungskonzepte.
-        </p>
-        <br />
-        <p style="font-size: 18px; font-weight: 300; margin: 30px 0">
-          info@citech.de<br />
-          +49 (0) 89 123 456 789
-        </p>
-        <p>
-          Hauptsitz München<br />
-          Deutschlandweit aktiv
-        </p>
-      </div>
-      <button class="expand-button" onclick="window.location.href='pages/kontakt.html'">
-        <span class="expand-button-title">KONTAKT</span>
-        <span>Mehr erfahren →</span>
-      </button>
-    </div>
-
-    <!-- Legal Footer Links -->
-    <div class="legal-footer" id="legalFooter">
-      <div class="legal-links">
-        <a href="pages/impressum.html" class="legal-link">Impressum</a>
-        <span class="legal-separator">•</span>
-        <a href="pages/datenschutz.html" class="legal-link">Datenschutz</a>
-        <span class="legal-separator">•</span>
-        <a href="pages/agb.html" class="legal-link">AGB</a>
-        <span class="legal-separator">•</span>
-        <a href="pages/ki-transparenz.html" class="legal-link">
-          <span class="ki-badge">AI Act</span>
-          KI-Transparenz
-        </a>
-      </div>
-      <div class="copyright">
-        © 2025 CITECH AI GmbH. Alle Rechte vorbehalten.
-      </div>
-    </div>
-
-    <!-- Accessible Navigation Tabs -->
-    <div class="access-tabs" id="accessTabs">
-      <button class="tab-item" data-panel="module" onclick="window.location.href='pages/module.html'">Module</button>
-      <button class="tab-item" data-panel="compliance" onclick="window.location.href='pages/compliance.html'">Compliance</button>
-      <button class="tab-item" data-panel="tools" onclick="window.location.href='pages/tools.html'">Tools</button>
-      <button class="tab-item" data-panel="methodik" onclick="window.location.href='pages/methodik.html'">Methodik</button>
-      <button class="tab-item" data-panel="foerderung" onclick="window.location.href='pages/foerderung.html'">Förderung</button>
-      <button class="tab-item" data-panel="team" onclick="window.location.href='pages/team.html'">Team</button>
-      <button class="tab-item" data-panel="termine" onclick="window.location.href='pages/termine.html'">Termine</button>
-      <button class="tab-item" data-panel="kontakt" onclick="window.location.href='pages/kontakt.html'">Kontakt</button>
-    </div>
-
-    <!-- Sound Waves -->
-    <div class="sound-waves">
-      <div class="sound-wave"></div>
-      <div class="sound-wave"></div>
-      <div class="sound-wave"></div>
-    </div>
-
-    <!-- Mobile Message -->
-    <div class="mobile-message">
-      <h2 style="margin-bottom: 20px">
-        Diese Erfahrung benötigt einen größeren Bildschirm
-      </h2>
-      <p style="color: rgba(255, 255, 255, 0.5)">
-        Bitte besuchen Sie uns auf einem Desktop-Computer für die volle
-        KI-Erfahrung.
+  <!-- Content Panels -->
+  <!-- Panel 1: Module -->
+  <div class="content-panel" id="panel-module">
+    <div class="quantum-particle" style="top: 10%; left: 5%; animation-delay: 0s"></div>
+    <div class="quantum-particle" style="top: 80%; right: 10%; animation-delay: 0.5s"></div>
+    <div class="quantum-particle" style="top: 50%; left: 90%; animation-delay: 1s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">KI-Schulungen in drei Modulen</h2>
+    <div class="panel-content">
+      <p>
+        <strong>Modul 1: KI-Anwender (121 UE)</strong><br />
+        Grundlagen verstehen. Tools beherrschen. Effizienz steigern.
+      </p>
+      <br />
+      <p>
+        <strong>Modul 2: KI-Spezialist (187 UE)</strong><br />
+        Programmieren. Modelle trainieren. Lösungen entwickeln.
+      </p>
+      <br />
+      <p>
+        <strong>Modul 3: KI-Projektleiter (121 UE)</strong><br />
+        Strategien entwickeln. Teams führen. Innovation vorantreiben.
       </p>
     </div>
+    <button class="expand-button" onclick="window.location.href='pages/module.html'">
+      <span class="expand-button-title">MODULE</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
 
-    <!-- ========================================
-         JAVASCRIPT FILES
-         ======================================== -->
-    
+  <!-- Panel 2: Compliance -->
+  <div class="content-panel" id="panel-compliance">
+    <div class="quantum-particle" style="top: 15%; right: 8%; animation-delay: 0.3s"></div>
+    <div class="quantum-particle" style="bottom: 10%; left: 10%; animation-delay: 0.8s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">EU AI Act Compliance-Beratung</h2>
+    <div class="panel-content">
+      <p>
+        <strong>Rechtssicherheit für Ihre KI-Projekte</strong><br />
+        Wir navigieren Sie durch die EU-Regulierung.
+      </p>
+      <br />
+      <p>
+        Risk Assessment. Dokumentation. Zertifizierung.<br />
+        100% konform mit aktueller Gesetzgebung.
+      </p>
+      <br />
+      <p>
+        Von der Analyse bis zur Implementierung.<br />
+        Ihr Partner für verantwortungsvolle KI.
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/compliance.html'">
+      <span class="expand-button-title">COMPLIANCE</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
 
-    
-    <!-- Core Libraries -->
-    <script src="js/neural-network.js"></script>
-    <script src="js/quantum-effect.js"></script>
-    <script src="js/panel-manager.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/page-navigation.js"></script>
-    <script src="js/cookie-banner.js"></script>
-    <script src="js/brightness-control.js"></script>
-    
-    <!-- Extracted JavaScript Files (NEW) -->
-    <script src="js/cursor-inline.js"></script>
-    <script src="js/skip-animation.js"></script>
-    <script src="js/interaction-override.js"></script>
+  <!-- Panel 3: Tools -->
+  <div class="content-panel" id="panel-tools">
+    <div class="quantum-particle" style="top: 20%; left: 15%; animation-delay: 0.2s"></div>
+    <div class="quantum-particle" style="bottom: 20%; right: 5%; animation-delay: 0.7s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">Maßgeschneiderte KI-Tools</h2>
+    <div class="panel-content">
+      <p>
+        <strong>Ihre KI. Ihre Daten. Ihre Kontrolle.</strong><br />
+        On-Premise Lösungen für maximale Sicherheit.
+      </p>
+      <br />
+      <p>
+        Custom GPTs. Chatbots. Automatisierung.<br />
+        100% offline. 100% DSGVO-konform.
+      </p>
+      <br />
+      <p>
+        Von der Konzeption bis zum Deployment.<br />
+        Wir entwickeln Ihre KI-Zukunft.
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/tools.html'">
+      <span class="expand-button-title">TOOLS</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
 
-    <body>
-    <script src="js/apply-settings.js"></script>
-    <!-- Rest des Contents -->
-     <script src="js/citech-chatbot.js"></script>
+  <!-- Panel 4: Methodik -->
+  <div class="content-panel" id="panel-methodik">
+    <div class="quantum-particle" style="top: 25%; right: 20%; animation-delay: 0.4s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">100% Offline. 100% Sicher.</h2>
+    <div class="panel-content">
+      <p>
+        Keine Cloud. Keine externe Verbindung.<br />
+        Ihre Daten bleiben wo sie hingehören: Bei Ihnen.
+      </p>
+      <br />
+      <p>
+        Wir bringen die KI zu Ihnen.<br />
+        Direkt auf Ihre Hardware.<br />
+        In Ihre sichere Umgebung.
+      </p>
+      <br />
+      <p>
+        Praxisnah. Hands-on. Sofort anwendbar.<br />
+        Learning by Doing mit echten Use Cases.
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/methodik.html'">
+      <span class="expand-button-title">METHODIK</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
 
-  </body>
-</html>   
+  <!-- Panel 5: Förderung -->
+  <div class="content-panel" id="panel-foerderung">
+    <div class="quantum-particle" style="top: 30%; left: 25%; animation-delay: 0.6s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">100% staatlich gefördert</h2>
+    <div class="panel-content">
+      <p>
+        <strong>Qualifizierungschancengesetz nutzen</strong><br />
+        Wir übernehmen die komplette Antragstellung.
+      </p>
+      <br />
+      <p>
+        Ihre Investition: 0€<br />
+        Unsere Leistung: Vollständig<br />
+        Ihr Gewinn: Unbezahlbar
+      </p>
+      <br />
+      <p>
+        AZAV-zertifiziert.<br />
+        Förderung garantiert oder Geld zurück.
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/foerderung.html'">
+      <span class="expand-button-title">FÖRDERUNG</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
+
+  <!-- Panel 6: Team -->
+  <div class="content-panel" id="panel-team">
+    <div class="quantum-particle" style="bottom: 15%; left: 20%; animation-delay: 0.5s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">Ihre KI-Experten</h2>
+    <div class="panel-content">
+      <p>
+        15+ Jahre Erfahrung in der IT-Bildung.<br />
+        Zertifizierte KI-Trainer und Entwickler.<br />
+        Praktiker aus der Industrie.
+      </p>
+      <br />
+      <p>
+        Wir leben, was wir lehren.<br />
+        Jeden Tag. In jedem Projekt.
+      </p>
+      <br />
+      <p>
+        München. Frankfurt. Berlin.<br />
+        Deutschlandweit für Sie im Einsatz.
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/team.html'">
+      <span class="expand-button-title">TEAM</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
+
+  <!-- Panel 7: Termine -->
+  <div class="content-panel" id="panel-termine">
+    <div class="quantum-particle" style="top: 35%; right: 15%; animation-delay: 0.7s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">Kurstermine 2025</h2>
+    <div class="panel-content">
+      <p>
+        <strong>Nächster Start: 03. März 2025</strong><br />
+        46 Tage intensives Training
+      </p>
+      <br />
+      <p>
+        <span style="font-size: 24px; font-weight: 600; color: #00d4ff;">Nur noch 3 Plätze</span><br />
+        Sichern Sie sich jetzt Ihren Platz
+      </p>
+      <br />
+      <p>
+        Format: Vollzeit / Teilzeit<br />
+        Ort: Essen / Online / Hybrid
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/termine.html'">
+      <span class="expand-button-title">TERMINE</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
+
+  <!-- Panel 8: Kontakt -->
+  <div class="content-panel" id="panel-kontakt">
+    <div class="quantum-particle" style="top: 40%; left: 30%; animation-delay: 0.8s"></div>
+    <button class="panel-close">×</button>
+    <h2 class="panel-title">Lassen Sie uns sprechen</h2>
+    <div class="panel-content">
+      <p>
+        Kostenlose Erstberatung.<br />
+        Unverbindliche Potenzialanalyse.<br />
+        Individuelle Lösungskonzepte.
+      </p>
+      <br />
+      <p style="font-size: 18px; font-weight: 300; margin: 30px 0">
+        info@citech.de<br />
+        +49 (0) 89 123 456 789
+      </p>
+      <p>
+        Hauptsitz Essen<br />
+        Deutschlandweit aktiv
+      </p>
+    </div>
+    <button class="expand-button" onclick="window.location.href='pages/kontakt.html'">
+      <span class="expand-button-title">KONTAKT</span>
+      <span>Mehr erfahren →</span>
+    </button>
+  </div>
+
+  <!-- Legal Footer Links -->
+  <div class="legal-footer" id="legalFooter">
+    <div class="legal-links">
+      <a href="pages/impressum.html" class="legal-link">Impressum</a>
+      <span class="legal-separator">•</span>
+      <a href="pages/datenschutz.html" class="legal-link">Datenschutz</a>
+      <span class="legal-separator">•</span>
+      <a href="pages/agb.html" class="legal-link">AGB</a>
+      <span class="legal-separator">•</span>
+      <a href="pages/ki-transparenz.html" class="legal-link">
+        <span class="ki-badge">AI Act</span>
+        KI-Transparenz
+      </a>
+    </div>
+    <div class="copyright">
+      © 2025 CITECH AI GmbH. Alle Rechte vorbehalten.
+    </div>
+  </div>
+
+  <!-- Accessible Navigation Tabs -->
+  <div class="access-tabs" id="accessTabs">
+    <button class="tab-item" data-panel="module" onclick="window.location.href='pages/module.html'">Module</button>
+    <button class="tab-item" data-panel="compliance"
+      onclick="window.location.href='pages/compliance.html'">Compliance</button>
+    <button class="tab-item" data-panel="tools" onclick="window.location.href='pages/tools.html'">Tools</button>
+    <button class="tab-item" data-panel="methodik"
+      onclick="window.location.href='pages/methodik.html'">Methodik</button>
+    <button class="tab-item" data-panel="foerderung"
+      onclick="window.location.href='pages/foerderung.html'">Förderung</button>
+    <button class="tab-item" data-panel="team" onclick="window.location.href='pages/team.html'">Team</button>
+    <button class="tab-item" data-panel="termine" onclick="window.location.href='pages/termine.html'">Termine</button>
+    <button class="tab-item" data-panel="kontakt" onclick="window.location.href='pages/kontakt.html'">Kontakt</button>
+  </div>
+
+  <!-- Sound Waves -->
+  <div class="sound-waves">
+    <div class="sound-wave"></div>
+    <div class="sound-wave"></div>
+    <div class="sound-wave"></div>
+  </div>
+
+  <!-- Mobile Message -->
+  <div class="mobile-message">
+    <h2 style="margin-bottom: 20px">
+      Diese Erfahrung benötigt einen größeren Bildschirm
+    </h2>
+    <p style="color: rgba(255, 255, 255, 0.5)">
+      Bitte besuchen Sie uns auf einem Desktop-Computer für die volle KI-Erfahrung.
+    </p>
+  </div>
+
+  <!-- ========================================
+       JAVASCRIPT FILES
+       ======================================== -->
+
+  <!-- Core Libraries -->
+  <script src="js/neural-network.js"></script>
+  <script src="js/quantum-effect.js"></script>
+  <script src="js/panel-manager.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/page-navigation.js"></script>
+  <script src="js/brightness-control.js"></script>
+
+  <!-- Extracted JavaScript Files -->
+  <script src="js/cursor-inline.js"></script>
+  <script src="js/skip-animation.js"></script>
+  <script src="js/interaction-override.js"></script>
+  <script src="js/apply-settings.js"></script>
+
+  <!-- Chatbot -->
+  <script src="js/citech-chatbot.js"></script>
+
+  <!-- Cookie Banner - NUR EINMAL laden -->
+  <script src="js/cookie-banner.js"></script>
+
+  <!-- Cookie Banner Activation Script -->
+  <script>
+    // Cookie-Banner intelligent verzögern
+    window.addEventListener('load', function () {
+      // Warte kurz bis cookie-banner.js initialisiert ist
+      setTimeout(() => {
+        // Checke ob Banner schon akzeptiert wurde
+        const cookieConsent = localStorage.getItem('citech_cookie_consent');
+
+        if (!cookieConsent) {
+          console.log('Cookie-Consent nicht gefunden, bereite Banner vor...');
+
+          // Warte 10 Sekunden nach Seitenladung
+          setTimeout(() => {
+            const banner = document.querySelector('.cookie-banner');
+            if (banner) {
+              banner.classList.remove('hidden');
+              banner.style.display = 'block';
+              banner.style.opacity = '1';
+              banner.style.animation = 'slideUp 0.6s ease-out';
+              console.log('Cookie-Banner wird angezeigt');
+            } else {
+              console.error('Cookie-Banner Element nicht gefunden!');
+              // Versuche manuell zu erstellen falls nötig
+              if (window.CookieBanner) {
+                window.cookieBanner = new CookieBanner();
+                setTimeout(() => {
+                  const newBanner = document.querySelector('.cookie-banner');
+                  if (newBanner) {
+                    newBanner.classList.remove('hidden');
+                    newBanner.style.display = 'block';
+                    newBanner.style.opacity = '1';
+                  }
+                }, 500);
+              }
+            }
+          }, 10000); // 10 Sekunden Verzögerung
+        } else {
+          console.log('Cookie bereits akzeptiert');
+        }
+      }, 500);
+    });
+  </script>
+  <script>
+
+  </script>
+</body>
+</html>
