@@ -26,12 +26,12 @@ window.CITECH_CONFIG = {
     
     // Interaction Points (8 Module)
     interactionData: [
-        { label: 'Module', panel: 'module' },
+        { label: 'Schulungen', panel: 'module' },
         { label: 'Compliance', panel: 'compliance' },
         { label: 'Tools', panel: 'tools' },
         { label: 'Methodik', panel: 'methodik' },
         { label: 'Förderung', panel: 'foerderung' },
-        { label: 'Team', panel: 'team' },
+        { label: 'Über uns', panel: 'team' },
         { label: 'Termine', panel: 'termine' },
         { label: 'Kontakt', panel: 'kontakt' }
     ],
