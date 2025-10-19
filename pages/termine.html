@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CITECH Kurstermine 2025 - KI-Weiterbildung. Nächster Start: März 2025. Jetzt Platz sichern.">
+    <meta name="description" content="CITECH Kurstermine 2026 - KI-Weiterbildung. Nächster Start: März 2026.">
     <title>Termine & Kursstarts - CITECH | KI-Weiterbildung</title>
     
     <!-- Fonts -->
@@ -23,38 +23,14 @@
         .ai-cursor { display: none !important; }
         * { cursor: auto !important; }
         
-        /* Calendar Card */
+        /* Calendar Card - Ruhiges Design */
         .calendar-card {
             background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(0, 20, 40, 0.8));
-            border: 2px solid rgba(0, 212, 255, 0.3);
-            border-radius: 16px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
             padding: 40px;
             margin-bottom: 30px;
             position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-        
-        .calendar-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 212, 255, 0.5);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
-        }
-        
-        .calendar-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
-            animation: cardScan 3s ease-in-out infinite;
-        }
-        
-        @keyframes cardScan {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
         }
         
         /* Date Badge */
@@ -62,57 +38,43 @@
             position: absolute;
             top: 30px;
             right: 30px;
-            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
             padding: 15px;
-            border-radius: 12px;
+            border-radius: 8px;
             text-align: center;
             min-width: 80px;
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
         }
         
         .date-day {
-            font-size: 32px;
-            font-weight: 700;
-            color: #000;
+            font-size: 28px;
+            font-weight: 600;
+            color: #00d4ff;
             line-height: 1;
         }
         
         .date-month {
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.7);
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
             text-transform: uppercase;
             letter-spacing: 1px;
+            margin-top: 5px;
         }
         
-        /* Status Indicators */
+        /* Status Badge - Subtiler */
         .status-badge {
             display: inline-block;
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-left: 10px;
-        }
-        
-        .status-available {
-            background: rgba(0, 255, 127, 0.2);
-            color: #00ff7f;
-            border: 1px solid rgba(0, 255, 127, 0.4);
-        }
-        
-        .status-limited {
-            background: rgba(255, 215, 0, 0.2);
-            color: #ffd700;
-            border: 1px solid rgba(255, 215, 0, 0.4);
-        }
-        
-        .status-full {
-            background: rgba(255, 69, 0, 0.2);
-            color: #ff4500;
-            border: 1px solid rgba(255, 69, 0, 0.4);
+            background: rgba(0, 212, 255, 0.1);
+            color: rgba(0, 212, 255, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
         }
         
         /* Course Timeline */
@@ -123,7 +85,7 @@
             margin: 30px 0;
             padding: 20px;
             background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
+            border-radius: 8px;
         }
         
         .timeline-item {
@@ -145,12 +107,12 @@
         }
         
         .timeline-value {
-            font-size: 18px;
+            font-size: 16px;
             color: #00d4ff;
-            font-weight: 600;
+            font-weight: 500;
         }
         
-        /* Location Info */
+        /* Location Card */
         .location-card {
             display: flex;
             gap: 30px;
@@ -164,52 +126,14 @@
         .location-icon {
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05));
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
             flex-shrink: 0;
-        }
-        
-        /* Countdown Timer */
-        .countdown-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            max-width: 600px;
-            margin: 40px auto;
-        }
-        
-        .countdown-item {
-            text-align: center;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 12px;
-        }
-        
-        .countdown-number {
-            font-size: 36px;
-            font-weight: 700;
-            color: #00d4ff;
-            line-height: 1;
-        }
-        
-        .countdown-label {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.5);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 10px;
-        }
-        
-        /* Custom Button Hover */
-        .btn-primary:hover {
-            background: rgba(0, 212, 255, 0.1) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
         }
     </style>
 </head>
@@ -265,89 +189,55 @@
         
         <!-- Hero Section -->
         <section class="page-hero">
-            <h1 class="page-title">Kurstermine 2025</h1>
-            <p class="page-subtitle">Sichern Sie sich jetzt Ihren Platz</p>
+            <h1 class="page-title">Kurstermine 2026</h1>
+            <p class="page-subtitle">Unsere nächsten Kursstarts im Überblick</p>
         </section>
         
-        <!-- Next Start Highlight - NEUES DESIGN -->
+        <!-- Next Start Info -->
         <section class="page-section">
-            <div class="calendar-card" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 60px 40px;">
-                <h2 style="font-size: 28px; font-weight: 400; color: rgba(255,255,255,0.9); margin-bottom: 30px; letter-spacing: 1px;">
+            <div style="max-width: 700px; margin: 0 auto; text-align: center; padding: 50px 40px; background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 12px;">
+                <h2 style="font-size: 24px; font-weight: 300; color: rgba(255,255,255,0.8); margin-bottom: 20px;">
                     Nächster Kursstart
                 </h2>
                 
-                <div style="font-size: 56px; font-weight: 600; color: #00d4ff; margin: 30px 0; letter-spacing: 2px;">
-                    03. März 2025
+                <div style="font-size: 48px; font-weight: 600; color: #00d4ff; margin: 25px 0;">
+                    03. März 2026
                 </div>
                 
-                <div style="margin: 50px 0;">
-                    <div style="display: inline-block; padding: 20px 40px; background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 12px;">
-                        <div style="color: rgba(255,255,255,0.6); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">
-                            Verfügbare Plätze:
-                        </div>
-                        <div style="font-size: 48px; font-weight: 700; color: #00d4ff; text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);">
-                            3
-                        </div>
-                    </div>
-                </div>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 30px; font-size: 14px;">
+                    Vollzeit-Intensivkurs | 46 Tage | Vor Ort oder Remote
+                </p>
                 
-                <div style="margin-top: 50px;">
-                    <a href="kontakt.html" class="btn btn-primary" style="font-size: 14px; padding: 14px 32px; letter-spacing: 2px; text-transform: uppercase; border: 2px solid #00d4ff; background: transparent; color: #00d4ff; transition: all 0.3s ease;">
-                        JETZT PLATZ SICHERN →
-                    </a>
-                </div>
+                <a href="kontakt.html" class="btn btn-primary" style="padding: 12px 30px;">
+                    Anfrage senden →
+                </a>
             </div>
         </section>
         
-        <!-- Countdown Timer -->
+        <!-- Course Schedule 2026 -->
         <section class="page-section">
             <div class="section-header">
-                <h2 class="section-title">Zeit bis zum nächsten Start</h2>
-            </div>
-            <div class="countdown-container">
-                <div class="countdown-item">
-                    <div class="countdown-number" id="days">67</div>
-                    <div class="countdown-label">Tage</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="hours">14</div>
-                    <div class="countdown-label">Stunden</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="minutes">23</div>
-                    <div class="countdown-label">Minuten</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="seconds">45</div>
-                    <div class="countdown-label">Sekunden</div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Course Schedule 2025 -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Alle Termine 2025</h2>
+                <h2 class="section-title">Terminübersicht 2026</h2>
                 <p class="section-description">
-                    Vollzeit-Intensivkurse mit 46 Tagen Dauer. 
-                    Wahlweise vor Ort in Essen oder Remote.
+                    Alle Kurse als Vollzeit-Intensivtraining mit 46 Tagen Dauer. 
+                    Teilnahme vor Ort in Essen oder Remote möglich.
                 </p>
             </div>
             
-            <!-- Q1 2025 -->
-            <h3 style="color: #00d4ff; margin: 40px 0 20px; font-size: 20px;">1. Quartal 2025</h3>
+            <!-- Q1 2026 -->
+            <h3 style="color: #00d4ff; margin: 40px 0 20px; font-size: 18px; font-weight: 400;">1. Quartal 2026</h3>
             
             <div class="calendar-card">
                 <div class="date-badge">
                     <div class="date-day">03</div>
                     <div class="date-month">MÄR</div>
                 </div>
-                <h3 style="font-size: 24px; margin-bottom: 10px;">
-                    Frühjahrskurs 2025
-                    <span class="status-badge status-limited">Nur noch 3 Plätze</span>
+                <h3 style="font-size: 22px; margin-bottom: 10px; font-weight: 400;">
+                    Frühjahrskurs 2026
+                    <span class="status-badge">Begrenzte Plätze</span>
                 </h3>
                 <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">
-                    Start: 03. März 2025 | Ende: 02. Mai 2025
+                    Start: 03. März 2026 | Ende: 02. Mai 2026
                 </p>
                 <div class="course-timeline">
                     <div class="timeline-item">
@@ -363,26 +253,29 @@
                         <div class="timeline-value">11.-29. April</div>
                     </div>
                     <div class="timeline-item">
-                        <div class="timeline-label">Prüfungen</div>
+                        <div class="timeline-label">Abschluss</div>
                         <div class="timeline-value">30. April - 02. Mai</div>
                     </div>
                 </div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <a href="kontakt.html" class="btn btn-primary">Mehr erfahren →</a>
+                </div>
             </div>
             
-            <!-- Q2 2025 -->
-            <h3 style="color: #00d4ff; margin: 40px 0 20px; font-size: 20px;">2. Quartal 2025</h3>
+            <!-- Q2 2026 -->
+            <h3 style="color: #00d4ff; margin: 40px 0 20px; font-size: 18px; font-weight: 400;">2. Quartal 2026</h3>
             
             <div class="calendar-card">
                 <div class="date-badge">
                     <div class="date-day">05</div>
                     <div class="date-month">MAI</div>
                 </div>
-                <h3 style="font-size: 24px; margin-bottom: 10px;">
+                <h3 style="font-size: 22px; margin-bottom: 10px; font-weight: 400;">
                     Sommerkurs I
-                    <span class="status-badge status-available">Plätze verfügbar</span>
+                    <span class="status-badge">Verfügbar</span>
                 </h3>
                 <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">
-                    Start: 05. Mai 2025 | Ende: 04. Juli 2025
+                    Start: 05. Mai 2026 | Ende: 04. Juli 2026
                 </p>
                 <div class="course-timeline">
                     <div class="timeline-item">
@@ -398,9 +291,12 @@
                         <div class="timeline-value">13. Juni - 01. Juli</div>
                     </div>
                     <div class="timeline-item">
-                        <div class="timeline-label">Prüfungen</div>
+                        <div class="timeline-label">Abschluss</div>
                         <div class="timeline-value">02.-04. Juli</div>
                     </div>
+                </div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <a href="kontakt.html" class="btn btn-primary">Mehr erfahren →</a>
                 </div>
             </div>
             
@@ -409,12 +305,12 @@
                     <div class="date-day">16</div>
                     <div class="date-month">JUN</div>
                 </div>
-                <h3 style="font-size: 24px; margin-bottom: 10px;">
+                <h3 style="font-size: 22px; margin-bottom: 10px; font-weight: 400;">
                     Sommerkurs II
-                    <span class="status-badge status-available">Plätze verfügbar</span>
+                    <span class="status-badge">Verfügbar</span>
                 </h3>
                 <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">
-                    Start: 16. Juni 2025 | Ende: 15. August 2025
+                    Start: 16. Juni 2026 | Ende: 15. August 2026
                 </p>
                 <div class="course-timeline">
                     <div class="timeline-item">
@@ -430,44 +326,47 @@
                         <div class="timeline-value">25. Juli - 12. Aug</div>
                     </div>
                     <div class="timeline-item">
-                        <div class="timeline-label">Prüfungen</div>
+                        <div class="timeline-label">Abschluss</div>
                         <div class="timeline-value">13.-15. August</div>
                     </div>
                 </div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <a href="kontakt.html" class="btn btn-primary">Mehr erfahren →</a>
+                </div>
             </div>
             
-            <!-- Q3 & Q4 Preview -->
-            <h3 style="color: #00d4ff; margin: 40px 0 20px; font-size: 20px;">3. & 4. Quartal 2025</h3>
+            <!-- Q3 & Q4 -->
+            <h3 style="color: #00d4ff; margin: 40px 0 20px; font-size: 18px; font-weight: 400;">3. & 4. Quartal 2026</h3>
             
             <div class="grid-container grid-2">
-                <div class="card">
-                    <h4 style="color: #00d4ff; margin-bottom: 15px;">
-                        🍂 Herbstkurs
+                <div class="card" style="pointer-events: none;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px; font-weight: 400;">
+                        Herbstkurs
                     </h4>
-                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
-                        08. September 2025
+                    <p style="font-size: 18px; font-weight: 500; margin: 10px 0; color: rgba(255,255,255,0.8);">
+                        08. September 2026
                     </p>
                     <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
                         Start der Herbst-Session
                     </p>
-                    <span class="status-badge status-available" style="margin-top: 15px; margin-left: 0;">
-                        Anmeldung ab Juni
-                    </span>
+                    <p style="color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 15px;">
+                        Anmeldung ab Juni möglich
+                    </p>
                 </div>
                 
-                <div class="card">
-                    <h4 style="color: #00d4ff; margin-bottom: 15px;">
-                        ❄️ Winterkurs
+                <div class="card" style="pointer-events: none;">
+                    <h4 style="color: #00d4ff; margin-bottom: 15px; font-weight: 400;">
+                        Winterkurs
                     </h4>
-                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
-                        10. November 2025
+                    <p style="font-size: 18px; font-weight: 500; margin: 10px 0; color: rgba(255,255,255,0.8);">
+                        10. November 2026
                     </p>
                     <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
                         Jahresabschluss-Session
                     </p>
-                    <span class="status-badge status-available" style="margin-top: 15px; margin-left: 0;">
-                        Anmeldung ab August
-                    </span>
+                    <p style="color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 15px;">
+                        Anmeldung ab August möglich
+                    </p>
                 </div>
             </div>
         </section>
@@ -481,13 +380,13 @@
             <div class="location-card">
                 <div class="location-icon">📍</div>
                 <div style="flex: 1;">
-                    <h3 style="color: #00d4ff; margin-bottom: 10px;">CITECH Schulungszentrum Essen</h3>
-                    <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px;">
-                        Moderne Schulungsräume mit High-End Hardware für KI-Training.<br>
+                    <h3 style="color: #00d4ff; margin-bottom: 10px; font-weight: 400;">CITECH Schulungszentrum Essen</h3>
+                    <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px; line-height: 1.6;">
+                        Moderne Schulungsräume mit professioneller Ausstattung für KI-Training.<br>
                         Direkte S-Bahn Anbindung | Parkplätze vorhanden | Barrierefrei
                     </p>
                     <p style="font-size: 14px; color: rgba(255,255,255,0.5);">
-                        Alternativ: Remote-Teilnahme mit voller technischer Unterstützung möglich
+                        Alternativ: Remote-Teilnahme mit vollständiger technischer Unterstützung
                     </p>
                 </div>
             </div>
@@ -496,52 +395,50 @@
         <!-- Format Options -->
         <section class="page-section">
             <div class="section-header">
-                <h2 class="section-title">Flexible Kursformate</h2>
+                <h2 class="section-title">Kursformate</h2>
             </div>
             
             <div class="grid-container grid-3">
-                <div class="card">
-                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px;">
+                <div class="card" style="pointer-events: none;">
+                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px; font-weight: 400;">
                         Vollzeit
                     </h3>
-                    <p style="text-align: center; font-size: 32px; font-weight: 700; color: #00d4ff; margin: 15px 0;">
+                    <p style="text-align: center; font-size: 28px; font-weight: 600; color: #00d4ff; margin: 15px 0;">
                         46 Tage
                     </p>
-                    <p style="text-align: center; color: rgba(255,255,255,0.6);">
+                    <p style="text-align: center; color: rgba(255,255,255,0.6); font-size: 14px;">
                         Mo-Fr: 09:00 - 16:30 Uhr<br>
                         Intensivtraining
                     </p>
                 </div>
                 
-                <div class="card">
-                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px;">
+                <div class="card" style="pointer-events: none;">
+                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px; font-weight: 400;">
                         Berufsbegleitend
                     </h3>
-                    <p style="text-align: center; font-size: 24px; font-weight: 600; color: rgba(255,255,255,0.5); margin: 15px 0;">
-                        Coming Soon
+                    <p style="text-align: center; font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.5); margin: 15px 0;">
+                        In Planung
                     </p>
-                    <p style="text-align: center; color: rgba(255,255,255,0.4);">
-                        Ab Q3 2025 verfügbar<br>
+                    <p style="text-align: center; color: rgba(255,255,255,0.4); font-size: 14px;">
+                        Ab Q3 2026<br>
                         Abends & Wochenende
                     </p>
                 </div>
                 
-                <div class="card">
-                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px;">
+                <div class="card" style="pointer-events: none;">
+                    <h3 style="color: #00d4ff; text-align: center; margin-bottom: 15px; font-weight: 400;">
                         Inhouse
                     </h3>
-                    <p style="text-align: center; font-size: 20px; font-weight: 600; color: #00d4ff; margin: 15px 0;">
+                    <p style="text-align: center; font-size: 20px; font-weight: 500; color: #00d4ff; margin: 15px 0;">
                         Individuell
                     </p>
-                    <p style="text-align: center; color: rgba(255,255,255,0.6);">
+                    <p style="text-align: center; color: rgba(255,255,255,0.6); font-size: 14px;">
                         Bei Ihnen vor Ort<br>
-                        Termine nach Absprache
+                        Termine nach Vereinbarung
                     </p>
                 </div>
             </div>
         </section>
-        
-        <!-- EARLY BIRD SECTION ENTFERNT -->
         
     </main>
     
@@ -551,33 +448,6 @@
     
     <!-- Core JavaScript -->
     <script src="../js/page-core.js"></script>
-    
-    <!-- Simple Countdown Timer -->
-    <script>
-        // Countdown to March 3, 2025
-        function updateCountdown() {
-            const targetDate = new Date('2025-03-03T09:00:00');
-            const now = new Date();
-            const difference = targetDate - now;
-            
-            if (difference > 0) {
-                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-                
-                document.getElementById('days').textContent = days;
-                document.getElementById('hours').textContent = hours;
-                document.getElementById('minutes').textContent = minutes;
-                document.getElementById('seconds').textContent = seconds;
-            }
-        }
-        
-        // Update every second
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-    </script>
-    <script src="../js/brightness-control.js"></script>
     <script src="../js/global-settings-button.js"></script>
 </body>
 </html>

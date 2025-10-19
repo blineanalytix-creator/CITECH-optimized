@@ -42,7 +42,7 @@ class AISystem {
         
         this.interactionData = [
             { label: 'Schulung', panel: 'module' },
-            { label: 'Compliance', panel: 'compliance' },
+            { label: 'Regeltreue', panel: 'Regeltreue' },
             { label: 'Tools', panel: 'tools' },
             { label: 'Methodik', panel: 'methodik' },
             { label: 'Förderung', panel: 'foerderung' },

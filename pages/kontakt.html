@@ -32,176 +32,164 @@
             cursor: auto !important;
         }
 
-        /* Contact Form */
+        /* Contact Form - Clean */
         .contact-form {
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(0, 20, 40, 0.7));
-            border: 2px solid rgba(0, 212, 255, 0.3);
-            border-radius: 16px;
-            padding: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-form::before {
-            content: '';
-            position: absolute;
-            top: -100%;
-            left: -100%;
-            width: 300%;
-            height: 300%;
-            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
-            animation: formGlow 10s linear infinite;
-        }
-
-        @keyframes formGlow {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            padding: 35px;
         }
 
         .form-group {
-            margin-bottom: 25px;
-            position: relative;
+            margin-bottom: 20px;
         }
 
         .form-label {
             display: block;
             margin-bottom: 8px;
             color: rgba(255, 255, 255, 0.7);
-            font-size: 13px;
-            letter-spacing: 1px;
+            font-size: 12px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
         .form-input,
-        .form-textarea {
+        .form-textarea,
+        .form-select {
             width: 100%;
             padding: 12px 15px;
             background: rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 8px;
+            border-radius: 6px;
             color: #fff;
             font-family: 'Inter', sans-serif;
             font-size: 14px;
-            transition: all 0.3s ease;
+            transition: border-color 0.3s ease;
         }
 
         .form-input:focus,
-        .form-textarea:focus {
+        .form-textarea:focus,
+        .form-select:focus {
             outline: none;
-            border-color: rgba(0, 212, 255, 0.5);
-            background: rgba(0, 0, 0, 0.7);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
         }
 
         .form-textarea {
-            min-height: 120px;
+            min-height: 100px;
             resize: vertical;
         }
 
-        /* Contact Cards */
-        .contact-card {
-            padding: 30px;
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+        .form-select {
+            cursor: pointer;
         }
 
-        .contact-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
-            transition: left 0.6s ease;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 212, 255, 0.4);
-            background: rgba(0, 0, 0, 0.7);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
-        }
-
-        .contact-card:hover::after {
-            left: 100%;
-        }
-
-        .contact-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            position: relative;
-        }
-
-        .contact-icon::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 50%;
-            animation: iconPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes iconPulse {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-            50% {
-                transform: scale(1.3);
-                opacity: 0;
-            }
-        }
-
-        /* Office Hours */
-        .hours-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 15px;
-            padding: 20px;
+        /* Info Box */
+        .info-box {
             background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 25px;
         }
 
-        .hours-day {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 14px;
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .hours-time {
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .info-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            width: 40px;
+            text-align: center;
+        }
+
+        .info-content h4 {
             color: #00d4ff;
-            font-weight: 500;
-            text-align: right;
+            font-size: 14px;
+            font-weight: 400;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-content p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .info-content a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-content a:hover {
+            color: #00d4ff;
+        }
+
+        /* Team Cards - Compact */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .team-member h4 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 400;
+            margin: 0 0 5px 0;
+        }
+
+        .team-member .role {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .team-member a {
+            color: #00d4ff;
+            font-size: 13px;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .team-member a:hover {
+            opacity: 0.7;
         }
 
         /* Map Container */
         .map-container {
             width: 100%;
-            height: 450px;
-            margin: 40px 0;
-            border-radius: 12px;
+            height: 400px;
+            margin: 30px 0 15px 0;
+            border-radius: 8px;
             overflow: hidden;
-            border: 2px solid rgba(0, 212, 255, 0.3);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-            position: relative;
+            border: 1px solid rgba(0, 212, 255, 0.3);
         }
 
         .map-container iframe {
@@ -211,29 +199,32 @@
             filter: invert(90%) hue-rotate(180deg);
         }
 
-        /* Response Time Badge */
-        .response-badge {
-            display: inline-block;
-            padding: 8px 16px;
-            background: rgba(0, 255, 127, 0.1);
-            border: 1px solid rgba(0, 255, 127, 0.3);
-            border-radius: 20px;
-            color: #00ff7f;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
         }
 
-        /* CTA Box */
-        .cta-box {
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 0, 0, 0.9));
-            border: 2px solid rgba(0, 212, 255, 0.4);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            margin: 40px 0;
-            position: relative;
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message p {
+            color: #00d4ff;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -258,7 +249,7 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
-                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Regeltreue-Beratung</a></li>
                             <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
                         </ul>
                     </li>
@@ -290,63 +281,26 @@
 
         <!-- Hero Section -->
         <section class="page-hero">
-            <h1 class="page-title">Lassen Sie uns sprechen</h1>
-            <p class="page-subtitle">Wir sind für Sie da - persönlich und digital</p>
+            <h1 class="page-title">Kontakt</h1>
+            <p class="page-subtitle">Lassen Sie uns über Ihre KI-Zukunft sprechen</p>
         </section>
 
-        <!-- Quick Contact -->
+        <!-- Main Contact Section -->
         <section class="page-section">
-            <div class="grid-container grid-3">
-                <div class="contact-card">
-                    <div class="contact-icon">📞</div>
-                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Telefon</h3>
-                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
-                        +49 (0) 89 123 456 789
-                    </p>
-                    <p style="color: rgba(255,255,255,0.5); font-size: 12px;">
-                        Mo-Fr: 09:00 - 18:00 Uhr
-                    </p>
-                </div>
-
-                <div class="contact-card">
-                    <div class="contact-icon">✉️</div>
-                    <h3 style="color: #00d4ff; margin-bottom: 10px;">E-Mail</h3>
-                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
-                        info@citech-ai.de
-                    </p>
-                    <div class="response-badge" style="margin-top: 10px;">
-                        Antwort in 24h
-                    </div>
-                </div>
-
-                <div class="contact-card">
-                    <div class="contact-icon">📍</div>
-                    <h3 style="color: #00d4ff; margin-bottom: 10px;">Standort</h3>
-                    <p style="font-size: 20px; font-weight: 600; margin: 10px 0;">
-                        Essen
-                    </p>
-                    <p style="color: rgba(255,255,255,0.5); font-size: 12px;">
-                        Oder Remote verfügbar
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Form Section -->
-        <section class="page-section">
-            <div class="grid-container grid-2" style="gap: 40px;">
-                <!-- Form -->
+            <div class="grid-container grid-2" style="gap: 40px; align-items: start;">
+                
+                <!-- Form Column -->
                 <div>
-                    <h2 style="font-size: 28px; margin-bottom: 30px;">Kostenlose Beratung anfragen</h2>
-                    <form class="contact-form">
-                        <div class="form-group">
-                            <label class="form-label" for="name">Ihr Name *</label>
-                            <input type="text" id="name" class="form-input" required>
-                        </div>
+                    <h2 style="font-size: 24px; margin-bottom: 20px; font-weight: 300; color: #00d4ff;">Ihre Anfrage</h2>
+                    
+                    <div id="successMessage" class="success-message">
+                        <p>✓ Vielen Dank! Ihre Nachricht wurde versendet. Wir melden uns zeitnah bei Ihnen.</p>
+                    </div>
 
+                    <form class="contact-form" id="contactForm">
                         <div class="form-group">
-                            <label class="form-label" for="company">Unternehmen</label>
-                            <input type="text" id="company" class="form-input">
+                            <label class="form-label" for="name">Name *</label>
+                            <input type="text" id="name" class="form-input" required>
                         </div>
 
                         <div class="form-group">
@@ -360,115 +314,113 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="interest">Interessiert an</label>
-                            <select id="interest" class="form-input">
+                            <label class="form-label" for="interest">Ich interessiere mich für</label>
+                            <select id="interest" class="form-select">
                                 <option value="">Bitte wählen...</option>
-                                <option value="all">Komplettpaket (alle Module)</option>
+                                <option value="all">Alle Module (Komplettpaket)</option>
                                 <option value="module1">Modul 1: KI-Anwender</option>
                                 <option value="module2">Modul 2: KI-Spezialist</option>
                                 <option value="module3">Modul 3: KI-Projektleiter</option>
+                                <option value="compliance">Regeltreue-Beratung</option>
+                                <option value="tools">Tool-Entwicklung</option>
                                 <option value="inhouse">Inhouse-Schulung</option>
-                                <option value="consulting">Beratung</option>
+                                <option value="other">Sonstiges</option>
                             </select>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="message">Ihre Nachricht</label>
-                            <textarea id="message" class="form-textarea" rows="5"></textarea>
+                            <textarea id="message" class="form-textarea" rows="4"></textarea>
                         </div>
 
-                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                            <input type="checkbox" id="privacy" style="width: auto;">
-                            <label for="privacy" style="font-size: 12px; color: rgba(255,255,255,0.5);">
-                                Ich habe die Datenschutzerklärung gelesen und akzeptiert *
+                        <div style="display: flex; align-items: start; gap: 10px; margin-bottom: 20px;">
+                            <input type="checkbox" id="privacy" required style="width: auto; margin-top: 3px;">
+                            <label for="privacy" style="font-size: 11px; color: rgba(255,255,255,0.5); cursor: pointer; line-height: 1.5;">
+                                Ich habe die <a href="datenschutz.html" style="color: #00d4ff; text-decoration: none;">Datenschutzerklärung</a> gelesen und akzeptiert. *
                             </label>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
-                            Anfrage senden →
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                            Nachricht senden
                         </button>
 
-                        <p style="font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 15px; text-align: center;">
+                        <p style="font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 12px; text-align: center;">
                             * Pflichtfelder
                         </p>
                     </form>
                 </div>
 
-                <!-- Info Side -->
+                <!-- Info Column -->
                 <div>
-                    <h2 style="font-size: 28px; margin-bottom: 30px;">Direkter Draht zu uns</h2>
-
-                    <!-- Office Hours -->
-                    <div class="card" style="margin-bottom: 30px;">
-                        <h3 style="color: #00d4ff; margin-bottom: 20px;">🕐 Bürozeiten</h3>
-                        <div class="hours-grid">
-                            <div class="hours-day">Montag - Donnerstag</div>
-                            <div class="hours-time">09:00 - 18:00 Uhr</div>
-                            <div class="hours-day">Freitag</div>
-                            <div class="hours-time">09:00 - 17:00 Uhr</div>
-                            <div class="hours-day">Samstag & Sonntag</div>
-                            <div class="hours-time">Geschlossen</div>
-                        </div>
-                    </div>
-
-                    <!-- Team Contacts -->
-                    <div class="card" style="margin-bottom: 30px;">
-                        <h3 style="color: #00d4ff; margin-bottom: 20px;">👥 Ihre Ansprechpartner</h3>
-
-                        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 5px;">Marcel Batur</h4>
-                            <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 10px;">
-                                Geschäftsführer & Lead Trainer
-                            </p>
-                            <p style="font-size: 14px; color: #00d4ff;">
-                                m.batur@citech-ai.de
-                            </p>
+                    <h2 style="font-size: 24px; margin-bottom: 20px; font-weight: 300; color: #00d4ff;">Kontaktmöglichkeiten</h2>
+                    
+                    <div class="info-box">
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-content">
+                                <h4>Telefon</h4>
+                                <p><a href="tel:+4989123456789">+49 (0) 89 123 456 789</a><br>
+                                <span style="font-size: 12px; color: rgba(255,255,255,0.5);">Mo-Fr: 09:00 - 18:00 Uhr</span></p>
+                            </div>
                         </div>
 
-                        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 5px;">Ingo Poschmann</h4>
-                            <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 10px;">
-                                Geschäftsführer & Senior Consultant
-                            </p>
-                            <p style="font-size: 14px; color: #00d4ff;">
-                                i.poschmann@citech-ai.de
-                            </p>
+                        <div class="info-item">
+                            <div class="info-icon">✉️</div>
+                            <div class="info-content">
+                                <h4>E-Mail</h4>
+                                <p><a href="mailto:info@citech-ai.de">info@citech-ai.de</a><br>
+                                <span style="font-size: 12px; color: rgba(255,255,255,0.5);">Antwort werktags innerhalb 24h</span></p>
+                            </div>
                         </div>
 
-                        <div>
-                            <h4 style="color: rgba(255,255,255,0.8); margin-bottom: 5px;">Support Team</h4>
-                            <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 10px;">
-                                Für alle Fragen rund um Ihre Weiterbildung
-                            </p>
-                            <p style="font-size: 14px; color: #00d4ff;">
-                                support@citech-ai.de
-                            </p>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <h4>Standort</h4>
+                                <p>Katernberger Str. 107<br>45327 Essen<br>
+                                <span style="font-size: 12px; color: rgba(255,255,255,0.5);">Schulungen auch Remote</span></p>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Quick Actions -->
-                    <div class="card">
-                        <h3 style="color: #00d4ff; margin-bottom: 20px;">⚡ Schnellzugriff</h3>
-                        <div style="display: flex; flex-direction: column; gap: 10px;">
-                            <a href="termine.html" class="btn" style="text-align: center; text-decoration: none;">
-                                📅 Nächste Termine
-                            </a>
-                            <a href="foerderung.html" class="btn" style="text-align: center; text-decoration: none;">
-                                💰 Förderberatung
-                            </a>
-                            <a href="module.html" class="btn" style="text-align: center; text-decoration: none;">
-                                📚 Kursprogramm
-                            </a>
-                        </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <a href="termine.html" class="btn" style="flex: 1; min-width: 140px; text-align: center; text-decoration: none; font-size: 13px;">
+                            Nächste Termine
+                        </a>
+                        <a href="foerderung.html" class="btn" style="flex: 1; min-width: 140px; text-align: center; text-decoration: none; font-size: 13px;">
+                            Förderung
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Location Map -->
+        <!-- Team Section -->
         <section class="page-section">
             <div class="section-header">
-                <h2 class="section-title">So finden Sie uns</h2>
+                <h2 class="section-title">Ihre Ansprechpartner</h2>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <h4>Marcel Batur</h4>
+                    <div class="role">Geschäftsführer & Lead Trainer</div>
+                    <a href="mailto:m.batur@citech-ai.de">m.batur@citech-ai.de</a>
+                </div>
+
+                <div class="team-member">
+                    <h4>Dr. Ingo Poschmann</h4>
+                    <div class="role">Geschäftsführer & Senior Consultant</div>
+                    <a href="mailto:i.poschmann@citech-ai.de">i.poschmann@citech-ai.de</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Unser Standort</h2>
             </div>
 
             <div class="map-container">
@@ -479,49 +431,9 @@
                     referrerpolicy="no-referrer-when-downgrade">
                 </iframe>
             </div>
-            <p style="text-align: center; margin-top: 10px; color: rgba(255,255,255,0.5);">
-                Katernberger Str. 107, 45327 Essen | S-Bahn: 5 Min Fußweg | Parkplätze vorhanden
+            <p style="text-align: center; margin-top: 12px; color: rgba(255,255,255,0.5); font-size: 13px;">
+                Öffentliche Verkehrsmittel: S-Bahn Haltestelle 5 Min. • Parkplätze vorhanden
             </p>
-        </section>
-
-        <!-- CTA Box -->
-        <section class="page-section">
-            <div class="cta-box">
-                <h2 style="font-size: 32px; margin-bottom: 15px;">
-                    Noch Fragen? Wir rufen Sie zurück!
-                </h2>
-                <p style="font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 25px;">
-                    Hinterlassen Sie uns Ihre Nummer und wir melden uns innerhalb von 2 Stunden bei Ihnen.
-                </p>
-                <div style="display: inline-flex; gap: 15px; align-items: center;">
-                    <input type="tel" placeholder="Ihre Telefonnummer" class="form-input" style="width: 250px; margin: 0;">
-                    <button class="btn btn-primary">
-                        Rückruf anfordern
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Social & Additional Contact -->
-        <section class="page-section" style="text-align: center;">
-            <h3 style="color: #00d4ff; margin-bottom: 20px;">Folgen Sie uns</h3>
-            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 40px;">
-                <a href="#" style="text-decoration: none; color: rgba(255,255,255,0.5); transition: all 0.3s;">
-                    <div style="width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        in
-                    </div>
-                </a>
-                <a href="#" style="text-decoration: none; color: rgba(255,255,255,0.5); transition: all 0.3s;">
-                    <div style="width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        X
-                    </div>
-                </a>
-                <a href="#" style="text-decoration: none; color: rgba(255,255,255,0.5); transition: all 0.3s;">
-                    <div style="width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        YT
-                    </div>
-                </a>
-            </div>
         </section>
 
     </main>
@@ -535,13 +447,28 @@
 
     <!-- Form Handler -->
     <script>
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Vielen Dank für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden bei Ihnen.');
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            
+            // Reset form
+            this.reset();
+            
+            // Scroll to success message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
         });
     </script>
-    <script src="../js/brightness-control.js"></script>
     <script src="../js/global-settings-button.js"></script>
+    <script src="../js/brightness-control.js"></script>
+
 </body>
 
 </html>

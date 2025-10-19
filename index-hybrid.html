@@ -20,10 +20,27 @@
   <link rel="stylesheet" href="css/button-visibility.css" />
   <link rel="stylesheet" href="css/legal-footer-fix.css" />
   <link rel="stylesheet" href="css/tabs-footer-override.css" />
-  <link rel="stylesheet" href="css/cursor-override.css" />
 
-  <!-- Light/Dark Theme Styles -->
+  <!-- Light/Dark Theme + Custom Styles -->
   <style>
+    /* ============================================
+       CUSTOM CURSOR DEAKTIVIERT
+       ============================================ */
+    .ai-cursor { 
+      display: none !important; 
+    }
+    
+    * { 
+      cursor: auto !important; 
+    }
+
+    /* ============================================
+       ACCESSIBILITY BUTTON POSITION FIX
+       ============================================ */
+    .accessibility-settings-btn {
+      bottom: 40px !important; /* Weiter nach unten verschoben */
+    }
+
     /* Light Theme Styles */
     body[data-theme="light"] {
       background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e6f3ff 100%) !important;
@@ -55,15 +72,138 @@
       background: #000000 !important;
       color: #ffffff !important;
     }
+
+    /* Scroll Indikator entfernt - wird nicht mehr benötigt */
+
+    /* ============================================
+       SEITLICHE TIMELINE - Option 2
+       ============================================ */
+    .side-timeline {
+      position: fixed;
+      left: 70px;
+      top: 55%;
+      transform: translateY(-50%);
+      z-index: 50;
+      width: 320px;
+      opacity: 0;
+      animation: fadeInTimeline 1s ease-out 2s forwards;
+    }
+
+    @keyframes fadeInTimeline {
+      to { opacity: 1; }
+    }
+
+    /* Credo Header */
+    .timeline-credo {
+      margin-bottom: 50px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .timeline-credo-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(0, 212, 255, 0.5);
+      margin-bottom: 15px;
+    }
+
+    .timeline-credo-text {
+      font-size: 16px;
+      font-weight: 200;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .timeline-credo-highlight {
+      color: #00d4ff;
+      font-weight: 300;
+    }
+
+    /* Timeline Items */
+    .timeline-items {
+      position: relative;
+      padding-left: 25px;
+    }
+
+    /* Vertikale Linie */
+    .timeline-items::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 212, 255, 0.3),
+        rgba(0, 212, 255, 0.1),
+        transparent
+      );
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Punkte an der Linie */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -29px;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      background: #00d4ff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    .timeline-number {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(0, 212, 255, 0.4);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .timeline-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-description {
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Responsive - Timeline verstecken auf kleinen Bildschirmen */
+    @media (max-width: 1400px) {
+      .side-timeline {
+        right: 40px;
+        width: 280px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .side-timeline {
+        display: none;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <!-- Custom Cursor -->
-  <div class="ai-cursor" id="cursor">
-    <div class="cursor-ring"></div>
-    <div class="cursor-dot"></div>
-  </div>
 
   <!-- Navigation Hint -->
   <div class="nav-hint">Erkunden Sie mich</div>
@@ -71,7 +211,7 @@
   <!-- Logo -->
   <div class="logo-container" id="logo">
     <img src="assets/images/logo/citech-logo-white.svg" alt="CITECH - Wir formen KI-Experten" class="logo-svg"
-      width="280" height="auto">
+      width="280">
   </div>
 
   <!-- Skip Animation Button -->
@@ -95,37 +235,81 @@
   <!-- Evolution Marker -->
   <div class="evolution-marker" id="evolution">Bewusstsein: Erwachend</div>
 
+  <!-- NEUE SEITLICHE TIMELINE -->
+  <div class="side-timeline">
+    
+    <!-- Credo -->
+    <div class="timeline-credo">
+      <div class="timeline-credo-label">Unser Ansatz</div>
+      <div class="timeline-credo-text">
+        <span class="timeline-credo-highlight">Niederschwellig</span>, offline & 
+        <span class="timeline-credo-highlight">Low-Code</span> KI
+      </div>
+    </div>
+
+    <!-- Geschäftsbereiche -->
+    <div class="timeline-items">
+      
+      <div class="timeline-item">
+        <div class="timeline-number">01</div>
+        <div class="timeline-title">Schulungen</div>
+        <div class="timeline-description">
+          Praxisnahe KI-Weiterbildung für alle Kenntnisstufen. 100% förderfähig, AZAV-zertifiziert.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">02</div>
+        <div class="timeline-title">Technische Beratung</div>
+        <div class="timeline-description">
+          Strategische KI-Konzepte und maßgeschneiderte Lösungen für Ihre Anforderungen.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">03</div>
+        <div class="timeline-title">Regeltreue-Analyse</div>
+        <div class="timeline-description">
+          EU AI Act konform. Rechtssicherheit für Ihre KI-Projekte von der Analyse bis zur Zertifizierung.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">04</div>
+        <div class="timeline-title">KI-Implementierung</div>
+        <div class="timeline-description">
+          Custom KI-Lösungen. 100% offline, on-premise und DSGVO-konform in Ihre Infrastruktur integriert.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Main AI Container -->
   <div class="ai-container">
-    <!-- Ambient Background Layers -->
     <div class="ambient-background">
       <div class="light-beam"></div>
       <div class="aurora"></div>
       <div class="light-trail"></div>
     </div>
 
-    <!-- AI Brain Visualization -->
     <div class="ai-core" id="aiCore">
       <svg class="ai-brain" viewBox="0 0 500 500">
         <g id="neural-network"></g>
       </svg>
 
-      <!-- Quantum Nodes Container -->
       <div class="quantum-nodes-container" id="quantumNodesContainer"></div>
 
-      <!-- Central Text -->
       <div class="ai-text" id="aiText">
         <div class="ai-greeting" id="greeting">Willkommen.</div>
         <div class="ai-learning-state" id="state">Wir sind CITECH</div>
       </div>
 
-      <!-- Interaction Points -->
       <div class="interaction-points" id="interactionContainer"></div>
     </div>
   </div>
 
   <!-- Content Panels -->
-  <!-- Panel 1: Module -->
   <div class="content-panel" id="panel-module">
     <div class="quantum-particle" style="top: 10%; left: 5%; animation-delay: 0s"></div>
     <div class="quantum-particle" style="top: 80%; right: 10%; animation-delay: 0.5s"></div>
@@ -154,12 +338,11 @@
     </button>
   </div>
 
-  <!-- Panel 2: Compliance -->
   <div class="content-panel" id="panel-compliance">
     <div class="quantum-particle" style="top: 15%; right: 8%; animation-delay: 0.3s"></div>
     <div class="quantum-particle" style="bottom: 10%; left: 10%; animation-delay: 0.8s"></div>
     <button class="panel-close">×</button>
-    <h2 class="panel-title">EU AI Act Compliance-Beratung</h2>
+    <h2 class="panel-title">EU AI Act Regeltreue-Beratung</h2>
     <div class="panel-content">
       <p>
         <strong>Rechtssicherheit für Ihre KI-Projekte</strong><br />
@@ -177,12 +360,11 @@
       </p>
     </div>
     <button class="expand-button" onclick="window.location.href='pages/compliance.html'">
-      <span class="expand-button-title">COMPLIANCE</span>
+      <span class="expand-button-title">Regeltreue</span>
       <span>Mehr erfahren →</span>
     </button>
   </div>
 
-  <!-- Panel 3: Tools -->
   <div class="content-panel" id="panel-tools">
     <div class="quantum-particle" style="top: 20%; left: 15%; animation-delay: 0.2s"></div>
     <div class="quantum-particle" style="bottom: 20%; right: 5%; animation-delay: 0.7s"></div>
@@ -210,7 +392,6 @@
     </button>
   </div>
 
-  <!-- Panel 4: Methodik -->
   <div class="content-panel" id="panel-methodik">
     <div class="quantum-particle" style="top: 25%; right: 20%; animation-delay: 0.4s"></div>
     <button class="panel-close">×</button>
@@ -238,7 +419,6 @@
     </button>
   </div>
 
-  <!-- Panel 5: Förderung -->
   <div class="content-panel" id="panel-foerderung">
     <div class="quantum-particle" style="top: 30%; left: 25%; animation-delay: 0.6s"></div>
     <button class="panel-close">×</button>
@@ -266,7 +446,6 @@
     </button>
   </div>
 
-  <!-- Panel 6: Team -->
   <div class="content-panel" id="panel-team">
     <div class="quantum-particle" style="bottom: 15%; left: 20%; animation-delay: 0.5s"></div>
     <button class="panel-close">×</button>
@@ -294,7 +473,6 @@
     </button>
   </div>
 
-  <!-- Panel 7: Termine -->
   <div class="content-panel" id="panel-termine">
     <div class="quantum-particle" style="top: 35%; right: 15%; animation-delay: 0.7s"></div>
     <button class="panel-close">×</button>
@@ -321,7 +499,6 @@
     </button>
   </div>
 
-  <!-- Panel 8: Kontakt -->
   <div class="content-panel" id="panel-kontakt">
     <div class="quantum-particle" style="top: 40%; left: 30%; animation-delay: 0.8s"></div>
     <button class="panel-close">×</button>
@@ -348,7 +525,7 @@
     </button>
   </div>
 
-  <!-- Legal Footer Links -->
+  <!-- Legal Footer -->
   <div class="legal-footer" id="legalFooter">
     <div class="legal-links">
       <a href="pages/impressum.html" class="legal-link">Impressum</a>
@@ -367,11 +544,11 @@
     </div>
   </div>
 
-  <!-- Accessible Navigation Tabs -->
+  <!-- Navigation Tabs -->
   <div class="access-tabs" id="accessTabs">
     <button class="tab-item" data-panel="Schulung" onclick="window.location.href='pages/module.html'">Schulung</button>
     <button class="tab-item" data-panel="compliance"
-      onclick="window.location.href='pages/compliance.html'">Compliance</button>
+      onclick="window.location.href='pages/compliance.html'">Regeltreue</button>
     <button class="tab-item" data-panel="tools" onclick="window.location.href='pages/tools.html'">Tools</button>
     <button class="tab-item" data-panel="methodik"
       onclick="window.location.href='pages/methodik.html'">Methodik</button>
@@ -399,43 +576,26 @@
     </p>
   </div>
 
-  <!-- ========================================
-       JAVASCRIPT FILES
-       ======================================== -->
-
-  <!-- Core Libraries -->
+  <!-- JavaScript Files -->
   <script src="js/neural-network.js"></script>
   <script src="js/quantum-effect.js"></script>
   <script src="js/panel-manager.js"></script>
   <script src="js/main.js"></script>
   <script src="js/page-navigation.js"></script>
   <script src="js/brightness-control.js"></script>
-
-  <!-- Extracted JavaScript Files -->
-  <script src="js/cursor-inline.js"></script>
   <script src="js/skip-animation.js"></script>
   <script src="js/interaction-override.js"></script>
   <script src="js/apply-settings.js"></script>
-
-  <!-- Chatbot -->
   <script src="js/citech-chatbot.js"></script>
-
-  <!-- Cookie Banner - NUR EINMAL laden -->
   <script src="js/cookie-banner.js"></script>
 
-  <!-- Cookie Banner Activation Script -->
+  <!-- Scripts -->
   <script>
-    // Cookie-Banner intelligent verzögern
+    // Cookie Banner
     window.addEventListener('load', function () {
-      // Warte kurz bis cookie-banner.js initialisiert ist
       setTimeout(() => {
-        // Checke ob Banner schon akzeptiert wurde
         const cookieConsent = localStorage.getItem('citech_cookie_consent');
-
         if (!cookieConsent) {
-          console.log('Cookie-Consent nicht gefunden, bereite Banner vor...');
-
-          // Warte 10 Sekunden nach Seitenladung
           setTimeout(() => {
             const banner = document.querySelector('.cookie-banner');
             if (banner) {
@@ -443,31 +603,20 @@
               banner.style.display = 'block';
               banner.style.opacity = '1';
               banner.style.animation = 'slideUp 0.6s ease-out';
-              console.log('Cookie-Banner wird angezeigt');
-            } else {
-              console.error('Cookie-Banner Element nicht gefunden!');
-              // Versuche manuell zu erstellen falls nötig
-              if (window.CookieBanner) {
-                window.cookieBanner = new CookieBanner();
-                setTimeout(() => {
-                  const newBanner = document.querySelector('.cookie-banner');
-                  if (newBanner) {
-                    newBanner.classList.remove('hidden');
-                    newBanner.style.display = 'block';
-                    newBanner.style.opacity = '1';
-                  }
-                }, 500);
-              }
             }
-          }, 10000); // 10 Sekunden Verzögerung
-        } else {
-          console.log('Cookie bereits akzeptiert');
+          }, 10000);
         }
       }, 500);
     });
-  </script>
-  <script>
 
+    // Scroll Indicator ausblenden
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        document.body.classList.add('scrolled');
+      } else {
+        document.body.classList.remove('scrolled');
+      }
+    });
   </script>
 </body>
 </html>

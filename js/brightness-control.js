@@ -48,8 +48,8 @@ class BrightnessControl {
             <style>
                 #brightnessControl {
                     position: fixed;
-                    bottom: 140px;
-                    right: 30px;
+                    bottom: 40px;
+                    right: 110px;
                     z-index: 9999;
                 }
                 

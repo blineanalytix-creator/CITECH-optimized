@@ -144,7 +144,7 @@ class CITECHChatbot {
                         <span class="action-icon">💰</span>
                         <span class="action-text">Förderung</span>
                     </button>
-                    <button class="quick-action" data-message="Was ist EU AI Act Compliance?">
+                    <button class="quick-action" data-message="Was ist EU AI Act Regeltreue?">
                         <span class="action-icon">⚖️</span>
                         <span class="action-text">Compliance</span>
                     </button>
