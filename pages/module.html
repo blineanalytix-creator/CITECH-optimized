@@ -23,6 +23,59 @@
         .ai-cursor { display: none !important; }
         * { cursor: auto !important; }
         
+        /* Section Navigation Pills */
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            padding: 20px;
+        }
+        
+        .section-nav-item {
+            padding: 12px 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        .section-nav-item:hover,
+        .section-nav-item.active {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInSection 0.8s ease-out;
+        }
+        
+        @keyframes fadeInSection {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
         /* Module Cards */
         .module-card {
             background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 20, 40, 0.7));
@@ -302,6 +355,117 @@
             margin-bottom: 20px;
             font-size: 14px;
         }
+        
+        /* Leitbild Styling */
+        .leitbild-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.9) 0%, 
+                rgba(0, 20, 40, 0.8) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .leitbild-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, transparent, #00d4ff);
+            border-radius: 20px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .leitbild-content h2 {
+            color: #00d4ff;
+            font-size: 28px;
+            font-weight: 300;
+            margin: 0 0 30px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .leitbild-content h3 {
+            color: #00d4ff;
+            font-size: 20px;
+            font-weight: 400;
+            margin: 30px 0 15px;
+            padding-left: 20px;
+            border-left: 3px solid #00d4ff;
+        }
+        
+        .leitbild-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .leitbild-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+        
+        .leitbild-content li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .leitbild-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        
+        .mission-highlight {
+            text-align: center;
+            padding: 30px;
+            margin: 40px 0;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .mission-highlight p {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .policy-section {
+            background: rgba(0, 212, 255, 0.03);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .policy-section h4 {
+            color: #00d4ff;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0 0 12px 0;
+            padding: 0;
+            border: none;
+        }
+        
+        .policy-section p {
+            margin: 0;
+        }
     </style>
 </head>
 <body class="visible">
@@ -356,309 +520,414 @@
         
         <!-- Hero Section -->
         <section class="page-hero">
-            <h1 class="page-title">Ihre KI-Reise in drei Stufen</h1>
+            <h1 class="page-title">KI-Weiterbildung</h1>
             <p class="page-subtitle">Vom Anwender zum Experten - Modular und flexibel</p>
         </section>
         
-        <!-- Key Benefits -->
-        <section class="page-section">
-            <div class="grid-container grid-3">
-                <div class="card" style="text-align: center; pointer-events: none;">
-                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">AZAV</div>
-                    <p style="color: rgba(255,255,255,0.7);">Zertifizierte Weiterbildung</p>
-                </div>
-                <div class="card" style="text-align: center; pointer-events: none;">
-                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">Förderbar</div>
-                    <p style="color: rgba(255,255,255,0.7);">Bildungsgutschein möglich</p>
-                </div>
-                <div class="card" style="text-align: center; pointer-events: none;">
-                    <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">429</div>
-                    <p style="color: rgba(255,255,255,0.7);">Unterrichtseinheiten gesamt</p>
-                </div>
-            </div>
-        </section>
+        <!-- Section Navigation -->
+        <div class="section-nav">
+            <button class="section-nav-item active" onclick="switchSection('modules', this)">Unsere Module</button>
+            <button class="section-nav-item" onclick="switchSection('leitbild', this)">Unser Leitbild</button>
+        </div>
         
-        <!-- Module Details -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Unsere Module im Detail</h2>
-                <p class="section-description">
-                    Jedes Modul baut auf dem vorherigen auf, kann aber auch einzeln belegt werden.
-                    Alle Module sind AZAV-zertifiziert und förderfähig.
+        <!-- MODULES SECTION -->
+        <div id="modules-section" class="content-section active">
+            
+            <!-- Key Benefits -->
+            <section class="page-section">
+                <div class="grid-container grid-3">
+                    <div class="card" style="text-align: center; pointer-events: none;">
+                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">AZAV</div>
+                        <p style="color: rgba(255,255,255,0.7);">Zertifizierte Weiterbildung</p>
+                    </div>
+                    <div class="card" style="text-align: center; pointer-events: none;">
+                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">Förderbar</div>
+                        <p style="color: rgba(255,255,255,0.7);">Bildungsgutschein möglich</p>
+                    </div>
+                    <div class="card" style="text-align: center; pointer-events: none;">
+                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">429</div>
+                        <p style="color: rgba(255,255,255,0.7);">Unterrichtseinheiten gesamt</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Module Details -->
+            <section class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Unsere Module im Detail</h2>
+                    <p class="section-description">
+                        Jedes Modul baut auf dem vorherigen auf, kann aber auch einzeln belegt werden.
+                        Alle Module sind AZAV-zertifiziert und förderfähig.
+                    </p>
+                </div>
+                
+                <!-- Modul 1 -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <div>
+                            <div class="module-number">01</div>
+                            <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Anwender</h3>
+                            <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
+                                Die perfekte Grundlage - Verstehen Sie KI und nutzen Sie sie effektiv
+                            </p>
+                        </div>
+                        <div class="module-duration">
+                            <div class="duration-value">13</div>
+                            <div class="duration-label">Tage / 121 UE</div>
+                        </div>
+                    </div>
+
+                    <!-- Für wen? / Was danach? -->
+                    <div class="info-boxes">
+                        <div class="info-box">
+                            <h4>Für wen ist das Modul?</h4>
+                            <p>Ideal für Einsteiger ohne Vorkenntnisse. Für alle, die KI verstehen und im Arbeitsalltag effektiv einsetzen möchten - von Verwaltung über Marketing bis Qualitätsmanagement.</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Was kann ich im Anschluss?</h4>
+                            <p>Sie nutzen KI-Tools souverän, formulieren präzise Prompts, analysieren Dokumente mit KI und setzen GPT-basierte Lösungen in Ihrem Fachbereich eigenständig ein.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <div class="content-block">
+                            <h4>Grundlagen & Konzepte</h4>
+                            <ul class="content-list">
+                                <li>Geschichte und Entwicklung von KI</li>
+                                <li>Neuronale Netze verstehen</li>
+                                <li>Large Language Models (LLMs)</li>
+                                <li>Machine Learning Basics</li>
+                                <li>Prompt Engineering</li>
+                                <li>KI-Tools im Vergleich</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Praktische Anwendung</h4>
+                            <ul class="content-list">
+                                <li>ChatGPT, Claude & Gemini nutzen</li>
+                                <li>Dokumentenanalyse mit KI</li>
+                                <li>Bildgenerierung & -erkennung</li>
+                                <li>Text-to-Speech Anwendungen</li>
+                                <li>KI in Office-Anwendungen</li>
+                                <li>Ethik & Datenschutz</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="module-progress">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Theoretische Grundlagen</span>
+                                <span>40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Praktische Anwendung</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-cta">
+                        <div>
+                            <span class="module-badge">Einsteiger</span>
+                            <span class="module-badge" style="margin-left: 10px;">AZAV-zertifiziert</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-secondary" onclick="showSchedule('module1')">Schulungsplan →</button>
+                            <a href="kontakt.html" class="btn btn-primary">Jetzt beraten lassen →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modul 2 -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <div>
+                            <div class="module-number">02</div>
+                            <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Spezialist</h3>
+                            <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
+                                Entwickeln und implementieren - Werden Sie zum technischen Experten
+                            </p>
+                        </div>
+                        <div class="module-duration">
+                            <div class="duration-value">20</div>
+                            <div class="duration-label">Tage / 187 UE</div>
+                        </div>
+                    </div>
+
+                    <!-- Für wen? / Was danach? -->
+                    <div class="info-boxes">
+                        <div class="info-box">
+                            <h4>Für wen ist das Modul?</h4>
+                            <p>Für IT-affine Personen mit Grundkenntnissen in KI oder nach Abschluss von Modul 1. Ideal für technische Fachkräfte, die KI-Lösungen selbst entwickeln möchten.</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Was kann ich im Anschluss?</h4>
+                            <p>Sie programmieren eigene KI-Anwendungen mit Python, bauen RAG-Systeme auf, entwickeln Chatbots und integrieren KI in bestehende Unternehmensinfrastruktur.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <div class="content-block">
+                            <h4>Technische Skills</h4>
+                            <ul class="content-list">
+                                <li>Python-Programmierung mit LLMs</li>
+                                <li>Workflow-Werkzeuge & Automation</li>
+                                <li>APIs und Webhooks</li>
+                                <li>Datenaufbereitung & -konvertierung</li>
+                                <li>Vektordatenbanken</li>
+                                <li>CNN-Modelle & Bilderkennung</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Praktische Projekte</h4>
+                            <ul class="content-list">
+                                <li>Offline RAG-Systeme aufbauen</li>
+                                <li>Chatbot-Entwicklung</li>
+                                <li>Dokumentenverarbeitung (OCR→JSON)</li>
+                                <li>Text-to-Speech/Speech-to-Text</li>
+                                <li>Social Media Automation</li>
+                                <li>KI-Integrationsprojekte</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="module-progress">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Technische Grundlagen</span>
+                                <span>35%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Hands-on Programmierung</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-cta">
+                        <div>
+                            <span class="module-badge">Fortgeschritten</span>
+                            <span class="module-badge" style="margin-left: 10px;">Mit Vorkenntnissen</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-secondary" onclick="showSchedule('module2')">Schulungsplan →</button>
+                            <a href="kontakt.html" class="btn btn-primary">Details anfragen →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modul 3 -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <div>
+                            <div class="module-number">03</div>
+                            <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Projektleiter</h3>
+                            <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
+                                Strategien entwickeln und Teams führen - Gestalten Sie die KI-Zukunft
+                            </p>
+                        </div>
+                        <div class="module-duration">
+                            <div class="duration-value">13</div>
+                            <div class="duration-label">Tage / 121 UE</div>
+                        </div>
+                    </div>
+
+                    <!-- Für wen? / Was danach? -->
+                    <div class="info-boxes">
+                        <div class="info-box">
+                            <h4>Für wen ist das Modul?</h4>
+                            <p>Für Führungskräfte, Projektleiter und Entscheider, die KI-Strategien entwickeln und umsetzen wollen. Vorkenntnisse aus Modul 1 oder 2 empfohlen, aber nicht zwingend.</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Was kann ich im Anschluss?</h4>
+                            <p>Sie leiten KI-Projekte strategisch, stellen EU AI Act-Konformität sicher, implementieren Governance-Strukturen und treffen fundierte Entscheidungen über KI-Einsatz im Unternehmen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <div class="content-block">
+                            <h4>Regeltreue & Governance</h4>
+                            <ul class="content-list">
+                                <li>EU AI Act vollständig verstehen</li>
+                                <li>Risikoklassen & Anforderungen</li>
+                                <li>ISO/IEC Standards (23053, 23894, 42001)</li>
+                                <li>DSGVO & KI-Spannungsfelder</li>
+                                <li>CE-Kennzeichnung für KI</li>
+                                <li>Dokumentationspflichten</li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <h4>Strategische Führung</h4>
+                            <ul class="content-list">
+                                <li>KI-Strategien entwickeln</li>
+                                <li>Governance-Strukturen aufbauen</li>
+                                <li>KI-Komitees leiten</li>
+                                <li>Ethik-Frameworks implementieren</li>
+                                <li>Organisationsentwicklung mit KI</li>
+                                <li>Entscheidungsprozesse gestalten</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="module-progress">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Regulatorik & Regeltreue</span>
+                                <span>45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Management & Strategie</span>
+                                <span>55%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 55%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-cta">
+                        <div>
+                            <span class="module-badge">Führungskräfte</span>
+                            <span class="module-badge" style="margin-left: 10px;">Management-Fokus</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-secondary" onclick="showSchedule('module3')">Schulungsplan →</button>
+                            <a href="kontakt.html" class="btn btn-primary">Beratung vereinbaren →</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+            
+            <!-- CTA Section -->
+            <section class="page-section" style="text-align: center; padding: 60px 20px;">
+                <h2 style="font-size: 32px; font-weight: 200; margin-bottom: 20px;">Bereit für Ihre KI-Transformation?</h2>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 30px;">
+                    Lassen Sie sich unverbindlich beraten und finden Sie das passende Modul für Ihre Ziele.
                 </p>
-            </div>
-            
-            <!-- Modul 1 -->
-            <div class="module-card">
-                <div class="module-header">
-                    <div>
-                        <div class="module-number">01</div>
-                        <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Anwender</h3>
-                        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
-                            Die perfekte Grundlage - Verstehen Sie KI und nutzen Sie sie effektiv
-                        </p>
-                    </div>
-                    <div class="module-duration">
-                        <div class="duration-value">13</div>
-                        <div class="duration-label">Tage / 121 UE</div>
-                    </div>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="kontakt.html" class="btn btn-primary">Kostenlose Beratung →</a>
+                    <a href="termine.html" class="btn" style="border-color: rgba(255,255,255,0.3);">Nächste Termine →</a>
                 </div>
-
-                <!-- Für wen? / Was danach? -->
-                <div class="info-boxes">
-                    <div class="info-box">
-                        <h4>Für wen ist das Modul?</h4>
-                        <p>Ideal für Einsteiger ohne Vorkenntnisse. Für alle, die KI verstehen und im Arbeitsalltag effektiv einsetzen möchten - von Verwaltung über Marketing bis Qualitätsmanagement.</p>
-                    </div>
-                    <div class="info-box">
-                        <h4>Was kann ich im Anschluss?</h4>
-                        <p>Sie nutzen KI-Tools souverän, formulieren präzise Prompts, analysieren Dokumente mit KI und setzen GPT-basierte Lösungen in Ihrem Fachbereich eigenständig ein.</p>
-                    </div>
-                </div>
-                
-                <div class="module-content">
-                    <div class="content-block">
-                        <h4>Grundlagen & Konzepte</h4>
-                        <ul class="content-list">
-                            <li>Geschichte und Entwicklung von KI</li>
-                            <li>Neuronale Netze verstehen</li>
-                            <li>Large Language Models (LLMs)</li>
-                            <li>Machine Learning Basics</li>
-                            <li>Prompt Engineering</li>
-                            <li>KI-Tools im Vergleich</li>
-                        </ul>
-                    </div>
-                    <div class="content-block">
-                        <h4>Praktische Anwendung</h4>
-                        <ul class="content-list">
-                            <li>ChatGPT, Claude & Gemini nutzen</li>
-                            <li>Dokumentenanalyse mit KI</li>
-                            <li>Bildgenerierung & -erkennung</li>
-                            <li>Text-to-Speech Anwendungen</li>
-                            <li>KI in Office-Anwendungen</li>
-                            <li>Ethik & Datenschutz</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="module-progress">
-                    <div class="progress-item">
-                        <div class="progress-label">
-                            <span>Theoretische Grundlagen</span>
-                            <span>40%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 40%;"></div>
-                        </div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label">
-                            <span>Praktische Anwendung</span>
-                            <span>60%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 60%;"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="module-cta">
-                    <div>
-                        <span class="module-badge">Einsteiger</span>
-                        <span class="module-badge" style="margin-left: 10px;">AZAV-zertifiziert</span>
-                    </div>
-                    <div class="btn-group">
-                        <button class="btn-secondary" onclick="showSchedule('module1')">Schulungsplan →</button>
-                        <a href="kontakt.html" class="btn btn-primary">Jetzt beraten lassen →</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Modul 2 -->
-            <div class="module-card">
-                <div class="module-header">
-                    <div>
-                        <div class="module-number">02</div>
-                        <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Spezialist</h3>
-                        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
-                            Entwickeln und implementieren - Werden Sie zum technischen Experten
-                        </p>
-                    </div>
-                    <div class="module-duration">
-                        <div class="duration-value">20</div>
-                        <div class="duration-label">Tage / 187 UE</div>
-                    </div>
-                </div>
-
-                <!-- Für wen? / Was danach? -->
-                <div class="info-boxes">
-                    <div class="info-box">
-                        <h4>Für wen ist das Modul?</h4>
-                        <p>Für IT-affine Personen mit Grundkenntnissen in KI oder nach Abschluss von Modul 1. Ideal für technische Fachkräfte, die KI-Lösungen selbst entwickeln möchten.</p>
-                    </div>
-                    <div class="info-box">
-                        <h4>Was kann ich im Anschluss?</h4>
-                        <p>Sie programmieren eigene KI-Anwendungen mit Python, bauen RAG-Systeme auf, entwickeln Chatbots und integrieren KI in bestehende Unternehmensinfrastruktur.</p>
-                    </div>
-                </div>
-                
-                <div class="module-content">
-                    <div class="content-block">
-                        <h4>Technische Skills</h4>
-                        <ul class="content-list">
-                            <li>Python-Programmierung mit LLMs</li>
-                            <li>Workflow-Werkzeuge & Automation</li>
-                            <li>APIs und Webhooks</li>
-                            <li>Datenaufbereitung & -konvertierung</li>
-                            <li>Vektordatenbanken</li>
-                            <li>CNN-Modelle & Bilderkennung</li>
-                        </ul>
-                    </div>
-                    <div class="content-block">
-                        <h4>Praktische Projekte</h4>
-                        <ul class="content-list">
-                            <li>Offline RAG-Systeme aufbauen</li>
-                            <li>Chatbot-Entwicklung</li>
-                            <li>Dokumentenverarbeitung (OCR→JSON)</li>
-                            <li>Text-to-Speech/Speech-to-Text</li>
-                            <li>Social Media Automation</li>
-                            <li>KI-Integrationsprojekte</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="module-progress">
-                    <div class="progress-item">
-                        <div class="progress-label">
-                            <span>Technische Grundlagen</span>
-                            <span>35%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 35%;"></div>
-                        </div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label">
-                            <span>Hands-on Programmierung</span>
-                            <span>65%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 65%;"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="module-cta">
-                    <div>
-                        <span class="module-badge">Fortgeschritten</span>
-                        <span class="module-badge" style="margin-left: 10px;">Mit Vorkenntnissen</span>
-                    </div>
-                    <div class="btn-group">
-                        <button class="btn-secondary" onclick="showSchedule('module2')">Schulungsplan →</button>
-                        <a href="kontakt.html" class="btn btn-primary">Details anfragen →</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Modul 3 -->
-            <div class="module-card">
-                <div class="module-header">
-                    <div>
-                        <div class="module-number">03</div>
-                        <h3 style="font-size: 28px; font-weight: 300; margin: 15px 0;">KI-Projektleiter</h3>
-                        <p style="color: rgba(255,255,255,0.5); font-size: 14px;">
-                            Strategien entwickeln und Teams führen - Gestalten Sie die KI-Zukunft
-                        </p>
-                    </div>
-                    <div class="module-duration">
-                        <div class="duration-value">13</div>
-                        <div class="duration-label">Tage / 121 UE</div>
-                    </div>
-                </div>
-
-                <!-- Für wen? / Was danach? -->
-                <div class="info-boxes">
-                    <div class="info-box">
-                        <h4>Für wen ist das Modul?</h4>
-                        <p>Für Führungskräfte, Projektleiter und Entscheider, die KI-Strategien entwickeln und umsetzen wollen. Vorkenntnisse aus Modul 1 oder 2 empfohlen, aber nicht zwingend.</p>
-                    </div>
-                    <div class="info-box">
-                        <h4>Was kann ich im Anschluss?</h4>
-                        <p>Sie leiten KI-Projekte strategisch, stellen EU AI Act-Konformität sicher, implementieren Governance-Strukturen und treffen fundierte Entscheidungen über KI-Einsatz im Unternehmen.</p>
-                    </div>
-                </div>
-                
-                <div class="module-content">
-                    <div class="content-block">
-                        <h4>Regeltreue & Governance</h4>
-                        <ul class="content-list">
-                            <li>EU AI Act vollständig verstehen</li>
-                            <li>Risikoklassen & Anforderungen</li>
-                            <li>ISO/IEC Standards (23053, 23894, 42001)</li>
-                            <li>DSGVO & KI-Spannungsfelder</li>
-                            <li>CE-Kennzeichnung für KI</li>
-                            <li>Dokumentationspflichten</li>
-                        </ul>
-                    </div>
-                    <div class="content-block">
-                        <h4>Strategische Führung</h4>
-                        <ul class="content-list">
-                            <li>KI-Strategien entwickeln</li>
-                            <li>Governance-Strukturen aufbauen</li>
-                            <li>KI-Komitees leiten</li>
-                            <li>Ethik-Frameworks implementieren</li>
-                            <li>Organisationsentwicklung mit KI</li>
-                            <li>Entscheidungsprozesse gestalten</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="module-progress">
-                    <div class="progress-item">
-                        <div class="progress-label">
-                            <span>Regulatorik & Regeltreue</span>
-                            <span>45%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 45%;"></div>
-                        </div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label">
-                            <span>Management & Strategie</span>
-                            <span>55%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 55%;"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="module-cta">
-                    <div>
-                        <span class="module-badge">Führungskräfte</span>
-                        <span class="module-badge" style="margin-left: 10px;">Management-Fokus</span>
-                    </div>
-                    <div class="btn-group">
-                        <button class="btn-secondary" onclick="showSchedule('module3')">Schulungsplan →</button>
-                        <a href="kontakt.html" class="btn btn-primary">Beratung vereinbaren →</a>
-                    </div>
-                </div>
-            </div>
-            
-        </section>
+            </section>
+        </div>
         
-        <!-- CTA Section -->
-        <section class="page-section" style="text-align: center; padding: 60px 20px;">
-            <h2 style="font-size: 32px; font-weight: 200; margin-bottom: 20px;">Bereit für Ihre KI-Transformation?</h2>
-            <p style="color: rgba(255,255,255,0.6); margin-bottom: 30px;">
-                Lassen Sie sich unverbindlich beraten und finden Sie das passende Modul für Ihre Ziele.
-            </p>
-            <div style="display: flex; gap: 20px; justify-content: center;">
-                <a href="kontakt.html" class="btn btn-primary">Kostenlose Beratung →</a>
-                <a href="termine.html" class="btn" style="border-color: rgba(255,255,255,0.3);">Nächste Termine →</a>
-            </div>
-        </section>
+        <!-- LEITBILD SECTION -->
+        <div id="leitbild-section" class="content-section">
+            <section class="page-section">
+                <div class="leitbild-content">
+                    <h2>Unternehmensleitbild</h2>
+                    
+                    <div class="mission-highlight">
+                        <p>
+                            <strong>Die CITECH AI GmbH befähigt Menschen und Unternehmen, praxisnahe, 
+                            datensouveräne und regelkonforme KI produktiv zu nutzen.</strong>
+                        </p>
+                    </div>
+                    
+                    <p>
+                        Wir fokussieren auf niederschwellige, datensouveräne, offline‑fähige, low‑cost und 
+                        low‑code KI‑Applikationen.
+                    </p>
+                    
+                    <p>
+                        Wir verbinden verantwortungsbewusste KI-Implementierungen mit transparenter Beratung, 
+                        regeltreuer Compliance‑Analyse und didaktisch hochwertigen Schulungen.
+                    </p>
+                    
+                    <p>
+                        Wir wenden uns insbesondere an Klein‑ und Mittelständische Unternehmen (KMU) sowie 
+                        auf Menschen, die im Bereich der KI neue berufliche Herausforderungen suchen bzw. 
+                        bestehende Beschäftigungen weiterentwickeln wollen.
+                    </p>
+                    
+                    <h3>Unternehmenspolitik (KI-Schulungen)</h3>
+                    
+                    <div class="policy-section">
+                        <h4>1. Arbeitsmarkt‑ & Kundenorientierung</h4>
+                        <p>Wir planen Schulungsinhalte entlang aktueller und absehbarer Qualifikationsbedarfe 
+                        in KMU und der regionalen Arbeitsmärkte.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>2. Regeltreue</h4>
+                        <p>Wir erfüllen unsere Zertifizierungsanforderungen (AZAV). Zulassungen werden 
+                        fristgerecht erneuert.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>3. Teilnehmerschutz & Transparenz</h4>
+                        <p>Klare Information vor Beginn (Ziele, Inhalte, Dauer, Kosten, Zugangsvoraussetzungen, 
+                        Prüfungsformen), schriftliche Verträge, Widerrufs‑ und Beschwerdewege, dokumentierte 
+                        Eignungsfeststellung, fairer Umgang mit Abbrüchen und Wiederaufnahmen.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>4. Datenschutz & Informationssicherheit</h4>
+                        <p>Konzeption „Offline‑First" und Datenminimierung; Verarbeitung personenbezogener 
+                        Daten gemäß DSGVO/BDSG; Schutzkonzepte für Lehr‑ und Übungsdaten.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>5. KI‑Compliance & Ethik</h4>
+                        <p>Leitplanken für verantwortungsvollen KI‑Einsatz (Transparenz, Nachvollziehbarkeit, 
+                        Bias‑Prävention). Beratung zu regulatorischen Entwicklungen (z. B. EU‑KI‑Rechtsrahmen) 
+                        und zu Governance‑Prozessen.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>6. Didaktik, Barrierefreiheit & Gleichstellung</h4>
+                        <p>Erwachsenenpädagogische Standards, klare Lernziele und Kompetenzraster, barrierearme 
+                        Materialien, sprachsensible Lehre, Chancengleichheit und Antidiskriminierung.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>7. Lehrenden‑Qualifikation</h4>
+                        <p>Nachweis fachlicher und erwachsenenpädagogischer Eignung, regelmäßige Fortbildung 
+                        (u. a. Datenschutz, Didaktik, KI‑Trends), Feedback‑ und Hospitationssystem.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>8. Kooperationen & Vermittlung</h4>
+                        <p>Aktives Netzwerk mit KMU, Kammern und Verbänden; Matching von Praxisprojekten, 
+                        Hospitationen und Stellen; Pflege von Kontakten zu Agenturen für Arbeit/Jobcentern.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>9. Umwelt & Nachhaltigkeit</h4>
+                        <p>Bevorzugt energieeffiziente, lokale Rechenressourcen; digitale Unterlagen; 
+                        schonender Ressourceneinsatz.</p>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 40px; color: rgba(255,255,255,0.5); font-size: 12px;">
+                        Dieses Leitbild wird regelmäßig überprüft und an die dynamischen Entwicklungen 
+                        im KI-Bereich angepasst.
+                    </p>
+                </div>
+            </section>
+        </div>
         
     </main>
 
@@ -990,6 +1259,31 @@
     <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
     <div class="neural-network-return" id="neuralReturn"></div>
     
+    <!-- Section Switch Script -->
+    <script>
+        function switchSection(sectionId, navItem) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId + '-section').classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.section-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            navItem.classList.add('active');
+            
+            // Smooth scroll to top of content
+            window.scrollTo({
+                top: document.querySelector('.page-hero').offsetHeight,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+    
     <!-- Core JavaScript -->
     <script src="../js/page-core.js"></script>
     
@@ -1012,8 +1306,8 @@
                 document.body.style.overflow = 'auto';
             }
         }
-    </script>
+  </script>
     <script src="../js/global-settings-button.js"></script>
     
 </body>
-</html>
+</html>      

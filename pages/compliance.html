@@ -23,6 +23,59 @@
         .ai-cursor { display: none !important; }
         * { cursor: auto !important; }
         
+        /* Section Navigation Pills */
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            padding: 20px;
+        }
+        
+        .section-nav-item {
+            padding: 12px 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        .section-nav-item:hover,
+        .section-nav-item.active {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInSection 0.8s ease-out;
+        }
+        
+        @keyframes fadeInSection {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
         /* Formeller Document-Style */
         .document-section {
             max-width: 900px;
@@ -242,6 +295,117 @@
             margin-bottom: 25px;
             line-height: 1.6;
         }
+        
+        /* Leitbild Styling */
+        .leitbild-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.9) 0%, 
+                rgba(0, 20, 40, 0.8) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .leitbild-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, transparent, #00d4ff);
+            border-radius: 20px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .leitbild-content h2 {
+            color: #00d4ff;
+            font-size: 28px;
+            font-weight: 300;
+            margin: 0 0 30px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .leitbild-content h3 {
+            color: #00d4ff;
+            font-size: 20px;
+            font-weight: 400;
+            margin: 30px 0 15px;
+            padding-left: 20px;
+            border-left: 3px solid #00d4ff;
+        }
+        
+        .leitbild-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .leitbild-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+        
+        .leitbild-content li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .leitbild-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        
+        .mission-highlight {
+            text-align: center;
+            padding: 30px;
+            margin: 40px 0;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .mission-highlight p {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .policy-section {
+            background: rgba(0, 212, 255, 0.03);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .policy-section h4 {
+            color: #00d4ff;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0 0 12px 0;
+            padding: 0;
+            border: none;
+        }
+        
+        .policy-section p {
+            margin: 0;
+        }
     </style>
 </head>
 <body class="visible">
@@ -300,292 +464,503 @@
             <p class="page-subtitle">Rechtssichere Implementierung nach EU AI Act und ISO-Standards</p>
         </section>
         
-        <!-- Section 1: EU AI Act -->
-        <section class="page-section">
-            <div class="document-section">
-                <div class="section-number">01 — Regulatorischer Rahmen</div>
-                <h2 class="section-heading">EU AI Act: Die KI-Verordnung der Europäischen Union</h2>
-                <p class="section-text">
-                    Die EU-Verordnung über Künstliche Intelligenz (AI Act) definiert erstmals 
-                    europaweite Standards für den Einsatz von KI-Systemen. Die Verordnung trat 
-                    2024 in Kraft und klassifiziert KI-Anwendungen nach ihrem Risikopotenzial.
-                </p>
-                
-                <table class="compliance-table">
-                    <thead>
-                        <tr>
-                            <th>Risikoklasse</th>
-                            <th>Anforderungen</th>
-                            <th>Beispiele</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Unzulässiges Risiko</strong></td>
-                            <td>Verbot der Anwendung</td>
-                            <td>Social Scoring, Manipulation</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Hohes Risiko</strong></td>
-                            <td>Strenge Auflagen, CE-Kennzeichnung, Konformitätsbewertung</td>
-                            <td>Kritische Infrastruktur, Personalwesen, Biometrie</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Begrenztes Risiko</strong></td>
-                            <td>Transparenzpflichten, Kennzeichnung</td>
-                            <td>Chatbots, Deepfakes</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Minimales Risiko</strong></td>
-                            <td>Freiwillige Verhaltenskodizes</td>
-                            <td>Spam-Filter, Empfehlungssysteme</td>
-                        </tr>
-                    </tbody>
-                </table>
-                
-                <div style="background: rgba(255, 165, 0, 0.05); border-left: 3px solid rgba(255, 165, 0, 0.3); padding: 20px; margin: 30px 0;">
-                    <h4 style="font-size: 16px; font-weight: 500; color: rgba(255, 165, 0, 0.9); margin-bottom: 12px;">
-                        Konsequenzen bei Nicht-Einhaltung
-                    </h4>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; margin: 0;">
-                        Bei Verstößen gegen den EU AI Act können Bußgelder von bis zu 35 Millionen Euro oder 
-                        7% des weltweiten Jahresumsatzes verhängt werden. Bei Hochrisiko-Systemen drohen 
-                        zudem Betriebsverbote und zivilrechtliche Haftungsansprüche. Eine frühzeitige 
-                        Regeltreue-Prüfung minimiert diese Risiken.
+        <!-- Section Navigation -->
+        <div class="section-nav">
+            <button class="section-nav-item active" onclick="switchSection('compliance', this)">Unsere Beratung</button>
+            <button class="section-nav-item" onclick="switchSection('leitbild', this)">Unser Leitbild</button>
+        </div>
+        
+        <!-- COMPLIANCE SECTION -->
+        <div id="compliance-section" class="content-section active">
+            
+            <!-- Section 1: EU AI Act -->
+            <section class="page-section">
+                <div class="document-section">
+                    <div class="section-number">01 — Regulatorischer Rahmen</div>
+                    <h2 class="section-heading">EU AI Act: Die KI-Verordnung der Europäischen Union</h2>
+                    <p class="section-text">
+                        Die EU-Verordnung über Künstliche Intelligenz (AI Act) definiert erstmals 
+                        europaweite Standards für den Einsatz von KI-Systemen. Die Verordnung trat 
+                        2024 in Kraft und klassifiziert KI-Anwendungen nach ihrem Risikopotenzial.
+                    </p>
+                    
+                    <table class="compliance-table">
+                        <thead>
+                            <tr>
+                                <th>Risikoklasse</th>
+                                <th>Anforderungen</th>
+                                <th>Beispiele</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Unzulässiges Risiko</strong></td>
+                                <td>Verbot der Anwendung</td>
+                                <td>Social Scoring, Manipulation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hohes Risiko</strong></td>
+                                <td>Strenge Auflagen, CE-Kennzeichnung, Konformitätsbewertung</td>
+                                <td>Kritische Infrastruktur, Personalwesen, Biometrie</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Begrenztes Risiko</strong></td>
+                                <td>Transparenzpflichten, Kennzeichnung</td>
+                                <td>Chatbots, Deepfakes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Minimales Risiko</strong></td>
+                                <td>Freiwillige Verhaltenskodizes</td>
+                                <td>Spam-Filter, Empfehlungssysteme</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="background: rgba(255, 165, 0, 0.05); border-left: 3px solid rgba(255, 165, 0, 0.3); padding: 20px; margin: 30px 0;">
+                        <h4 style="font-size: 16px; font-weight: 500; color: rgba(255, 165, 0, 0.9); margin-bottom: 12px;">
+                            Konsequenzen bei Nicht-Einhaltung
+                        </h4>
+                        <p style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; margin: 0;">
+                            Bei Verstößen gegen den EU AI Act können Bußgelder von bis zu 35 Millionen Euro oder 
+                            7% des weltweiten Jahresumsatzes verhängt werden. Bei Hochrisiko-Systemen drohen 
+                            zudem Betriebsverbote und zivilrechtliche Haftungsansprüche. Eine frühzeitige 
+                            Regeltreue-Prüfung minimiert diese Risiken.
+                        </p>
+                    </div>
+                    
+                    <p class="section-text" style="margin-top: 30px; font-weight: 500;">Unsere Leistungen:</p>
+                    <ul class="service-list">
+                        <li>Klassifizierung Ihrer KI-Systeme nach EU AI Act</li>
+                        <li>Gap-Analyse: Abgleich zwischen IST-Zustand und regulatorischen Anforderungen</li>
+                        <li>Erstellung der erforderlichen technischen Dokumentation</li>
+                        <li>Vorbereitung auf Konformitätsbewertung und Audits</li>
+                        <li>Begleitung zur CE-Kennzeichnung bei Hochrisiko-Systemen</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Section 2: ISO Standards -->
+            <section class="page-section">
+                <div class="document-section">
+                    <div class="section-number">02 — Internationale Standards</div>
+                    <h2 class="section-heading">ISO/IEC-Standards für KI-Managementsysteme</h2>
+                    <p class="section-text">
+                        Neben den regulatorischen Vorgaben des EU AI Act empfiehlt sich die Implementierung 
+                        international anerkannter Standards zur Absicherung und systematischen Steuerung 
+                        von KI-Systemen.
+                    </p>
+                    
+                    <h3 style="font-size: 18px; color: #00d4ff; font-weight: 400; margin: 30px 0 15px;">ISO/IEC 42001 – KI-Managementsysteme</h3>
+                    <p class="section-text">
+                        Der Standard definiert Anforderungen an Organisationen zur Einrichtung, Implementierung, 
+                        Aufrechterhaltung und kontinuierlichen Verbesserung eines KI-Managementsystems.
+                    </p>
+                    <ul class="service-list">
+                        <li>Etablierung von Governance-Strukturen für KI-Systeme</li>
+                        <li>Implementierung eines systematischen Risikomanagements</li>
+                        <li>Definition von Rollen, Verantwortlichkeiten und Kompetenzen</li>
+                        <li>Kontinuierliche Überwachung und Verbesserung der KI-Systeme</li>
+                    </ul>
+                    
+                    <h3 style="font-size: 18px; color: #00d4ff; font-weight: 400; margin: 30px 0 15px;">Integration in ISO 9001 Qualitätsmanagementsysteme</h3>
+                    <p class="section-text">
+                        Wir unterstützen Sie bei der nahtlosen Integration von KI-spezifischen Anforderungen 
+                        in bestehende QM-Strukturen nach ISO 9001.
+                    </p>
+                    
+                    <h3 style="font-size: 18px; color: #00d4ff; font-weight: 400; margin: 30px 0 15px;">DSGVO-Konformität</h3>
+                    <p class="section-text">
+                        Die Datenschutz-Grundverordnung stellt besondere Anforderungen an KI-Systeme, 
+                        insbesondere hinsichtlich Transparenz, Zweckbindung und Betroffenenrechten.
                     </p>
                 </div>
-                
-                <p class="section-text" style="margin-top: 30px; font-weight: 500;">Unsere Leistungen:</p>
-                <ul class="service-list">
-                    <li>Klassifizierung Ihrer KI-Systeme nach EU AI Act</li>
-                    <li>Gap-Analyse: Abgleich zwischen IST-Zustand und regulatorischen Anforderungen</li>
-                    <li>Erstellung der erforderlichen technischen Dokumentation</li>
-                    <li>Vorbereitung auf Konformitätsbewertung und Audits</li>
-                    <li>Begleitung zur CE-Kennzeichnung bei Hochrisiko-Systemen</li>
-                </ul>
-            </div>
-        </section>
-        
-        <!-- Section 2: ISO Standards -->
-        <section class="page-section">
-            <div class="document-section">
-                <div class="section-number">02 — Internationale Standards</div>
-                <h2 class="section-heading">ISO/IEC-Standards für KI-Managementsysteme</h2>
-                <p class="section-text">
-                    Neben den regulatorischen Vorgaben des EU AI Act empfiehlt sich die Implementierung 
-                    international anerkannter Standards zur Absicherung und systematischen Steuerung 
-                    von KI-Systemen.
-                </p>
-                
-                <h3 style="font-size: 18px; color: #00d4ff; font-weight: 400; margin: 30px 0 15px;">ISO/IEC 42001 – KI-Managementsysteme</h3>
-                <p class="section-text">
-                    Der Standard definiert Anforderungen an Organisationen zur Einrichtung, Implementierung, 
-                    Aufrechterhaltung und kontinuierlichen Verbesserung eines KI-Managementsystems.
-                </p>
-                <ul class="service-list">
-                    <li>Etablierung von Governance-Strukturen für KI-Systeme</li>
-                    <li>Implementierung eines systematischen Risikomanagements</li>
-                    <li>Definition von Rollen, Verantwortlichkeiten und Kompetenzen</li>
-                    <li>Kontinuierliche Überwachung und Verbesserung der KI-Systeme</li>
-                </ul>
-                
-                <h3 style="font-size: 18px; color: #00d4ff; font-weight: 400; margin: 30px 0 15px;">Integration in ISO 9001 Qualitätsmanagementsysteme</h3>
-                <p class="section-text">
-                    Wir unterstützen Sie bei der nahtlosen Integration von KI-spezifischen Anforderungen 
-                    in bestehende QM-Strukturen nach ISO 9001.
-                </p>
-                
-                <h3 style="font-size: 18px; color: #00d4ff; font-weight: 400; margin: 30px 0 15px;">DSGVO-Konformität</h3>
-                <p class="section-text">
-                    Die Datenschutz-Grundverordnung stellt besondere Anforderungen an KI-Systeme, 
-                    insbesondere hinsichtlich Transparenz, Zweckbindung und Betroffenenrechten.
-                </p>
-            </div>
-        </section>
-        
-        <!-- Section 3: Beratungsprozess -->
-        <section class="page-section">
-            <div class="document-section">
-                <div class="section-number">03 — Beratungsansatz</div>
-                <h2 class="section-heading">Unser systematischer Beratungsprozess</h2>
-                <p class="section-text">
-                    Wir begleiten Sie strukturiert zur vollständigen Regeltrue-Konformität. 
-                    Unser Ansatz basiert auf bewährten Methoden und berücksichtigt Ihre 
-                    spezifischen organisatorischen Rahmenbedingungen.
-                </p>
-                
-                <ol class="process-list">
-                    <li>
-                        <div class="process-title">Analyse & Bestandsaufnahme</div>
-                        <div class="process-description">
-                            Erfassung aller eingesetzten KI-Systeme, Dokumentenanalyse, 
-                            Stakeholder-Interviews zur Ermittlung des IST-Zustands
+            </section>
+            
+            <!-- Section 3: Beratungsprozess -->
+            <section class="page-section">
+                <div class="document-section">
+                    <div class="section-number">03 — Beratungsansatz</div>
+                    <h2 class="section-heading">Unser systematischer Beratungsprozess</h2>
+                    <p class="section-text">
+                        Wir begleiten Sie strukturiert zur vollständigen Regeltrue-Konformität. 
+                        Unser Ansatz basiert auf bewährten Methoden und berücksichtigt Ihre 
+                        spezifischen organisatorischen Rahmenbedingungen.
+                    </p>
+                    
+                    <ol class="process-list">
+                        <li>
+                            <div class="process-title">Analyse & Bestandsaufnahme</div>
+                            <div class="process-description">
+                                Erfassung aller eingesetzten KI-Systeme, Dokumentenanalyse, 
+                                Stakeholder-Interviews zur Ermittlung des IST-Zustands
+                            </div>
+                        </li>
+                        <li>
+                            <div class="process-title">Risikobewertung & Klassifizierung</div>
+                            <div class="process-description">
+                                Systematische Einordnung der KI-Systeme nach EU AI Act, 
+                                Identifikation von Regeltreue-Lücken und kritischen Bereichen
+                            </div>
+                        </li>
+                        <li>
+                            <div class="process-title">Konzeption der Maßnahmen</div>
+                            <div class="process-description">
+                                Entwicklung eines individuellen Umsetzungsplans mit priorisierten 
+                                Handlungsempfehlungen und Meilensteinen
+                            </div>
+                        </li>
+                        <li>
+                            <div class="process-title">Implementierung</div>
+                            <div class="process-description">
+                                Begleitung bei der Umsetzung: Dokumentenerstellung, Prozessanpassung, 
+                                Schulung der Mitarbeitenden
+                            </div>
+                        </li>
+                        <li>
+                            <div class="process-title">Zertifizierung & Audit</div>
+                            <div class="process-description">
+                                Vorbereitung auf externe Audits, Begleitung im Zertifizierungsprozess, 
+                                Nachweisführung gegenüber Behörden
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+            
+            <!-- Section 4: Beratungspakete -->
+            <section class="page-section">
+                <div class="document-section">
+                    <div class="section-number">04 — Beratungspakete</div>
+                    <h2 class="section-heading">Unsere Leistungspakete</h2>
+                    <p class="section-text">
+                        Wir bieten skalierbare Beratungspakete, die sich an Ihren spezifischen 
+                        Anforderungen und dem Umfang Ihrer KI-Systeme orientieren.
+                    </p>
+                    
+                    <table class="package-comparison">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left;">Leistung</th>
+                                <th>Quick Check</th>
+                                <th class="highlight-col">Regeltreue-Paket</th>
+                                <th>Enterprise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="feature-col">Umfang</td>
+                                <td>1-Tages Workshop</td>
+                                <td class="highlight-col">Vollständige Begleitung</td>
+                                <td>Konzernweite Lösung</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col">IST-Analyse</td>
+                                <td>Überblick</td>
+                                <td class="highlight-col">Detailliert</td>
+                                <td>Multi-System</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col">Gap-Analyse</td>
+                                <td>✓</td>
+                                <td class="highlight-col">✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col">Dokumentation</td>
+                                <td>Management Summary</td>
+                                <td class="highlight-col">Vollständig</td>
+                                <td>International</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col">Schulungen</td>
+                                <td>—</td>
+                                <td class="highlight-col">Enthalten</td>
+                                <td>Umfassend</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col">Begleitung</td>
+                                <td>—</td>
+                                <td class="highlight-col">3 Monate</td>
+                                <td>Dauerhaft</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col">Audit-Vorbereitung</td>
+                                <td>—</td>
+                                <td class="highlight-col">✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td class="feature-col" style="padding-top: 20px; font-weight: 500;">Preis</td>
+                                <td style="padding-top: 20px;">Auf Anfrage</td>
+                                <td class="highlight-col" style="padding-top: 20px;">Auf Anfrage</td>
+                                <td style="padding-top: 20px;">Auf Anfrage</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Section 5: Compliance Check -->
+            <section class="page-section">
+                <div class="document-section">
+                    <div class="section-number">05 — Selbsteinschätzung</div>
+                    <h2 class="section-heading">Regeltreue-Checkliste</h2>
+                    <p class="section-text">
+                        Prüfen Sie Ihren aktuellen Regeltreue-Status anhand der folgenden Kriterien. 
+                        Bei Unsicherheiten in einem oder mehreren Punkten empfehlen wir eine 
+                        professionelle Erstberatung.
+                    </p>
+                    
+                    <div class="checklist-box">
+                        <h4>Kernfragen zur Regeltreue-Konformität:</h4>
+                        <div class="checklist-item">
+                            □ Alle eingesetzten KI-Systeme sind identifiziert und dokumentiert
                         </div>
-                    </li>
-                    <li>
-                        <div class="process-title">Risikobewertung & Klassifizierung</div>
-                        <div class="process-description">
-                            Systematische Einordnung der KI-Systeme nach EU AI Act, 
-                            Identifikation von Regeltreue-Lücken und kritischen Bereichen
+                        <div class="checklist-item">
+                            □ Die Risikoklasse jeder KI-Anwendung ist bekannt und klassifiziert
                         </div>
-                    </li>
-                    <li>
-                        <div class="process-title">Konzeption der Maßnahmen</div>
-                        <div class="process-description">
-                            Entwicklung eines individuellen Umsetzungsplans mit priorisierten 
-                            Handlungsempfehlungen und Meilensteinen
+                        <div class="checklist-item">
+                            □ Technische Dokumentation liegt vollständig vor
                         </div>
-                    </li>
-                    <li>
-                        <div class="process-title">Implementierung</div>
-                        <div class="process-description">
-                            Begleitung bei der Umsetzung: Dokumentenerstellung, Prozessanpassung, 
-                            Schulung der Mitarbeitenden
+                        <div class="checklist-item">
+                            □ Ein systematisches KI-Risikomanagement ist etabliert
                         </div>
-                    </li>
-                    <li>
-                        <div class="process-title">Zertifizierung & Audit</div>
-                        <div class="process-description">
-                            Vorbereitung auf externe Audits, Begleitung im Zertifizierungsprozess, 
-                            Nachweisführung gegenüber Behörden
+                        <div class="checklist-item">
+                            □ Transparenzanforderungen werden erfüllt
                         </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-        
-        <!-- Section 4: Beratungspakete -->
-        <section class="page-section">
-            <div class="document-section">
-                <div class="section-number">04 — Beratungspakete</div>
-                <h2 class="section-heading">Unsere Leistungspakete</h2>
-                <p class="section-text">
-                    Wir bieten skalierbare Beratungspakete, die sich an Ihren spezifischen 
-                    Anforderungen und dem Umfang Ihrer KI-Systeme orientieren.
-                </p>
-                
-                <table class="package-comparison">
-                    <thead>
-                        <tr>
-                            <th style="text-align: left;">Leistung</th>
-                            <th>Quick Check</th>
-                            <th class="highlight-col">Regeltreue-Paket</th>
-                            <th>Enterprise</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="feature-col">Umfang</td>
-                            <td>1-Tages Workshop</td>
-                            <td class="highlight-col">Vollständige Begleitung</td>
-                            <td>Konzernweite Lösung</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col">IST-Analyse</td>
-                            <td>Überblick</td>
-                            <td class="highlight-col">Detailliert</td>
-                            <td>Multi-System</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col">Gap-Analyse</td>
-                            <td>✓</td>
-                            <td class="highlight-col">✓</td>
-                            <td>✓</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col">Dokumentation</td>
-                            <td>Management Summary</td>
-                            <td class="highlight-col">Vollständig</td>
-                            <td>International</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col">Schulungen</td>
-                            <td>—</td>
-                            <td class="highlight-col">Enthalten</td>
-                            <td>Umfassend</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col">Begleitung</td>
-                            <td>—</td>
-                            <td class="highlight-col">3 Monate</td>
-                            <td>Dauerhaft</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col">Audit-Vorbereitung</td>
-                            <td>—</td>
-                            <td class="highlight-col">✓</td>
-                            <td>✓</td>
-                        </tr>
-                        <tr>
-                            <td class="feature-col" style="padding-top: 20px; font-weight: 500;">Preis</td>
-                            <td style="padding-top: 20px;">Auf Anfrage</td>
-                            <td class="highlight-col" style="padding-top: 20px;">Auf Anfrage</td>
-                            <td style="padding-top: 20px;">Auf Anfrage</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-        
-        <!-- Section 5: Compliance Check -->
-        <section class="page-section">
-            <div class="document-section">
-                <div class="section-number">05 — Selbsteinschätzung</div>
-                <h2 class="section-heading">Regeltreue-Checkliste</h2>
-                <p class="section-text">
-                    Prüfen Sie Ihren aktuellen Regeltreue-Status anhand der folgenden Kriterien. 
-                    Bei Unsicherheiten in einem oder mehreren Punkten empfehlen wir eine 
-                    professionelle Erstberatung.
-                </p>
-                
-                <div class="checklist-box">
-                    <h4>Kernfragen zur Regeltreue-Konformität:</h4>
-                    <div class="checklist-item">
-                        □ Alle eingesetzten KI-Systeme sind identifiziert und dokumentiert
-                    </div>
-                    <div class="checklist-item">
-                        □ Die Risikoklasse jeder KI-Anwendung ist bekannt und klassifiziert
-                    </div>
-                    <div class="checklist-item">
-                        □ Technische Dokumentation liegt vollständig vor
-                    </div>
-                    <div class="checklist-item">
-                        □ Ein systematisches KI-Risikomanagement ist etabliert
-                    </div>
-                    <div class="checklist-item">
-                        □ Transparenzanforderungen werden erfüllt
-                    </div>
-                    <div class="checklist-item">
-                        □ Menschliche Aufsicht ist gewährleistet (Human-in-the-Loop)
-                    </div>
-                    <div class="checklist-item">
-                        □ Datenschutz-Folgenabschätzung wurde durchgeführt
-                    </div>
-                    <div class="checklist-item">
-                        □ Mitarbeitende sind im Umgang mit KI-Systemen geschult
+                        <div class="checklist-item">
+                            □ Menschliche Aufsicht ist gewährleistet (Human-in-the-Loop)
+                        </div>
+                        <div class="checklist-item">
+                            □ Datenschutz-Folgenabschätzung wurde durchgeführt
+                        </div>
+                        <div class="checklist-item">
+                            □ Mitarbeitende sind im Umgang mit KI-Systemen geschult
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+            
+            <!-- Contact CTA -->
+            <section class="page-section">
+                <div class="contact-cta">
+                    <h3>Beratungsgespräch vereinbaren</h3>
+                    <p>
+                        Wir unterstützen Sie bei der Umsetzung regulatorischer Anforderungen 
+                        und entwickeln gemeinsam eine individuell auf Ihre Organisation 
+                        zugeschnittene Regeltreue-Strategie.
+                    </p>
+                    <a href="kontakt.html" class="btn btn-primary">Erstberatung anfragen →</a>
+                </div>
+            </section>
+        </div>
         
-        <!-- Contact CTA -->
-        <section class="page-section">
-            <div class="contact-cta">
-                <h3>Beratungsgespräch vereinbaren</h3>
-                <p>
-                    Wir unterstützen Sie bei der Umsetzung regulatorischer Anforderungen 
-                    und entwickeln gemeinsam eine individuell auf Ihre Organisation 
-                    zugeschnittene Regeltreue-Strategie.
-                </p>
-                <a href="kontakt.html" class="btn btn-primary">Erstberatung anfragen →</a>
-            </div>
-        </section>
+        <!-- LEITBILD SECTION -->
+        <div id="leitbild-section" class="content-section">
+            <section class="page-section">
+                <div class="leitbild-content">
+                    <h2>Unternehmensleitbild (Regeltreue-Beratung)</h2>
+                    
+                    <div class="mission-highlight">
+                        <p>
+                            <strong>Wir begleiten Organisationen zur rechtssicheren und ethisch 
+                            verantwortungsvollen Nutzung von KI – mit klarem Fokus auf pragmatische 
+                            Umsetzbarkeit statt überbordender Bürokratie.</strong>
+                        </p>
+                    </div>
+                    
+                    <h3>Unsere Beratungsphilosophie</h3>
+                    
+                    <p>
+                        Regulatorische Anforderungen sollen KI-Innovation nicht ersticken, sondern 
+                        auf ein sicheres Fundament stellen. Wir verstehen Regeltreue nicht als 
+                        Selbstzweck, sondern als Werkzeug für vertrauenswürdige und nachhaltige 
+                        KI-Systeme.
+                    </p>
+                    
+                    <div class="policy-section">
+                        <h4>Praxisorientierung vor Theorie</h4>
+                        <p>
+                            <strong>Umsetzbare Lösungen:</strong> Wir entwickeln Regeltreue-Strategien, 
+                            die in Ihren Betriebsalltag passen – nicht weltfremde Compliance-Monster, 
+                            die niemand leben kann.<br><br>
+                            
+                            <strong>Risikobasierter Ansatz:</strong> Wir konzentrieren uns auf das 
+                            Wesentliche. Nicht jedes System braucht maximale Compliance – wir priorisieren 
+                            nach echtem Risiko.<br><br>
+                            
+                            <strong>Wirtschaftlichkeit:</strong> Regeltreue muss bezahlbar sein. Wir suchen 
+                            effiziente Wege zur Konformität, die Ihr Budget nicht sprengen.
+                        </p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>Transparenz & Verständlichkeit</h4>
+                        <p>
+                            <strong>Klare Kommunikation:</strong> Wir übersetzen komplexe regulatorische 
+                            Anforderungen in verständliche Handlungsschritte – ohne Juristendeutsch.<br><br>
+                            
+                            <strong>Offenlegung von Unsicherheiten:</strong> Die Rechtslage bei KI ist 
+                            teilweise noch unklar. Wir benennen Grauzonen offen, statt falsche Sicherheit 
+                            vorzutäuschen.<br><br>
+                            
+                            <strong>Nachvollziehbare Dokumentation:</strong> Unsere Compliance-Dokumentation 
+                            ist so gestaltet, dass auch Nicht-Juristen sie verstehen und nutzen können.
+                        </p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>Unabhängigkeit & Integrität</h4>
+                        <p>
+                            <strong>Keine Scheinlösungen:</strong> Wenn Ihr KI-System regulatorisch 
+                            problematisch ist, sagen wir das klar – auch wenn die Antwort unbequem ist.<br><br>
+                            
+                            <strong>Vendor-Neutral:</strong> Wir empfehlen Lösungsansätze unabhängig davon, 
+                            wer technische Systeme liefert. Ihr Nutzen steht im Mittelpunkt.<br><br>
+                            
+                            <strong>Ehrliche Risikobewertung:</strong> Wir dramatisieren Risiken nicht für 
+                            mehr Umsatz, verharmlosen aber auch nichts aus Bequemlichkeit.
+                        </p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>Zukunftsorientierung</h4>
+                        <p>
+                            <strong>Kontinuierliche Weiterbildung:</strong> Wir bleiben am Puls regulatorischer 
+                            Entwicklungen – EU AI Act, ISO-Standards, DSGVO-Novellierungen.<br><br>
+                            
+                            <strong>Anpassungsfähige Frameworks:</strong> Unsere Compliance-Strukturen sind 
+                            so konzipiert, dass sie sich mit sich ändernden Gesetzen weiterentwickeln können.<br><br>
+                            
+                            <strong>Technologieverständnis:</strong> Wir verstehen nicht nur Paragrafen, 
+                            sondern auch die Technologie dahinter – für realistische Bewertungen.
+                        </p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>Ethik als Kompass</h4>
+                        <p>
+                            <strong>Über das Gesetz hinaus:</strong> Legalität ist Mindeststandard, 
+                            nicht unser Ziel. Wir unterstützen Sie dabei, KI ethisch verantwortungsvoll 
+                            einzusetzen.<br><br>
+                            
+                            <strong>Stakeholder-Perspektiven:</strong> Regeltreue-Konzepte berücksichtigen 
+                            die Rechte und Interessen aller Betroffenen – Kunden, Mitarbeitende, Gesellschaft.<br><br>
+                            
+                            <strong>Bias-Sensibilität:</strong> Wir helfen Ihnen, Diskriminierungsrisiken 
+                            in KI-Systemen zu identifizieren und zu minimieren.
+                        </p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h4>Beratungsansatz in 5 Prinzipien</h4>
+                        <p>
+                            <strong>1. Hören vor Urteilen:</strong> Wir verstehen Ihre Geschäftsprozesse, 
+                            bevor wir Compliance-Anforderungen auferlegen.<br><br>
+                            
+                            <strong>2. Iterativ statt Big Bang:</strong> Schrittweise Umsetzung mit 
+                            Quick Wins, nicht jahrelange Großprojekte.<br><br>
+                            
+                            <strong>3. Befähigen statt Bevormunden:</strong> Wir schulen Ihre Teams, 
+                            sodass Sie zunehmend selbstständig agieren können.<br><br>
+                            
+                            <strong>4. Dokumentieren mit Maß:</strong> So viel wie nötig, so wenig wie 
+                            möglich – Compliance-Dokumentation soll helfen, nicht lähmen.<br><br>
+                            
+                            <strong>5. Langfristige Partnerschaft:</strong> Compliance ist kein 
+                            Einmalprojekt. Wir bleiben an Ihrer Seite, wenn sich Gesetze oder Ihre 
+                            KI-Landschaft ändern.
+                        </p>
+                    </div>
+                    
+                    <h3>Was wir NICHT tun</h3>
+                    
+                    <ul>
+                        <li><strong>Angst schüren:</strong> Wir arbeiten nicht mit Panik-Rhetorik 
+                        („Wenn Sie das nicht sofort tun, drohen Millionen-Strafen!"), sondern mit 
+                        nüchterner Risikoeinschätzung.</li>
+                        
+                        <li><strong>Überkomplizieren:</strong> Keine aufgeblähten Compliance-Frameworks, 
+                        die mehr Verwaltungsaufwand als Nutzen bringen.</li>
+                        
+                        <li><strong>Juristische Ersatzleistung:</strong> Wir sind Berater, keine 
+                        Rechtsanwälte. Bei rechtlich heiklen Einzelfragen vermitteln wir spezialisierte 
+                        Kanzleien.</li>
+                        
+                        <li><strong>Technologie-Agnostisch bleiben:</strong> Wir verstehen die KI-Systeme, 
+                        über die wir beraten – oberflächliche Compliance-Checks ohne technisches 
+                        Verständnis lehnen wir ab.</li>
+                        
+                        <li><strong>Fertiglösungen verkaufen:</strong> Jede Organisation ist anders. 
+                        Copy-Paste-Compliance funktioniert nicht.</li>
+                    </ul>
+                    
+                    <h3>Unser Versprechen</h3>
+                    
+                    <ul>
+                        <li><strong>Ehrliche Beratung:</strong> Wir sagen, was Sie hören müssen, 
+                        nicht was Sie hören wollen.</li>
+                        
+                        <li><strong>Vertraulichkeit:</strong> Ihre Daten, Prozesse und Compliance-Lücken 
+                        bleiben unter strikter Geheimhaltung.</li>
+                        
+                        <li><strong>Aktualität:</strong> Unsere Empfehlungen basieren auf dem neuesten 
+                        Stand von Gesetzgebung und Best Practices.</li>
+                        
+                        <li><strong>Nachvollziehbarkeit:</strong> Jede Compliance-Anforderung, die wir 
+                        empfehlen, begründen wir mit der dahinterstehenden Rechtsnorm oder dem Risiko.</li>
+                        
+                        <li><strong>Partnerschaften:</strong> Wir arbeiten mit spezialisierten 
+                        Rechtsanwaltskanzleien, Zertifizierungsstellen und technischen Experten 
+                        zusammen – für ganzheitliche Lösungen.</li>
+                    </ul>
+                    
+                    <div class="mission-highlight" style="margin-top: 40px;">
+                        <p style="font-size: 16px; font-style: italic;">
+                            „Regeltreue ist kein Hindernis für Innovation, sondern das Fundament 
+                            für nachhaltigen Erfolg mit KI. Wir helfen Ihnen, dieses Fundament 
+                            pragmatisch und effizient zu bauen."
+                        </p>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 40px; color: rgba(255,255,255,0.5); font-size: 12px;">
+                        Dieses Leitbild wird regelmäßig überprüft und an neue regulatorische 
+                        Entwicklungen sowie Kundenfeedback angepasst.
+                    </p>
+                </div>
+            </section>
+        </div>
         
     </main>
     
     <!-- Footer Buttons -->
     <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
     <div class="neural-network-return" id="neuralReturn"></div>
+    
+    <!-- Section Switch Script -->
+    <script>
+        function switchSection(sectionId, navItem) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId + '-section').classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.section-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            navItem.classList.add('active');
+            
+            // Smooth scroll to top of content
+            window.scrollTo({
+                top: document.querySelector('.page-hero').offsetHeight,
+                behavior: 'smooth'
+            });
+        }
+    </script>
     
     <!-- Core JavaScript -->
     <script src="../js/page-core.js"></script>

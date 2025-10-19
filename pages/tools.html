@@ -23,6 +23,59 @@
         .ai-cursor { display: none !important; }
         * { cursor: auto !important; }
         
+        /* Section Navigation Pills */
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            padding: 20px;
+        }
+        
+        .section-nav-item {
+            padding: 12px 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        .section-nav-item:hover,
+        .section-nav-item.active {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInSection 0.8s ease-out;
+        }
+        
+        @keyframes fadeInSection {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
         /* Solution Cards - Ruhiger */
         .solution-card {
             background: rgba(0, 0, 0, 0.4);
@@ -202,6 +255,117 @@
             line-height: 1.8;
             margin: 0;
         }
+        
+        /* Leitbild Styling */
+        .leitbild-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.9) 0%, 
+                rgba(0, 20, 40, 0.8) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .leitbild-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, transparent, #00d4ff);
+            border-radius: 20px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .leitbild-content h2 {
+            color: #00d4ff;
+            font-size: 28px;
+            font-weight: 300;
+            margin: 0 0 30px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .leitbild-content h3 {
+            color: #00d4ff;
+            font-size: 20px;
+            font-weight: 400;
+            margin: 30px 0 15px;
+            padding-left: 20px;
+            border-left: 3px solid #00d4ff;
+        }
+        
+        .leitbild-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .leitbild-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+        
+        .leitbild-content li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .leitbild-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        
+        .mission-highlight {
+            text-align: center;
+            padding: 30px;
+            margin: 40px 0;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .mission-highlight p {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .policy-section {
+            background: rgba(0, 212, 255, 0.03);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .policy-section h4 {
+            color: #00d4ff;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0 0 12px 0;
+            padding: 0;
+            border: none;
+        }
+        
+        .policy-section p {
+            margin: 0;
+        }
     </style>
 </head>
 <body class="visible">
@@ -224,7 +388,7 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="module.html" class="dropdown-link">KI-Schulungen</a></li>
-                            <li><a href="compliance.html" class="dropdown-link">Compliance-Beratung</a></li>
+                            <li><a href="compliance.html" class="dropdown-link">Regeltreue-Beratung</a></li>
                             <li><a href="tools.html" class="dropdown-link">Tool-Entwicklung</a></li>
                         </ul>
                     </li>
@@ -260,319 +424,539 @@
             <p class="page-subtitle">Maßgeschneiderte Offline-Lösungen für maximale Datensicherheit</p>
         </section>
         
-        <!-- Intro -->
-        <section class="page-section">
-            <div class="info-box">
-                <h3>Ihre Daten bleiben in Deutschland</h3>
-                <p>
-                    Wir entwickeln KI-Lösungen, die wahlweise vollständig in Ihrer eigenen Infrastruktur 
-                    oder auf deutschen Servern laufen. Keine Datenübertragung ins Ausland, 
-                    volle Kontrolle über Ihre sensiblen Informationen. 
-                    Alle Systeme werden in Deutschland entwickelt und gehostet – DSGVO-konform und sicher.
+        <!-- Section Navigation -->
+        <div class="section-nav">
+            <button class="section-nav-item active" onclick="switchSection('tools', this)">Unsere Lösungen</button>
+            <button class="section-nav-item" onclick="switchSection('leitbild', this)">Unser Leitbild</button>
+        </div>
+        
+        <!-- TOOLS SECTION -->
+        <div id="tools-section" class="content-section active">
+            
+            <!-- Intro -->
+            <section class="page-section">
+                <div class="info-box">
+                    <h3>Ihre Daten bleiben in Deutschland</h3>
+                    <p>
+                        Wir entwickeln KI-Lösungen, die wahlweise vollständig in Ihrer eigenen Infrastruktur 
+                        oder auf deutschen Servern laufen. Keine Datenübertragung ins Ausland, 
+                        volle Kontrolle über Ihre sensiblen Informationen. 
+                        Alle Systeme werden in Deutschland entwickelt und gehostet – DSGVO-konform und sicher.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- Unsere Lösungen -->
+            <section class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Unsere Lösungen</h2>
+                </div>
+                
+                <!-- RAG Systems -->
+                <div class="solution-card">
+                    <div class="solution-header">
+                        <div style="width: 50px; height: 50px; flex-shrink: 0; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <div style="display: grid; grid-template-columns: 10px 10px 10px; gap: 3px;">
+                                <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 2px;"></div>
+                                <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 2px;"></div>
+                                <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 2px;"></div>
+                                <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 2px;"></div>
+                                <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 2px;"></div>
+                                <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 2px;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="solution-title">Offline RAG-Systeme</h3>
+                            <p class="solution-subtitle">Intelligentes Wissensmanagement für Ihr Unternehmen</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-container grid-2" style="gap: 40px;">
+                        <div>
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Funktionen:</h4>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Vollständige Offline-Implementierung
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Integration aller Dokumentenquellen
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Semantische Suche in Echtzeit
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Mehrsprachige Unterstützung
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Automatische Wissensaktualisierung
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Technologie:</h4>
+                            <div class="tech-stack">
+                                <span class="tech-badge">LangChain</span>
+                                <span class="tech-badge">Ollama</span>
+                                <span class="tech-badge">ChromaDB</span>
+                                <span class="tech-badge">FAISS</span>
+                                <span class="tech-badge">Llama 3</span>
+                                <span class="tech-badge">Mistral</span>
+                                <span class="tech-badge">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Intelligent Chatbots -->
+                <div class="solution-card">
+                    <div class="solution-header">
+                        <div style="width: 50px; height: 50px; flex-shrink: 0; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <div style="width: 20px; height: 20px; border: 2px solid #00d4ff; border-radius: 50%;"></div>
+                            <div style="width: 10px; height: 10px; background: #00d4ff; border-radius: 50%; position: absolute;"></div>
+                        </div>
+                        <div>
+                            <h3 class="solution-title">Intelligente Chatbots</h3>
+                            <p class="solution-subtitle">24/7 Support ohne Cloud-Abhängigkeit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 15px; height: 15px; background: #00d4ff; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"></div>
+                            </div>
+                            <h4 class="feature-title">Kundenservice</h4>
+                            <p class="feature-text">
+                                Automatisierte Kundenbetreuung mit natürlichem Sprachverständnis
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 20px; height: 20px; border: 2px solid #00d4ff;"></div>
+                            </div>
+                            <h4 class="feature-title">HR-Support</h4>
+                            <p class="feature-text">
+                                Mitarbeiteranfragen effizient und datenschutzkonform beantworten
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 18px; height: 18px; background: #00d4ff; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);"></div>
+                            </div>
+                            <h4 class="feature-title">IT-Helpdesk</h4>
+                            <p class="feature-text">
+                                Technische Probleme lösen und Tickets automatisch priorisieren
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                                <div style="display: flex; flex-direction: column; gap: 2px;">
+                                    <div style="width: 20px; height: 4px; background: #00d4ff;"></div>
+                                    <div style="width: 15px; height: 4px; background: #00d4ff;"></div>
+                                    <div style="width: 20px; height: 4px; background: #00d4ff;"></div>
+                                </div>
+                            </div>
+                            <h4 class="feature-title">Sales Assistant</h4>
+                            <p class="feature-text">
+                                Leadqualifizierung und intelligente Produktberatung
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Process Automation -->
+                <div class="solution-card">
+                    <div class="solution-header">
+                        <div style="width: 50px; height: 50px; flex-shrink: 0; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                            <div style="display: flex; gap: 3px; align-items: center;">
+                                <div style="width: 8px; height: 8px; background: #00d4ff; border-radius: 50%;"></div>
+                                <div style="width: 15px; height: 2px; background: #00d4ff;"></div>
+                                <div style="width: 8px; height: 8px; background: #00d4ff; border-radius: 50%;"></div>
+                                <div style="width: 15px; height: 2px; background: #00d4ff;"></div>
+                                <div style="width: 8px; height: 8px; background: #00d4ff; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="solution-title">Prozessautomatisierung</h3>
+                            <p class="solution-subtitle">Intelligente Workflows ohne externe Abhängigkeiten</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-container grid-3" style="margin-top: 25px;">
+                        <div class="card">
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Dokumentenverarbeitung</h4>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • OCR & Textextraktion
+                                </li>
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Intelligente Klassifizierung
+                                </li>
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Automatische Weiterleitung
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Datenanalyse</h4>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Predictive Analytics
+                                </li>
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Anomalieerkennung
+                                </li>
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Echtzeit-Dashboards
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Qualitätskontrolle</h4>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Computer Vision
+                                </li>
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Defekterkennung
+                                </li>
+                                <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
+                                    • Qualitätsreports
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Was uns unterscheidet -->
+            <section class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Was uns unterscheidet</h2>
+                </div>
+                
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 20px; height: 20px; background: #00d4ff; border-radius: 50%;"></div>
+                        </div>
+                        <div class="process-label">100% Offline</div>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Keine Internetverbindung nötig</p>
+                    </div>
+                    <div class="process-step">
+                        <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 25px; height: 25px; border: 2px solid #00d4ff; border-radius: 3px;"></div>
+                        </div>
+                        <div class="process-label">Made in Germany</div>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Deutsche Server & Entwicklung</p>
+                    </div>
+                    <div class="process-step">
+                        <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <div style="width: 12px; height: 12px; background: #00d4ff; border-radius: 50%; position: absolute; top: 8px;"></div>
+                            <div style="width: 12px; height: 12px; background: #00d4ff; border-radius: 50%; position: absolute; bottom: 8px;"></div>
+                            <div style="width: 2px; height: 30px; background: #00d4ff;"></div>
+                        </div>
+                        <div class="process-label">Open Source</div>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Transparente Technologie</p>
+                    </div>
+                    <div class="process-step">
+                        <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                            <div style="display: grid; grid-template-columns: 8px 8px; gap: 4px;">
+                                <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
+                                <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
+                                <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
+                                <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
+                            </div>
+                        </div>
+                        <div class="process-label">Modular</div>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Flexibel erweiterbar</p>
+                    </div>
+                    <div class="process-step">
+                        <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <div style="width: 30px; height: 30px; border: 2px solid #00d4ff; border-radius: 50%;"></div>
+                            <div style="width: 18px; height: 18px; border: 2px solid #00d4ff; border-radius: 50%; position: absolute;"></div>
+                        </div>
+                        <div class="process-label">Support</div>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Langfristige Betreuung</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Anwendungsfälle -->
+            <section class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Anwendungsfälle</h2>
+                </div>
+                
+                <div class="usecase-grid">
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Produktion</div>
+                        <h3 class="usecase-title">Qualitätssicherung 4.0</h3>
+                        <p class="usecase-text">
+                            Computer Vision System zur Echtzeit-Defekterkennung. Vollständig offline, 
+                            direkt in die Produktionslinie integriert.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Finanzwesen</div>
+                        <h3 class="usecase-title">Regeltreue-Assistent</h3>
+                        <p class="usecase-text">
+                            RAG-System für regulatorische Anfragen. Sekundenschnelle Antworten 
+                            aus tausenden Dokumenten, höchste Datensicherheit.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Gesundheitswesen</div>
+                        <h3 class="usecase-title">Patientendokumentation</h3>
+                        <p class="usecase-text">
+                            Automatische Dokumentenverarbeitung und Klassifizierung. 
+                            DSGVO-konform, keine Cloud-Verbindung.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Logistik</div>
+                        <h3 class="usecase-title">Routenoptimierung</h3>
+                        <p class="usecase-text">
+                            KI-gestützte Tourenplanung ohne externe APIs. 
+                            Echtzeit-Anpassungen, vollständig offline betreibbar.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Technologie -->
+            <section class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Unsere Technologie</h2>
+                </div>
+                
+                <div class="grid-container grid-4">
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">LLMs</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            Llama 3, Mistral,<br>Gemma, Phi-3
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Frameworks</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            LangChain, FastAPI,<br>Streamlit, Gradio
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Datenbanken</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            ChromaDB, FAISS,<br>PostgreSQL, Redis
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Deployment</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            Docker, Kubernetes,<br>On-Premise Server
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CTA Section -->
+            <section class="page-section" style="text-align: center; padding: 50px 20px;">
+                <h2 style="font-size: 28px; font-weight: 300; color: #00d4ff; margin-bottom: 15px;">
+                    Bereit für Ihre eigene KI-Lösung?
+                </h2>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.7;">
+                    Lassen Sie uns gemeinsam eine maßgeschneiderte Offline-KI entwickeln, 
+                    die perfekt zu Ihren Anforderungen passt.
                 </p>
-            </div>
-        </section>
+                <a href="kontakt.html" class="btn btn-primary">Projekt besprechen</a>
+            </section>
+        </div>
         
-        <!-- Unsere Lösungen -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Unsere Lösungen</h2>
-            </div>
-            
-            <!-- RAG Systems -->
-            <div class="solution-card">
-                <div class="solution-header">
-                    <span class="solution-icon">📚</span>
-                    <div>
-                        <h3 class="solution-title">Offline RAG-Systeme</h3>
-                        <p class="solution-subtitle">Intelligentes Wissensmanagement für Ihr Unternehmen</p>
-                    </div>
-                </div>
-                
-                <div class="grid-container grid-2" style="gap: 40px;">
-                    <div>
-                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Funktionen:</h4>
-                        <ul style="list-style: none; padding: 0; margin: 0;">
-                            <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
-                                • Vollständige Offline-Implementierung
-                            </li>
-                            <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
-                                • Integration aller Dokumentenquellen
-                            </li>
-                            <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
-                                • Semantische Suche in Echtzeit
-                            </li>
-                            <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
-                                • Mehrsprachige Unterstützung
-                            </li>
-                            <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
-                                • Automatische Wissensaktualisierung
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Technologie:</h4>
-                        <div class="tech-stack">
-                            <span class="tech-badge">LangChain</span>
-                            <span class="tech-badge">Ollama</span>
-                            <span class="tech-badge">ChromaDB</span>
-                            <span class="tech-badge">FAISS</span>
-                            <span class="tech-badge">Llama 3</span>
-                            <span class="tech-badge">Mistral</span>
-                            <span class="tech-badge">Python</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Intelligent Chatbots -->
-            <div class="solution-card">
-                <div class="solution-header">
-                    <span class="solution-icon">💬</span>
-                    <div>
-                        <h3 class="solution-title">Intelligente Chatbots</h3>
-                        <p class="solution-subtitle">24/7 Support ohne Cloud-Abhängigkeit</p>
-                    </div>
-                </div>
-                
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <span class="feature-icon">🎯</span>
-                        <h4 class="feature-title">Kundenservice</h4>
-                        <p class="feature-text">
-                            Automatisierte Kundenbetreuung mit natürlichem Sprachverständnis
+        <!-- LEITBILD SECTION -->
+        <div id="leitbild-section" class="content-section">
+            <section class="page-section">
+                <div class="leitbild-content">
+                    <h2>Unternehmensleitbild (Tool-Entwicklung)</h2>
+                    
+                    <div class="mission-highlight">
+                        <p>
+                            <strong>Wir entwickeln KI-Lösungen, die datensouverän, niederschwellig und 
+                            nachhaltig in Ihre Infrastruktur integriert werden – ohne Cloud-Zwang, 
+                            ohne Vendor Lock-in, ohne Kompromisse bei Sicherheit und Kontrolle.</strong>
                         </p>
                     </div>
-                    <div class="feature-card">
-                        <span class="feature-icon">📋</span>
-                        <h4 class="feature-title">HR-Support</h4>
-                        <p class="feature-text">
-                            Mitarbeiteranfragen effizient und datenschutzkonform beantworten
+                    
+                    <h3>Unsere Entwicklungsphilosophie</h3>
+                    
+                    <p>
+                        Wir glauben an KI, die Ihnen gehört. Jede von uns entwickelte Lösung läuft 
+                        wahlweise vollständig offline in Ihrer eigenen IT-Umgebung oder auf deutschen 
+                        Servern. Sie behalten die vollständige Kontrolle über Ihre Daten, Modelle 
+                        und Prozesse.
+                    </p>
+                    
+                    <div class="policy-section">
+                        <h4>Datensouveränität & Sicherheit</h4>
+                        <p>
+                            <strong>100% Datenhoheit:</strong> Alle KI-Systeme können vollständig offline 
+                            betrieben werden. Keine Abhängigkeit von externen Cloud-Diensten, keine 
+                            Datenübertragung ins Ausland.<br><br>
+                            
+                            <strong>Made in Germany:</strong> Entwicklung, Hosting und Support erfolgen 
+                            ausschließlich in Deutschland. DSGVO-Konformität ist Standard, nicht Extra.<br><br>
+                            
+                            <strong>On-Premise First:</strong> Wir priorisieren Lösungen, die direkt 
+                            in Ihrer Infrastruktur laufen – für maximale Sicherheit und minimale Latenz.
                         </p>
                     </div>
-                    <div class="feature-card">
-                        <span class="feature-icon">🛠️</span>
-                        <h4 class="feature-title">IT-Helpdesk</h4>
-                        <p class="feature-text">
-                            Technische Probleme lösen und Tickets automatisch priorisieren
+                    
+                    <div class="policy-section">
+                        <h4>Technologische Prinzipien</h4>
+                        <p>
+                            <strong>Open Source bevorzugt:</strong> Wir setzen primär auf 
+                            Open-Source-Technologien für Transparenz, Unabhängigkeit und Nachhaltigkeit.<br><br>
+                            
+                            <strong>Low-Code & Niederschwellig:</strong> Unsere Tools sind so gestaltet, 
+                            dass auch Nicht-Programmierer sie bedienen und anpassen können.<br><br>
+                            
+                            <strong>Modular & Erweiterbar:</strong> Jede Lösung wird so entwickelt, 
+                            dass sie mit Ihren Anforderungen wächst – ohne komplette Neuimplementierung.
                         </p>
                     </div>
-                    <div class="feature-card">
-                        <span class="feature-icon">📊</span>
-                        <h4 class="feature-title">Sales Assistant</h4>
-                        <p class="feature-text">
-                            Leadqualifizierung und intelligente Produktberatung
+                    
+                    <div class="policy-section">
+                        <h4>Qualität & Zuverlässigkeit</h4>
+                        <p>
+                            <strong>Praxisorientiert:</strong> Wir entwickeln keine Prototypen, sondern 
+                            produktionsreife Systeme, die im Tagesgeschäft funktionieren.<br><br>
+                            
+                            <strong>Langfristiger Support:</strong> Nach dem Go-Live endet unsere 
+                            Betreuung nicht – wir bleiben Ihr Partner für Updates, Wartung und 
+                            Weiterentwicklung.<br><br>
+                            
+                            <strong>Dokumentation & Wissenstransfer:</strong> Sie erhalten vollständige 
+                            Dokumentation und optional Schulungen, um die Systeme selbst betreiben zu können.
                         </p>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Process Automation -->
-            <div class="solution-card">
-                <div class="solution-header">
-                    <span class="solution-icon">⚙️</span>
-                    <div>
-                        <h3 class="solution-title">Prozessautomatisierung</h3>
-                        <p class="solution-subtitle">Intelligente Workflows ohne externe Abhängigkeiten</p>
+                    
+                    <div class="policy-section">
+                        <h4>Entwicklungsprozess</h4>
+                        <p>
+                            <strong>1. Bedarfsanalyse:</strong> Wir verstehen Ihre Prozesse, bevor wir 
+                            Code schreiben. Gemeinsame Workshops zur Anforderungserhebung.<br><br>
+                            
+                            <strong>2. Prototyping:</strong> Schnelle Proof-of-Concepts zur Validierung 
+                            des Ansatzes, bevor größere Investitionen erfolgen.<br><br>
+                            
+                            <strong>3. Iterative Entwicklung:</strong> Agiles Vorgehen mit regelmäßigen 
+                            Feedback-Schleifen und transparenter Kommunikation.<br><br>
+                            
+                            <strong>4. Integration & Testing:</strong> Sorgfältige Einbindung in Ihre 
+                            bestehenden Systeme mit umfassenden Tests.<br><br>
+                            
+                            <strong>5. Go-Live & Optimierung:</strong> Begleiteter Start mit kontinuierlicher 
+                            Verbesserung basierend auf Echtwelt-Feedback.
+                        </p>
                     </div>
-                </div>
-                
-                <div class="grid-container grid-3" style="margin-top: 25px;">
-                    <div class="card">
-                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Dokumentenverarbeitung</h4>
-                        <ul style="list-style: none; padding: 0; margin: 0;">
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • OCR & Textextraktion
-                            </li>
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Intelligente Klassifizierung
-                            </li>
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Automatische Weiterleitung
-                            </li>
-                        </ul>
+                    
+                    <div class="policy-section">
+                        <h4>Ethik & Verantwortung</h4>
+                        <p>
+                            <strong>Transparenz:</strong> Wir legen offen, wie unsere KI-Systeme 
+                            funktionieren und welche Entscheidungen sie treffen.<br><br>
+                            
+                            <strong>Bias-Prävention:</strong> Aktive Maßnahmen gegen Diskriminierung 
+                            und unfaire Verzerrungen in Trainingsdaten und Modellen.<br><br>
+                            
+                            <strong>Erklärbarkeit:</strong> Wo immer möglich, entwickeln wir Systeme, 
+                            deren Entscheidungen nachvollziehbar sind.<br><br>
+                            
+                            <strong>Menschliche Kontrolle:</strong> KI als Unterstützung, nicht als 
+                            Ersatz – finale Entscheidungen bleiben bei Menschen.
+                        </p>
                     </div>
-                    <div class="card">
-                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Datenanalyse</h4>
-                        <ul style="list-style: none; padding: 0; margin: 0;">
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Predictive Analytics
-                            </li>
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Anomalieerkennung
-                            </li>
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Echtzeit-Dashboards
-                            </li>
-                        </ul>
+                    
+                    <div class="policy-section">
+                        <h4>Nachhaltigkeit & Effizienz</h4>
+                        <p>
+                            <strong>Ressourcenschonend:</strong> Optimierte Modelle, die auf Standard-Hardware 
+                            laufen, statt überdimensionierter Cloud-Infrastruktur.<br><br>
+                            
+                            <strong>Energieeffizient:</strong> Bewusste Auswahl von Modellarchitekturen 
+                            mit dem besten Verhältnis von Leistung zu Energieverbrauch.<br><br>
+                            
+                            <strong>Langlebigkeit:</strong> Code, der wartbar und zukunftssicher ist, 
+                            statt kurzlebiger Trend-Technologien.
+                        </p>
                     </div>
-                    <div class="card">
-                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Qualitätskontrolle</h4>
-                        <ul style="list-style: none; padding: 0; margin: 0;">
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Computer Vision
-                            </li>
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Defekterkennung
-                            </li>
-                            <li style="font-size: 13px; padding: 5px 0; color: rgba(255,255,255,0.6);">
-                                • Qualitätsreports
-                            </li>
-                        </ul>
+                    
+                    <h3>Unser Versprechen an Sie</h3>
+                    
+                    <ul>
+                        <li><strong>Volle Datenhoheit:</strong> Ihre Daten verlassen niemals Ihre 
+                        Kontrolle – weder während der Entwicklung noch im Betrieb.</li>
+                        
+                        <li><strong>Keine Vendor Lock-ins:</strong> Sie erhalten den vollständigen 
+                        Quellcode und können die Systeme unabhängig von uns betreiben.</li>
+                        
+                        <li><strong>Faire Preisgestaltung:</strong> Transparente Kostenmodelle ohne 
+                        versteckte Gebühren oder endlose Lizenzkosten.</li>
+                        
+                        <li><strong>Technologie-Unabhängigkeit:</strong> Wir empfehlen die beste Lösung 
+                        für Ihren Use Case, nicht die lukrativste für uns.</li>
+                        
+                        <li><strong>Wissenstransfer:</strong> Wir befähigen Ihr Team, die Systeme zu 
+                        verstehen, zu bedienen und weiterzuentwickeln.</li>
+                    </ul>
+                    
+                    <div class="mission-highlight" style="margin-top: 40px;">
+                        <p style="font-size: 16px; font-style: italic;">
+                            „Technologie sollte dem Menschen dienen, nicht umgekehrt. 
+                            KI gehört in die Hände derer, die sie nutzen – mit voller 
+                            Kontrolle, ohne Abhängigkeiten, mit Respekt für Daten und Privatsphäre."
+                        </p>
                     </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Was uns unterscheidet -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Was uns unterscheidet</h2>
-            </div>
-            
-            <div class="process-flow">
-                <div class="process-step">
-                    <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <div style="width: 20px; height: 20px; background: #00d4ff; border-radius: 50%;"></div>
-                    </div>
-                    <div class="process-label">100% Offline</div>
-                    <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Keine Internetverbindung nötig</p>
-                </div>
-                <div class="process-step">
-                    <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                        <div style="width: 25px; height: 25px; border: 2px solid #00d4ff; border-radius: 3px;"></div>
-                    </div>
-                    <div class="process-label">Made in Germany</div>
-                    <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Deutsche Server & Entwicklung</p>
-                </div>
-                <div class="process-step">
-                    <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
-                        <div style="width: 12px; height: 12px; background: #00d4ff; border-radius: 50%; position: absolute; top: 8px;"></div>
-                        <div style="width: 12px; height: 12px; background: #00d4ff; border-radius: 50%; position: absolute; bottom: 8px;"></div>
-                        <div style="width: 2px; height: 30px; background: #00d4ff;"></div>
-                    </div>
-                    <div class="process-label">Open Source</div>
-                    <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Transparente Technologie</p>
-                </div>
-                <div class="process-step">
-                    <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
-                        <div style="display: grid; grid-template-columns: 8px 8px; gap: 4px;">
-                            <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
-                            <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
-                            <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
-                            <div style="width: 8px; height: 8px; background: #00d4ff;"></div>
-                        </div>
-                    </div>
-                    <div class="process-label">Modular</div>
-                    <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Flexibel erweiterbar</p>
-                </div>
-                <div class="process-step">
-                    <div style="width: 50px; height: 50px; margin: 0 auto 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
-                        <div style="width: 30px; height: 30px; border: 2px solid #00d4ff; border-radius: 50%;"></div>
-                        <div style="width: 18px; height: 18px; border: 2px solid #00d4ff; border-radius: 50%; position: absolute;"></div>
-                    </div>
-                    <div class="process-label">Support</div>
-                    <p style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; line-height: 1.4;">Langfristige Betreuung</p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Anwendungsfälle -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Anwendungsfälle</h2>
-            </div>
-            
-            <div class="usecase-grid">
-                <div class="usecase-card">
-                    <div class="usecase-industry">Produktion</div>
-                    <h3 class="usecase-title">Qualitätssicherung 4.0</h3>
-                    <p class="usecase-text">
-                        Computer Vision System zur Echtzeit-Defekterkennung. Vollständig offline, 
-                        direkt in die Produktionslinie integriert.
+                    
+                    <p style="text-align: center; margin-top: 40px; color: rgba(255,255,255,0.5); font-size: 12px;">
+                        Dieses Leitbild wird regelmäßig überprüft und an technologische Entwicklungen 
+                        sowie Kundenfeedback angepasst.
                     </p>
                 </div>
-                
-                <div class="usecase-card">
-                    <div class="usecase-industry">Finanzwesen</div>
-                    <h3 class="usecase-title">Compliance-Assistent</h3>
-                    <p class="usecase-text">
-                        RAG-System für regulatorische Anfragen. Sekundenschnelle Antworten 
-                        aus tausenden Dokumenten, höchste Datensicherheit.
-                    </p>
-                </div>
-                
-                <div class="usecase-card">
-                    <div class="usecase-industry">Gesundheitswesen</div>
-                    <h3 class="usecase-title">Patientendokumentation</h3>
-                    <p class="usecase-text">
-                        Automatische Dokumentenverarbeitung und Klassifizierung. 
-                        DSGVO-konform, keine Cloud-Verbindung.
-                    </p>
-                </div>
-                
-                <div class="usecase-card">
-                    <div class="usecase-industry">Logistik</div>
-                    <h3 class="usecase-title">Routenoptimierung</h3>
-                    <p class="usecase-text">
-                        KI-gestützte Tourenplanung ohne externe APIs. 
-                        Echtzeit-Anpassungen, vollständig offline betreibbar.
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Technologie -->
-        <section class="page-section">
-            <div class="section-header">
-                <h2 class="section-title">Unsere Technologie</h2>
-            </div>
-            
-            <div class="grid-container grid-4">
-                <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
-                    <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">LLMs</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                        Llama 3, Mistral,<br>Gemma, Phi-3
-                    </p>
-                </div>
-                <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
-                    <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Frameworks</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                        LangChain, FastAPI,<br>Streamlit, Gradio
-                    </p>
-                </div>
-                <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
-                    <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Datenbanken</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                        ChromaDB, FAISS,<br>PostgreSQL, Redis
-                    </p>
-                </div>
-                <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
-                    <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Deployment</h4>
-                    <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                        Docker, Kubernetes,<br>On-Premise Server
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- CTA Section -->
-        <section class="page-section" style="text-align: center; padding: 50px 20px;">
-            <h2 style="font-size: 28px; font-weight: 300; color: #00d4ff; margin-bottom: 15px;">
-                Bereit für Ihre eigene KI-Lösung?
-            </h2>
-            <p style="color: rgba(255,255,255,0.6); margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.7;">
-                Lassen Sie uns gemeinsam eine maßgeschneiderte Offline-KI entwickeln, 
-                die perfekt zu Ihren Anforderungen passt.
-            </p>
-            <a href="kontakt.html" class="btn btn-primary">Projekt besprechen</a>
-        </section>
+            </section>
+        </div>
         
     </main>
     
     <!-- Footer Buttons -->
     <button class="back-to-top" id="backToTop" onclick="pageCore.scrollToTop()"></button>
     <div class="neural-network-return" id="neuralReturn"></div>
+    
+    <!-- Section Switch Script -->
+    <script>
+        function switchSection(sectionId, navItem) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId + '-section').classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.section-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            navItem.classList.add('active');
+            
+            // Smooth scroll to top of content
+            window.scrollTo({
+                top: document.querySelector('.page-hero').offsetHeight,
+                behavior: 'smooth'
+            });
+        }
+    </script>
     
     <!-- Core JavaScript -->
     <script src="../js/page-core.js"></script>
