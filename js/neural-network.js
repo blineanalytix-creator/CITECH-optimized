@@ -23,34 +23,34 @@ class NeuralNetwork {
         this.startAmbientAnimations();
     }
 
-    generateNodes() {
-        // Outer ring - 40 nodes
-        for (let i = 0; i < 40; i++) {
-            const angle = (i / 40) * Math.PI * 2;
-            const radius = 200 + Math.random() * 50;
-            const x = 250 + Math.cos(angle) * radius;
-            const y = 250 + Math.sin(angle) * radius;
-            this.nodes.push({ x, y, id: i });
-        }
-        
-        // Middle ring - 20 nodes
-        for (let i = 0; i < 20; i++) {
-            const angle = (i / 20) * Math.PI * 2;
-            const radius = 100 + Math.random() * 40;
-            const x = 250 + Math.cos(angle) * radius;
-            const y = 250 + Math.sin(angle) * radius;
-            this.nodes.push({ x, y, id: this.nodes.length });
-        }
-        
-        // Center cluster - 10 nodes
-        for (let i = 0; i < 10; i++) {
-            const angle = Math.random() * Math.PI * 2;
-            const radius = Math.random() * 50;
-            const x = 250 + Math.cos(angle) * radius;
-            const y = 250 + Math.sin(angle) * radius;
-            this.nodes.push({ x, y, id: this.nodes.length });
-        }
+generateNodes() {
+    // Outer ring - 40 nodes (moderater Radius)
+    for (let i = 0; i < 40; i++) {
+        const angle = (i / 40) * Math.PI * 2;
+        const radius = 250 + Math.random() * 60;  // 250-310px (war 320-400)
+        const x = 400 + Math.cos(angle) * radius;
+        const y = 400 + Math.sin(angle) * radius;
+        this.nodes.push({ x, y, id: i });
     }
+    
+    // Middle ring - 20 nodes
+    for (let i = 0; i < 20; i++) {
+        const angle = (i / 20) * Math.PI * 2;
+        const radius = 130 + Math.random() * 50;  // 130-180px (war 160-224)
+        const x = 400 + Math.cos(angle) * radius;
+        const y = 400 + Math.sin(angle) * radius;
+        this.nodes.push({ x, y, id: this.nodes.length });
+    }
+    
+    // Center cluster - 10 nodes
+    for (let i = 0; i < 10; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.random() * 65;  // 0-65px (war 0-80)
+        const x = 400 + Math.cos(angle) * radius;
+        const y = 400 + Math.sin(angle) * radius;
+        this.nodes.push({ x, y, id: this.nodes.length });
+    }
+}
 
     createConnections() {
         this.nodes.forEach((node, i) => {
@@ -84,7 +84,7 @@ class NeuralNetwork {
             circle.setAttribute('cy', node.y);
             
             // 30% chance for cyan nodes
-            if (Math.random() > 0.7) {
+            if (Math.random() > 0.) {
                 circle.classList.add('cyan-node');
             }
             

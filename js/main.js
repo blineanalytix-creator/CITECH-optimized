@@ -137,6 +137,7 @@ startAnimationSequence() {
                 
                 // Show interaction points
                 const interactionContainer = document.getElementById('interactionContainer');
+                const quantumContainer = document.getElementById('quantumNodesContainer');  // ✅ NEU
                 if (interactionContainer) {
                     setTimeout(() => {
                         // GPU-Layer für interaction points
@@ -268,16 +269,15 @@ createInteractionPoints() {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
     
-    // Feste, aber natürlich aussehende Positionen für 8 Orbs
     const positions = [
-        { radius: 50, angle: 0.2 },      // Module
-        { radius: 120, angle: 0.9 },      // Compliance  
-        { radius: 170, angle: 1.6 },      // Tools
-        { radius: 100, angle: 2.5 },      // Methodik
-        { radius: 150, angle: 3.4 },      // Förderung
-        { radius: 130, angle: 4.3 },      // Team
-        { radius: 180, angle: 5.2 },      // Termine
-        { radius: 110, angle: 6.0 }       // Kontakt
+        { radius: 0, angle: 0 },         // Orb 1: Module (ZENTRUM)
+        { radius: 228, angle: 0 },       // Orb 2: Compliance
+        { radius: 228, angle: 0.897 },   // Orb 3: Tools
+        { radius: 228, angle: 1.795 },   // Orb 4: Methodik
+        { radius: 228, angle: 2.692 },   // Orb 5: Förderung
+        { radius: 228, angle: 3.590 },   // Orb 6: Team
+        { radius: 228, angle: 4.487 },   // Orb 7: Termine
+        { radius: 228, angle: 5.385 }    // Orb 8: Kontakt
     ];
     
     this.interactionData.forEach((data, index) => {

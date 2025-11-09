@@ -107,10 +107,10 @@
    ============================================ */
 .ai-core {
     position: relative;
-    width: min(500px, 90vw);  /* Responsive width */
-    height: min(500px, 90vw); /* Responsive height */
-    max-width: 500px;
-    max-height: 500px;
+    width: min(800px, 90vw);  /* Responsive width */
+    height: min(800px, 90vw); /* Responsive height */
+    max-width: 810px;
+    max-height: 810px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -144,7 +144,7 @@
 
 .neural-node {
     fill: rgba(255, 255, 255, 0.7);
-    r: 2;
+    r: 2.2;
     opacity: 0;
 }
 
@@ -154,7 +154,7 @@
 
 .neural-node.cyan-node {
     fill: var(--cyan-800);
-    r: 3;
+    r: 3.2;
 }
 
 /* ============================================
@@ -315,13 +315,12 @@
 
 .interaction-points.visible {
     opacity: 1;
-    animation: networkRotate 60s linear infinite;
 }
 
 .interaction-point {
     position: absolute;
-    width: clamp(50px, 5vw, 60px);  /* Responsive size */
-    height: clamp(50px, 5vw, 60px); /* Responsive size */
+    width: clamp(58px, 5vw, 70px);  /* Responsive size */
+    height: clamp(58px, 5vw, 70px); /* Responsive size */
     border: 1px solid var(--cyan-300);
     border-radius: 50%;
     opacity: 0;
@@ -337,21 +336,42 @@
     box-shadow: 0 0 20px var(--cyan-200);
 }
 
-.interaction-point::before {
+/* Orb Labels - Permanent sichtbar */
+.interaction-point::after {
     content: attr(data-label);
     position: absolute;
-    top: 50%;
+    top: 100%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(0deg);
-    font-size: clamp(8px, 1vw, 9px); /* Responsive font */
-    letter-spacing: 1.5px;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    opacity: 0;
-    transition: opacity var(--transition-fast);
+    color: rgba(255, 255, 255, 1);  /* ✅ Fast weißer Text */
     white-space: nowrap;
-    color: rgba(255, 255, 255, 0.9);
-    animation: counterRotate 60s linear infinite;
+    pointer-events: none;
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    padding: 4px 10px;  /* ✅ Padding für Background */
+    background: #000000;
+    border-radius: 12px;  /* ✅ Abgerundete Ecken */
+    backdrop-filter: blur(8px);  /* ✅ Blur-Effekt */
+    border: 1px solid rgba(0, 212, 255, 0.2);  /* ✅ Subtiler Border */
 }
+
+.interaction-point.discovered::after {
+    opacity: 1;
+}
+
+.interaction-point:hover::after {
+    background: rgba(0, 212, 255, 0.15);  /* ✅ Cyan beim Hover */
+    border-color: rgba(0, 212, 255, 0.5);
+    transform: translateX(-50%) translateY(2px);
+}
+
+
 
 .interaction-point:hover {
     border-color: var(--cyan-800);
@@ -393,8 +413,8 @@
 
 @media screen and (max-width: 1200px) {
     .ai-core {
-        width: min(400px, 80vw);
-        height: min(400px, 80vw);
+        width: min(550px, 80vw);
+        height: min(550px, 80vw);
     }
     
     .interaction-point {
@@ -410,8 +430,8 @@
 
 @media screen and (max-width: 992px) {
     .ai-core {
-        width: min(350px, 75vw);
-        height: min(350px, 75vw);
+        width: min(450px, 75vw);
+        height: min(450px, 75vw);
     }
 }
 

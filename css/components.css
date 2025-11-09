@@ -182,7 +182,7 @@
 /* Panel Content */
 .panel-title {
     font-size: clamp(18px, 3vw, var(--font-xl));
-    font-weight: 300;
+    font-weight: 500;
     margin-bottom: 20px;
     letter-spacing: 1px;
 }
@@ -190,7 +190,7 @@
 .panel-content {
     font-size: var(--font-base);
     line-height: 1.8;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.8);
 }
 
 /* Expand Button (Mehr erfahren) */

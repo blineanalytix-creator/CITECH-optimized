@@ -1,6 +1,6 @@
 /**
  * CITECH - Quantum Collapse Effects
- * Version: 1.0
+ * Version: 1.1
  * Description: Handles quantum node animations and panel formations
  */
 
@@ -21,10 +21,29 @@ class QuantumEffect {
     }
 
     createQuantumNodes() {
-        // Create 120 quantum nodes
+        // Get container size dynamically
+        const containerWidth = this.quantumNodesContainer.offsetWidth || 800;
+        const containerHeight = this.quantumNodesContainer.offsetHeight || 800;
+        
+        // Zentrum des Containers
+        const centerX = containerWidth / 2;
+        const centerY = containerHeight / 2;
+        
+        // Max Radius des Neural Networks (etwas größer als outer ring)
+        const maxRadius = 320;  // Passt zum Neural Network outer ring
+        
+        // Create 120 quantum nodes innerhalb des Kreises
         for (let i = 0; i < 120; i++) {
-            const x = Math.random() * 500;
-            const y = Math.random() * 500;
+            // Zufälliger Winkel (0 bis 360°)
+            const angle = Math.random() * Math.PI * 2;
+            
+            // Zufälliger Radius (0 bis maxRadius)
+            // Math.sqrt für gleichmäßige Verteilung im Kreis
+            const radius = Math.sqrt(Math.random()) * maxRadius;
+            
+            // Polarkoordinaten zu kartesischen Koordinaten
+            const x = centerX + Math.cos(angle) * radius;
+            const y = centerY + Math.sin(angle) * radius;
             
             const node = document.createElement('div');
             node.className = 'quantum-node';
