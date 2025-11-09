@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/light-mode-direct.css">`n    <link rel="stylesheet" href="../css/light-mode-pages-fix.css">
     
     <!-- Page-Specific Styles -->
     <style>
@@ -218,7 +219,7 @@
         
         .module-cta {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             gap: 15px;
         }
@@ -244,6 +245,7 @@
             padding: 12px 24px;
             background: transparent;
             border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
             color: rgba(0, 212, 255, 0.8);
             font-size: 12px;
             letter-spacing: 1.5px;
@@ -257,6 +259,11 @@
         .btn-secondary:hover {
             border-color: #00d4ff;
             background: rgba(0, 212, 255, 0.1);
+        }
+        
+        /* Primary Button - abgerundet */
+        .btn-primary {
+            border-radius: 8px !important;
         }
 
         /* Modal Styles */
@@ -537,16 +544,16 @@
             <section class="page-section">
                 <div class="grid-container grid-3">
                     <div class="card" style="text-align: center; pointer-events: none;">
-                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">AZAV</div>
-                        <p style="color: rgba(255,255,255,0.7);">Zertifizierte Weiterbildung</p>
+                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">Zertifiziert</div>
+                        <p style="color: rgba(255,255,255,0.7);">Nach AZAV</p>
                     </div>
                     <div class="card" style="text-align: center; pointer-events: none;">
                         <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">Förderbar</div>
                         <p style="color: rgba(255,255,255,0.7);">Bildungsgutschein möglich</p>
                     </div>
                     <div class="card" style="text-align: center; pointer-events: none;">
-                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">429</div>
-                        <p style="color: rgba(255,255,255,0.7);">Unterrichtseinheiten gesamt</p>
+                        <div style="font-size: 36px; color: #00d4ff; margin-bottom: 10px;">Modular</div>
+                        <p style="color: rgba(255,255,255,0.7);">429 Unterrichtseinheiten</p>
                     </div>
                 </div>
             </section>
@@ -614,35 +621,11 @@
                         </div>
                     </div>
                     
-                    <div class="module-progress">
-                        <div class="progress-item">
-                            <div class="progress-label">
-                                <span>Theoretische Grundlagen</span>
-                                <span>40%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 40%;"></div>
-                            </div>
-                        </div>
-                        <div class="progress-item">
-                            <div class="progress-label">
-                                <span>Praktische Anwendung</span>
-                                <span>60%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 60%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    
                     <div class="module-cta">
-                        <div>
-                            <span class="module-badge">Einsteiger</span>
-                            <span class="module-badge" style="margin-left: 10px;">AZAV-zertifiziert</span>
-                        </div>
                         <div class="btn-group">
-                            <button class="btn-secondary" onclick="showSchedule('module1')">Schulungsplan →</button>
-                            <a href="kontakt.html" class="btn btn-primary">Jetzt beraten lassen →</a>
+                            <button class="btn-secondary" onclick="showSchedule('module1')">Schulungsplan</button>
+                            <button class="btn-secondary" onclick="showCertificate('module1')">Beispielzertifikat</button>
+                            <a href="kontakt.html" class="btn-secondary">Jetzt beraten lassen</a>
                         </div>
                     </div>
                 </div>
@@ -700,35 +683,12 @@
                         </div>
                     </div>
                     
-                    <div class="module-progress">
-                        <div class="progress-item">
-                            <div class="progress-label">
-                                <span>Technische Grundlagen</span>
-                                <span>35%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 35%;"></div>
-                            </div>
-                        </div>
-                        <div class="progress-item">
-                            <div class="progress-label">
-                                <span>Hands-on Programmierung</span>
-                                <span>65%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 65%;"></div>
-                            </div>
-                        </div>
-                    </div>
                     
                     <div class="module-cta">
-                        <div>
-                            <span class="module-badge">Fortgeschritten</span>
-                            <span class="module-badge" style="margin-left: 10px;">Mit Vorkenntnissen</span>
-                        </div>
                         <div class="btn-group">
-                            <button class="btn-secondary" onclick="showSchedule('module2')">Schulungsplan →</button>
-                            <a href="kontakt.html" class="btn btn-primary">Details anfragen →</a>
+                            <button class="btn-secondary" onclick="showSchedule('module2')">Schulungsplan</button>
+                            <button class="btn-secondary" onclick="showCertificate('module2')">Beispielzertifikat</button>
+                            <a href="kontakt.html" class="btn-secondary">Jetzt beraten lassen</a>
                         </div>
                     </div>
                 </div>
@@ -786,35 +746,11 @@
                         </div>
                     </div>
                     
-                    <div class="module-progress">
-                        <div class="progress-item">
-                            <div class="progress-label">
-                                <span>Regulatorik & Regeltreue</span>
-                                <span>45%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 45%;"></div>
-                            </div>
-                        </div>
-                        <div class="progress-item">
-                            <div class="progress-label">
-                                <span>Management & Strategie</span>
-                                <span>55%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 55%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    
                     <div class="module-cta">
-                        <div>
-                            <span class="module-badge">Führungskräfte</span>
-                            <span class="module-badge" style="margin-left: 10px;">Management-Fokus</span>
-                        </div>
                         <div class="btn-group">
-                            <button class="btn-secondary" onclick="showSchedule('module3')">Schulungsplan →</button>
-                            <a href="kontakt.html" class="btn btn-primary">Beratung vereinbaren →</a>
+                            <button class="btn-secondary" onclick="showSchedule('module3')">Schulungsplan</button>
+                            <button class="btn-secondary" onclick="showCertificate('module3')">Beispielzertifikat</button>
+                            <a href="kontakt.html" class="btn-secondary">Jetzt beraten lassen</a>
                         </div>
                     </div>
                 </div>
@@ -823,13 +759,13 @@
             
             <!-- CTA Section -->
             <section class="page-section" style="text-align: center; padding: 60px 20px;">
-                <h2 style="font-size: 32px; font-weight: 200; margin-bottom: 20px;">Bereit für Ihre KI-Transformation?</h2>
+                <h2 style="font-size: 32px; font-weight: 200; margin-bottom: 20px;">Starten Sie Ihre KI-Weiterbildung</h2>
                 <p style="color: rgba(255,255,255,0.6); margin-bottom: 30px;">
                     Lassen Sie sich unverbindlich beraten und finden Sie das passende Modul für Ihre Ziele.
                 </p>
                 <div style="display: flex; gap: 20px; justify-content: center;">
-                    <a href="kontakt.html" class="btn btn-primary">Kostenlose Beratung →</a>
-                    <a href="termine.html" class="btn" style="border-color: rgba(255,255,255,0.3);">Nächste Termine →</a>
+                    <a href="kontakt.html" class="btn btn-primary">Beratung</a>
+                    <a href="kontakt.html" class="btn btn-primary">Nächste Termine</a>
                 </div>
             </section>
         </div>
@@ -1299,6 +1235,11 @@
             document.body.style.overflow = 'auto';
         }
         
+        function showCertificate(moduleId) {
+            alert('Beispielzertifikat für ' + moduleId.toUpperCase() + ' wird hier angezeigt.\n\nDiese Funktion kann mit einem eigenen Modal oder PDF-Viewer implementiert werden.');
+            // TODO: Implementiere Certificate Modal oder öffne PDF
+        }
+        
         // Close modal when clicking outside
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
@@ -1308,6 +1249,8 @@
         }
   </script>
     <script src="../js/global-settings-button.js"></script>
+    <script src="../js/brightness-control.js"></script>
+    <script src="../js/light-mode-direct.js"></script>
     
 </body>
-</html>      
+</html>

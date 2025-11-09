@@ -15,20 +15,27 @@ class BrightnessControl {
     getInitialBrightness() {
         // Check if user has saved preference
         const saved = localStorage.getItem('citech-brightness');
-        if (saved) return saved;
+        const migrationDone = localStorage.getItem('citech-brightness-migrated');
         
-        // Auto-detect based on device
-        const screenWidth = window.screen.width;
-        const pixelRatio = window.devicePixelRatio;
-        const isLaptop = screenWidth <= 1920 && pixelRatio <= 2;
-        const isHighDPI = pixelRatio > 2;
-        
-        if (isLaptop) {
-            return '1.15'; // Laptops meist dunkler
-        } else if (isHighDPI) {
-            return '1.05'; // Retina/4K displays
+        if (saved) {
+            const savedValue = parseFloat(saved);
+            
+            // Migration: Nur einmal durchführen für User mit altem System
+            if (!migrationDone && savedValue < 2.0) {
+                // User hatte altes System: Wert × 1.3 für neues System
+                const migratedValue = (savedValue * 1.3).toFixed(2);
+                localStorage.setItem('citech-brightness', migratedValue);
+                localStorage.setItem('citech-brightness-migrated', 'true');
+                return migratedValue;
+            }
+            
+            return saved;
         }
-        return '1.0'; // Standard
+        
+        // Neue User: Standard ist immer 1.69 (= 100%)
+        // Setze auch Migration-Flag für neue User
+        localStorage.setItem('citech-brightness-migrated', 'true');
+        return '1.69';
     }
     
     init() {
@@ -41,6 +48,29 @@ class BrightnessControl {
         this.setupListeners();
     }
     
+    getDisplayPercentage(value) {
+        // Konvertiere technische Werte zu benutzerfreundlichen Prozenten
+        // 1.3 (Dunkel) = 50%
+        // 1.69 (Normal) = 100%
+        // 2.0 (Hell) = 135%
+        const floatValue = parseFloat(value);
+        const minValue = 1.3;     // Dunkel = 50%
+        const normalValue = 1.69; // Normal = 100%
+        const maxValue = 2.0;     // Hell = 135%
+        
+        if (floatValue <= normalValue) {
+            // Von Dunkel (1.3) bis Normal (1.69) = 50% bis 100%
+            const range = normalValue - minValue; // 0.39
+            const relativeValue = floatValue - minValue;
+            return Math.round(50 + (relativeValue / range) * 50);
+        } else {
+            // Von Normal (1.69) bis Hell (2.0) = 100% bis 135%
+            const range = maxValue - normalValue; // 0.31
+            const relativeValue = floatValue - normalValue;
+            return Math.round(100 + (relativeValue / range) * 35);
+        }
+    }
+    
     createControl() {
         const control = document.createElement('div');
         control.id = 'brightnessControl';
@@ -49,7 +79,7 @@ class BrightnessControl {
                 #brightnessControl {
                     position: fixed;
                     bottom: 40px;
-                    right: 110px;
+                    right: 40px;
                     z-index: 9999;
                 }
                 
@@ -231,20 +261,19 @@ class BrightnessControl {
             <div id="brightnessPanel">
                 <h4>Helligkeit</h4>
                 <input type="range" 
-                       min="0.7" 
-                       max="3.0" 
+                       min="1.0" 
+                       max="2.3" 
                        step="0.05" 
                        value="${this.currentBrightness}" 
                        id="brightnessRange">
                 <div class="brightness-info">
-                    <span id="brightnessValue">${Math.round(this.currentBrightness * 100)}%</span>
+                    <span id="brightnessValue">${this.getDisplayPercentage(this.currentBrightness)}%</span>
                     <button id="brightnessReset">RESET</button>
                 </div>
                 <div class="brightness-presets">
-                    <button class="preset-btn" data-value="0.85">Dunkel</button>
-                    <button class="preset-btn" data-value="1.0">Normal</button>
-                    <button class="preset-btn" data-value="1.3">Hell</button>
-                    <button class="preset-btn" data-value="1.5">Sehr Hell</button>
+                    <button class="preset-btn" data-value="1.3">Dunkel</button>
+                    <button class="preset-btn" data-value="1.69">Normal</button>
+                    <button class="preset-btn" data-value="2.0">Hell</button>
                 </div>
             </div>
         `;
@@ -254,18 +283,27 @@ class BrightnessControl {
     
     applyBrightness() {
         // Apply to root element for entire page
-        document.documentElement.style.filter = `brightness(${this.currentBrightness})`;
+        let filterValue = `brightness(${this.currentBrightness})`;
         
-        // Adjust contrast for better readability at different brightness levels
-        if (this.currentBrightness > 1.3) {
-            // Bei sehr hoher Helligkeit Kontrast leicht reduzieren
-            document.documentElement.style.filter += ` contrast(0.92)`;
-        } else if (this.currentBrightness > 1.1) {
-            document.documentElement.style.filter += ` contrast(0.95)`;
-        } else if (this.currentBrightness < 0.8) {
-            // Bei sehr niedriger Helligkeit Kontrast leicht erhöhen
-            document.documentElement.style.filter += ` contrast(1.05)`;
+        // Aggressive Kontrast-Anpassung für bessere Lesbarkeit
+        if (this.currentBrightness > 2.2) {
+            // Bei sehr hoher Helligkeit: starke Kontrast-Reduktion + leichte Sättigung
+            filterValue += ` contrast(0.82) saturate(0.95)`;
+        } else if (this.currentBrightness > 2.0) {
+            // Bei hoher Helligkeit: deutliche Kontrast-Reduktion
+            filterValue += ` contrast(0.86) saturate(0.97)`;
+        } else if (this.currentBrightness > 1.85) {
+            // Über Normal: moderate Kontrast-Reduktion
+            filterValue += ` contrast(0.90) saturate(0.98)`;
+        } else if (this.currentBrightness > 1.7) {
+            // Leicht über Normal: sanfte Kontrast-Reduktion
+            filterValue += ` contrast(0.94) saturate(0.99)`;
+        } else if (this.currentBrightness < 1.5) {
+            // Bei niedriger Helligkeit: Kontrast leicht erhöhen
+            filterValue += ` contrast(1.04)`;
         }
+        
+        document.documentElement.style.filter = filterValue;
     }
     
     setupListeners() {
@@ -293,17 +331,17 @@ class BrightnessControl {
         range.addEventListener('input', (e) => {
             this.currentBrightness = e.target.value;
             this.applyBrightness();
-            value.textContent = Math.round(this.currentBrightness * 100) + '%';
+            value.textContent = this.getDisplayPercentage(this.currentBrightness) + '%';
             localStorage.setItem('citech-brightness', this.currentBrightness);
         });
         
         // Reset button
         reset.addEventListener('click', () => {
-            this.currentBrightness = '1.0';
-            range.value = '1.0';
+            this.currentBrightness = '1.69';
+            range.value = '1.69';
             value.textContent = '100%';
             this.applyBrightness();
-            localStorage.setItem('citech-brightness', '1.0');
+            localStorage.setItem('citech-brightness', '1.69');
         });
         
         // Preset buttons
@@ -312,7 +350,7 @@ class BrightnessControl {
                 const presetValue = preset.dataset.value;
                 this.currentBrightness = presetValue;
                 range.value = presetValue;
-                value.textContent = Math.round(presetValue * 100) + '%';
+                value.textContent = this.getDisplayPercentage(presetValue) + '%';
                 this.applyBrightness();
                 localStorage.setItem('citech-brightness', presetValue);
             });

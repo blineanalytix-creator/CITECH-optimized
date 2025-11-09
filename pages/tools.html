@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/light-mode-direct.css">`n    <link rel="stylesheet" href="../css/light-mode-pages-fix.css">
     
     <!-- Page-Specific Styles -->
     <style>
@@ -108,6 +109,32 @@
             color: rgba(255,255,255,0.6);
             font-size: 14px;
             margin: 0;
+        }
+        
+        /* Grid Container */
+        .grid-container {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .grid-container.grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .grid-container.grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .grid-container.grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        
+        @media (max-width: 1024px) {
+            .grid-container.grid-2,
+            .grid-container.grid-3,
+            .grid-container.grid-4 {
+                grid-template-columns: 1fr;
+            }
         }
         
         /* Tech Stack - Dezent */
@@ -471,7 +498,7 @@
                         </div>
                     </div>
                     
-                    <div class="grid-container grid-2" style="gap: 40px;">
+                    <div class="grid-container grid-2" style="gap: 40px; margin-top: 25px;">
                         <div>
                             <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Funktionen:</h4>
                             <ul style="list-style: none; padding: 0; margin: 0;">
@@ -494,15 +521,23 @@
                         </div>
                         <div>
                             <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Technologie:</h4>
-                            <div class="tech-stack">
-                                <span class="tech-badge">LangChain</span>
-                                <span class="tech-badge">Ollama</span>
-                                <span class="tech-badge">ChromaDB</span>
-                                <span class="tech-badge">FAISS</span>
-                                <span class="tech-badge">Llama 3</span>
-                                <span class="tech-badge">Mistral</span>
-                                <span class="tech-badge">Python</span>
-                            </div>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • LangChain & LlamaIndex
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Ollama & LocalAI
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Vektordatenbanken (ChromaDB, FAISS, Qdrant)
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Open-Source LLMs (Llama 3, Mistral, Qwen)
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Python & FastAPI
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -520,46 +555,46 @@
                         </div>
                     </div>
                     
-                    <div class="feature-grid">
-                        <div class="feature-card">
-                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                <div style="width: 15px; height: 15px; background: #00d4ff; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"></div>
-                            </div>
-                            <h4 class="feature-title">Kundenservice</h4>
-                            <p class="feature-text">
-                                Automatisierte Kundenbetreuung mit natürlichem Sprachverständnis
-                            </p>
+                    <div class="grid-container grid-2" style="gap: 40px; margin-top: 25px;">
+                        <div>
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Einsatzbereiche:</h4>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Kundenservice & Support
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • HR-Support & Onboarding
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • IT-Helpdesk Automatisierung
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Sales Assistant & Leadqualifizierung
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Internes Wissensmanagement
+                                </li>
+                            </ul>
                         </div>
-                        <div class="feature-card">
-                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
-                                <div style="width: 20px; height: 20px; border: 2px solid #00d4ff;"></div>
-                            </div>
-                            <h4 class="feature-title">HR-Support</h4>
-                            <p class="feature-text">
-                                Mitarbeiteranfragen effizient und datenschutzkonform beantworten
-                            </p>
-                        </div>
-                        <div class="feature-card">
-                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                                <div style="width: 18px; height: 18px; background: #00d4ff; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);"></div>
-                            </div>
-                            <h4 class="feature-title">IT-Helpdesk</h4>
-                            <p class="feature-text">
-                                Technische Probleme lösen und Tickets automatisch priorisieren
-                            </p>
-                        </div>
-                        <div class="feature-card">
-                            <div style="width: 40px; height: 40px; margin-bottom: 15px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.05)); border: 2px solid #00d4ff; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
-                                <div style="display: flex; flex-direction: column; gap: 2px;">
-                                    <div style="width: 20px; height: 4px; background: #00d4ff;"></div>
-                                    <div style="width: 15px; height: 4px; background: #00d4ff;"></div>
-                                    <div style="width: 20px; height: 4px; background: #00d4ff;"></div>
-                                </div>
-                            </div>
-                            <h4 class="feature-title">Sales Assistant</h4>
-                            <p class="feature-text">
-                                Leadqualifizierung und intelligente Produktberatung
-                            </p>
+                        <div>
+                            <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 15px;">Features:</h4>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Natürliches Sprachverständnis
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Kontext-basierte Antworten
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Multi-Channel Integration
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Automatische Ticketerstellung
+                                </li>
+                                <li style="padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px;">
+                                    • Analytics & Reporting
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -629,10 +664,10 @@
                 </div>
             </section>
             
-            <!-- Was uns unterscheidet -->
+            <!-- Was uns wichtig ist -->
             <section class="page-section">
                 <div class="section-header">
-                    <h2 class="section-title">Was uns unterscheidet</h2>
+                    <h2 class="section-title">Was uns wichtig ist</h2>
                 </div>
                 
                 <div class="process-flow">
@@ -700,7 +735,7 @@
                     
                     <div class="usecase-card">
                         <div class="usecase-industry">Finanzwesen</div>
-                        <h3 class="usecase-title">Regeltreue-Assistent</h3>
+                        <h3 class="usecase-title">Compliance-Assistent</h3>
                         <p class="usecase-text">
                             RAG-System für regulatorische Anfragen. Sekundenschnelle Antworten 
                             aus tausenden Dokumenten, höchste Datensicherheit.
@@ -724,6 +759,51 @@
                             Echtzeit-Anpassungen, vollständig offline betreibbar.
                         </p>
                     </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Kundensupport</div>
+                        <h3 class="usecase-title">Intelligenter Helpdesk</h3>
+                        <p class="usecase-text">
+                            24/7 Support-Chatbot mit RAG-Anbindung an Wissensdatenbank. 
+                            Automatische Ticketerstellung und Kategorisierung.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Vertrieb</div>
+                        <h3 class="usecase-title">Lead Qualifizierung</h3>
+                        <p class="usecase-text">
+                            Automatische Bewertung und Priorisierung von Anfragen. 
+                            Intelligente Produktempfehlungen basierend auf Kundenhistorie.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Personalwesen</div>
+                        <h3 class="usecase-title">HR-Wissensassistent</h3>
+                        <p class="usecase-text">
+                            Mitarbeiteranfragen zu Richtlinien und Benefits automatisch beantworten. 
+                            Onboarding-Support rund um die Uhr.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">Recht</div>
+                        <h3 class="usecase-title">Vertragsanalyse</h3>
+                        <p class="usecase-text">
+                            Automatische Extraktion und Prüfung von Vertragsklauseln. 
+                            Risikoerkennung und Compliance-Check in Sekunden.
+                        </p>
+                    </div>
+                    
+                    <div class="usecase-card">
+                        <div class="usecase-industry">E-Commerce</div>
+                        <h3 class="usecase-title">Produktberatung</h3>
+                        <p class="usecase-text">
+                            Personalisierte Kaufempfehlungen ohne Tracking. 
+                            Natürlichsprachliche Produktsuche über gesamtes Sortiment.
+                        </p>
+                    </div>
                 </div>
             </section>
             
@@ -737,25 +817,73 @@
                     <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
                         <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">LLMs</h4>
                         <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                            Llama 3, Mistral,<br>Gemma, Phi-3
+                            Llama 3.1, Llama 3.2<br>
+                            Mistral, Mixtral<br>
+                            Qwen 2.5, Gemma 2<br>
+                            Phi-3, DeepSeek
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">RAG-Frameworks</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            LangChain, LlamaIndex<br>
+                            Haystack, txtai<br>
+                            Semantic Kernel<br>
+                            CustomRAG Pipelines
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Vektordatenbanken</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            ChromaDB, FAISS<br>
+                            Qdrant, Milvus<br>
+                            Weaviate, Pinecone<br>
+                            pgvector
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Embeddings</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            bge-large, gte-large<br>
+                            e5-mistral, nomic-embed<br>
+                            multilingual-e5<br>
+                            Custom Fine-tuned
                         </p>
                     </div>
                     <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
                         <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Frameworks</h4>
                         <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                            LangChain, FastAPI,<br>Streamlit, Gradio
+                            FastAPI, Flask<br>
+                            Streamlit, Gradio<br>
+                            React, Vue.js<br>
+                            Django
+                        </p>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
+                        <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Model Serving</h4>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
+                            Ollama, LocalAI<br>
+                            vLLM, Text Generation<br>
+                            llama.cpp<br>
+                            TensorRT-LLM
                         </p>
                     </div>
                     <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
                         <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Datenbanken</h4>
                         <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                            ChromaDB, FAISS,<br>PostgreSQL, Redis
+                            PostgreSQL, MySQL<br>
+                            MongoDB, Redis<br>
+                            SQLite, DuckDB<br>
+                            Elasticsearch
                         </p>
                     </div>
                     <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 6px; text-align: center; padding: 25px;">
                         <h4 style="color: #00d4ff; font-size: 16px; font-weight: 400; margin-bottom: 12px;">Deployment</h4>
                         <p style="font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                            Docker, Kubernetes,<br>On-Premise Server
+                            Docker, Kubernetes<br>
+                            On-Premise Server<br>
+                            Edge Computing<br>
+                            Air-Gapped Systems
                         </p>
                     </div>
                 </div>
@@ -962,6 +1090,7 @@
     <script src="../js/page-core.js"></script>
     <script src="../js/brightness-control.js"></script>
     <script src="../js/global-settings-button.js"></script>
+    <script src="../js/light-mode-direct.js"></script>
 
 </body>
 </html>

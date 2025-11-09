@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/light-mode-direct.css">`n    <link rel="stylesheet" href="../css/light-mode-pages-fix.css">
     
     <!-- Page-Specific Styles -->
     <style>
@@ -188,41 +189,6 @@
             font-size: 14px;
         }
         
-        /* Tech Stack Grid - Ohne Hover */
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 12px;
-            margin-top: 20px;
-        }
-        
-        .tech-item {
-            padding: 12px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 4px;
-            text-align: center;
-            font-size: 12px;
-            color: rgba(255,255,255,0.6);
-        }
-        
-        /* Quote Box */
-        .quote-box {
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(0,0,0,0.3);
-            border-left: 3px solid #00d4ff;
-            border-radius: 0 4px 4px 0;
-        }
-        
-        .quote-box p {
-            color: rgba(255,255,255,0.7);
-            font-style: italic;
-            font-size: 14px;
-            line-height: 1.7;
-            margin: 0;
-        }
-        
         /* Responsive */
         @media (max-width: 768px) {
             .service-content {
@@ -305,20 +271,20 @@
         <section class="page-section">
             <div class="stats-grid">
                 <div class="stat-item">
-                    <div class="stat-value">429</div>
-                    <div class="stat-label">Unterrichtseinheiten</div>
+                    <div class="stat-value">Modular</div>
+                    <div class="stat-label">3 Module</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-value">100%</div>
-                    <div class="stat-label">Praxisanteil</div>
+                    <div class="stat-value">Praxisnah</div>
+                    <div class="stat-label">Reale Use Cases</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-value">DSGVO</div>
                     <div class="stat-label">Konform</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-value">ISO</div>
-                    <div class="stat-label">Zertifiziert</div>
+                    <div class="stat-value">Zertifiziert</div>
+                    <div class="stat-label">Nach AZAV</div>
                 </div>
             </div>
         </section>
@@ -355,21 +321,14 @@
                     </div>
                     <div>
                         <h3>Technologie-Stack</h3>
-                        <p style="margin-bottom: 20px; color: rgba(255,255,255,0.6); font-size: 14px;">
-                            Wir arbeiten mit allen führenden KI-Systemen und Automatisierungs-Tools:
-                        </p>
-                        <div class="tech-grid">
-                            <div class="tech-item">ChatGPT/GPT-4</div>
-                            <div class="tech-item">Claude</div>
-                            <div class="tech-item">Gemini</div>
-                            <div class="tech-item">Midjourney</div>
-                            <div class="tech-item">n8n</div>
-                            <div class="tech-item">Make.com</div>
-                            <div class="tech-item">Python</div>
-                            <div class="tech-item">LangChain</div>
-                            <div class="tech-item">RAG-Systeme</div>
-                            <div class="tech-item">Ollama</div>
-                        </div>
+                        <ul class="feature-list">
+                            <li>ChatGPT und GPT-4 für generative Textaufgaben</li>
+                            <li>Claude für komplexe Analysen und Dokumentation</li>
+                            <li>Gemini für multimodale KI-Anwendungen</li>
+                            <li>Midjourney für kreative Bildgenerierung</li>
+                            <li>Python und LangChain für KI-Entwicklung</li>
+                            <li>n8n und Make.com für Workflow-Automatisierung</li>
+                        </ul>
                     </div>
                 </div>
                 
@@ -424,7 +383,8 @@
                     </div>
                 </div>
                 
-                <div class="quote-box">
+                <div class="highlight-box">
+                    <h3>Nahtlose Integration in Ihre Systeme</h3>
                     <p>
                         Wir verbinden Ihre vorhandenen Managementsysteme mit den neuen Anforderungen 
                         der KI-Regulierung. So sind Sie optimal auf die Zukunft vorbereitet.
@@ -548,6 +508,7 @@
     <script src="../js/page-core.js"></script>
     <script src="../js/brightness-control.js"></script>
     <script src="../js/global-settings-button.js"></script>
+    <script src="../js/light-mode-direct.js"></script>
 
 </body>
 </html>

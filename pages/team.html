@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/pages.css">
     <link rel="stylesheet" href="../css/settings-styles.css">
+    <link rel="stylesheet" href="../css/light-mode-direct.css">`n    <link rel="stylesheet" href="../css/light-mode-pages-fix.css">
     
     <!-- Page-Specific Styles -->
     <style>
@@ -23,6 +24,11 @@
         }
         .ai-cursor { display: none !important; }
         * { cursor: auto !important; }
+        
+        /* Bilder von Helligkeitsänderungen ausschließen */
+        .team-avatar img {
+            filter: none !important;
+        }
         
         /* Enhanced Team Cards */
         .team-card {
@@ -110,16 +116,25 @@
             margin-bottom: 20px;
         }
         
+        /* Bio-Container mit fester Höhe für einheitliche skill-tag Position */
+        .team-card > p.team-bio:first-of-type {
+            min-height: 95px;
+        }
+        
+        .team-card > p.team-bio:last-of-type {
+            min-height: 95px;
+        }
+        
         .team-skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            justify-items: center;
             margin-top: 20px;
         }
         
         .skill-tag {
-            padding: 5px 12px;
+            padding: 8px 16px;
             background: rgba(0, 212, 255, 0.1);
             border: 1px solid rgba(0, 212, 255, 0.3);
             border-radius: 20px;
@@ -127,6 +142,10 @@
             color: rgba(255, 255, 255, 0.8);
             text-transform: uppercase;
             letter-spacing: 1px;
+            width: 100%;
+            max-width: 180px;
+            text-align: center;
+            display: inline-block;
         }
     </style>
 </head>
@@ -207,21 +226,24 @@
                     <h3 class="team-name">Marcel Batur</h3>
                     <p class="team-title">Geschäftsführer • Dozent • Tool-Entwicklung • Regeltreue</p>
                     <p class="team-bio">
-                        Als zertifizierter Werkstoffprüfer mit fundierter Erfahrung in Qualitätsmanagement und Auditing 
-                        verbindet Marcel technische Präzision mit innovativer KI-Expertise. Mit zwei Jahren intensiver 
-                        Praxis in KI-Entwicklung und -Implementation hat er bereits zahlreiche Unternehmen erfolgreich 
-                        bei der EU-AI-Act Regeltreue und KI-Integration begleitet.
+                        Als zertifizierter Werkstoffprüfer Metalltechnik (IHK) verbindet Marcel fundierte 
+                        Qualitätsmanagement-Expertise mit innovativer KI-Entwicklung. Mit über einem Jahr 
+                        Selbstständigkeit in KI-Implementation und Schulung hat er bereits zahlreiche 
+                        Unternehmen erfolgreich bei der EU-AI-Act Regeltreue begleitet und komplexe 
+                        KI-Systeme in bestehende Unternehmensprozesse integriert.
                     </p>
                     <p class="team-bio">
-                        Ab 2026 vertieft er sein Wissen im Studium der Angewandten KI-Wissenschaften, 
-                        um stets am Puls der technologischen Entwicklung zu bleiben.
+                        Bei CITECH verantwortet er als Geschäftsführer die Tool-Entwicklung und vermittelt 
+                        als Dozent praxisnah die rechtskonforme und effiziente Nutzung von KI-Systemen. 
+                        Ab Januar 2026 vertieft er sein Wissen im Studium der Angewandten KI-Wissenschaften.
                     </p>
                     <div class="team-skills">
-                        <span class="skill-tag">KI-Entwicklung</span>
-                        <span class="skill-tag">EU-AI-Act</span>
-                        <span class="skill-tag">Prompt Engineering</span>
-                        <span class="skill-tag">QM & Auditing</span>
+                        <span class="skill-tag">Entwicklung</span>
+                        <span class="skill-tag">Development</span>
+                        <span class="skill-tag">EU AI Act</span>
+                        <span class="skill-tag">QM-Systeme</span>
                         <span class="skill-tag">Python & ML</span>
+                        <span class="skill-tag">Schulung</span>
                     </div>
                 </div>
                 
@@ -231,27 +253,26 @@
                         <img src="../assets/images/logo/Lorenz Gerke.jpg" alt="Dr.-Ing. Lorenz Gerke" 
                              style="width: 100%; height: 100%; object-fit: cover; object-position: 98% 50%; filter: brightness(0.85);">
                     </div>
-                    <h3 class="team-name">Dr.-Ing. Lorenz Gerke</h3>
+                    <h3 class="team-name">Lorenz Gerke</h3>
                     <p class="team-title">Dozent • KI-Entwicklung • QM-Systeme • Sachverständiger</p>
                     <p class="team-bio">
-                        Dr.-Ing. Lorenz Gerke verbindet als promovierter Ingenieur für Werkstofftechnik tiefgreifende 
-                        Expertise in Qualitätsmanagement mit modernster KI-Entwicklung. Seine Erfahrung als Leiter 
-                        akkreditierter Prüflabore und öffentlich bestellter IHK-Sachverständiger macht ihn zum 
-                        perfekten Brückenbauer zwischen klassischem QM und KI-gestützten Prozessen.
+                        Dr.-Ing. Lorenz Gerke verbindet als promovierter Ingenieur tiefgreifende Expertise 
+                        in Qualitätsmanagement mit modernster KI-Entwicklung. Seine Erfahrung als Leiter 
+                        akkreditierter Prüflabore und öffentlich bestellter IHK-Sachverständiger macht ihn 
+                        zum perfekten Brückenbauer zwischen klassischem QM und KI-gestützten Prozessen.
                     </p>
                     <p class="team-bio">
-                        Bei CITECH entwickelt er KI-Lösungen für Qualitätssicherung, Datenanalyse und 
-                        Prozessautomatisierung. Als Dozent vermittelt er praxisnah, wie KI-Systeme in 
-                        ISO-zertifizierte Prozesse integriert werden und komplexe technische Anforderungen 
-                        mit innovativen Machine-Learning-Ansätzen gelöst werden können.
+                        Bei CITECH entwickelt er KI-Lösungen für Qualitätssicherung und Prozessautomatisierung. 
+                        Als Dozent vermittelt er praxisnah, wie KI-Systeme in ISO-zertifizierte Prozesse 
+                        integriert werden und komplexe technische Anforderungen mit Machine Learning gelöst werden.
                     </p>
                     <div class="team-skills">
-                        <span class="skill-tag">KI-Entwicklung</span>
-                        <span class="skill-tag">QM-Systeme & ISO</span>
-                        <span class="skill-tag">Machine Learning</span>
-                        <span class="skill-tag">Prozessautomatisierung</span>
+                        <span class="skill-tag">Entwicklung</span>
+                        <span class="skill-tag">Analytics</span>
+                        <span class="skill-tag">QM-Systeme</span>
                         <span class="skill-tag">Datenanalyse</span>
-                        <span class="skill-tag">Sachverständiger</span>
+                        <span class="skill-tag">IHK-Experte</span>
+                        <span class="skill-tag">Schulung</span>
                     </div>
                 </div>
                 
@@ -261,25 +282,26 @@
                         <img src="../assets/images/logo/Ingo Poschmann.jpg" alt="Dr. Ingo Poschmann"
                              style="width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; filter: brightness(0.85);">
                     </div>
-                    <h3 class="team-name">Dr. rer. nat. Ingo Poschmann</h3>
+                    <h3 class="team-name">Ingo Poschmann</h3>
                     <p class="team-title">Geschäftsführer • Dozent • Regeltreue Berater • QM-Systeme</p>
                     <p class="team-bio">
-                        Dr. Poschmann bringt als promovierter Naturwissenschaftler und öffentlich bestellter 
-                        IHK-Sachverständiger jahrzehntelange Erfahrung in Qualitätsmanagement, Prozessoptimierung 
-                        und strategischer Unternehmensführung mit. Seine Expertise in systematischer Analyse und 
-                        wissenschaftlicher Methodik bildet das perfekte Fundament für die strukturierte 
-                        Vermittlung von KI-Kompetenzen.
+                        Dr. Poschmann verbindet als promovierter Naturwissenschaftler und öffentlich bestellter 
+                        IHK-Sachverständiger jahrzehntelange Erfahrung in Qualitätsmanagement und Prozessoptimierung. 
+                        Seine Expertise in systematischer Analyse und wissenschaftlicher Methodik bildet das perfekte 
+                        Fundament für die strukturierte Vermittlung von KI-Kompetenzen.
                     </p>
                     <p class="team-bio">
-                        Als erfahrener Auditor und QM-Experte gewährleistet er höchste Qualitätsstandards 
-                        in unseren Weiterbildungsprogrammen.
+                        Bei CITECH verantwortet er als Geschäftsführer die strategische Ausrichtung und gewährleistet 
+                        als erfahrener Auditor höchste Qualitätsstandards in allen Weiterbildungsprogrammen. 
+                        Als Dozent vermittelt er die Integration von KI in bestehende Managementsysteme.
                     </p>
                     <div class="team-skills">
-                        <span class="skill-tag">Strategieberatung</span>
+                        <span class="skill-tag">Strategie</span>
                         <span class="skill-tag">QM-Systeme</span>
-                        <span class="skill-tag">Prozessoptimierung</span>
-                        <span class="skill-tag">Wissenschaftliche Methodik</span>
+                        <span class="skill-tag">Compliance</span>
                         <span class="skill-tag">Auditing</span>
+                        <span class="skill-tag">IHK-Experte</span>
+                        <span class="skill-tag">Schulung</span>
                     </div>
                 </div>
                 
@@ -297,5 +319,6 @@
     <script src="../js/brightness-control.js"></script>
     <script src="../js/global-settings-button.js"></script>
     <script src="../js/apply-settings.js"></script>
+    <script src="../js/light-mode-direct.js"></script>
 </body>
 </html>
